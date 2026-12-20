@@ -139,27 +139,3 @@ hr,.prob,.mile{border-color:rgba(30,20,17,.09)}
   .ch-lead{margin:14px 0 24px}
   .body-txt{font-size:14.5px}
 }
-
-/* ---------- 5. KEYBOARD FOCUS ----------
-   Every page hides the system cursor for the custom one, so a keyboard user
-   had no way to see where they were. A sienna ring, only for keyboard
-   focus (mouse clicks don't trigger :focus-visible). */
-:focus{outline:none}
-:focus-visible{outline:2px solid #C25A2E;outline-offset:4px;border-radius:2px}
-/* skip the ring on elements that already draw a strong focus state */
-input[type=range]:focus-visible{outline-offset:2px}
-
-/* ---------- 6. REDUCED MOTION ----------
-   Respected site-wide, not page by page. Animations collapse to their end
-   state, scroll-linked reveals are shown immediately (the !important beats
-   GSAP's inline styles), and the lagging custom cursor gives way to the
-   system one. */
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto!important}
-  *,*::before,*::after{
-    animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;
-    transition-duration:.001ms!important;transition-delay:0s!important;scroll-behavior:auto!important;
-    cursor:revert!important}
-  .reveal,.h-line,[data-parallax]{opacity:1!important;transform:none!important}
-  .cursor,.cursor-ring{display:none!important}
-}

@@ -102,7 +102,7 @@
   /* ---------- the thirteen ---------- */
   window.DUST_PROJECTS=[
     {t:'GTM Analytics Copilot',  m:'Side project · 2026',          shape:'chat',     href:'gtm.html'},
-    {t:'Jx CRM',                 m:'Side project · 2026',          shape:'people',   href:'crm.html'},
+    {t:'Jx CRM',                 m:'Side project · 2026 · live',          shape:'people',   href:'crm.html'},
     {t:'Burgergrill Meister',    m:'Side project · 2026 · live',   shape:'burger',   href:'burgir.html'},
     {t:'Vedang Yog Studio',      m:'Client website · live',        shape:'lotus',    href:'vedang.html'},
     {t:'ReVamp Smart Wardrobe',  m:'Product · 2022–23',            shape:'hanger',   href:'revamp.html'},

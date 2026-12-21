@@ -218,7 +218,7 @@
     const stage=$('.dust-stage'),canvas=$('canvas'),nameEl=$('.dust-name'),metaEl=$('.dust-meta'),
           countEl=$('.dust-count'),srEl=$('.dust-sr'),pauseBtn=$('[data-a=pause]');
 
-    const n=innerWidth<700?2600:6000;
+    const n=o.count||(innerWidth<700?2600:6000);
     const tone=new Uint8Array(n),size=new Float32Array(n),seed=new Float32Array(n);
     for(let i=0;i<n;i++){
       const r=Math.random();tone[i]=r<.45?0:r<.85?1:2;

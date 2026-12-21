@@ -200,6 +200,10 @@ section{position:relative}
 /* PROJECTS — an index, not a card wall.
    Left: a numbered contents list. Right: a specimen plate that swaps
    as you move down the list. Reads like the index page of a book. */
+#dust{margin-bottom:clamp(48px,8vh,96px)}
+#dust .dust-stage{height:min(50vh,460px)}
+/* the site draws its own cursor, so the showcase must not bring back the system one */
+@media(pointer:fine){#dust .dust-stage,#dust .dust-name,#dust button{cursor:none}}
 .pindex{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,80px);align-items:start}
 .plist{border-top:1px solid var(--line)}
 .prow{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,2vw,28px);align-items:baseline;
@@ -600,6 +604,7 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
       <h2>Projects</h2>
       <span class="sec-num">03</span>
     </div>
+    <div id="dust"></div>
     <div class="pindex">
       <div class="plist" id="plist"></div>
       <aside class="pplate" id="pplate"></aside>
@@ -914,5 +919,7 @@ window.addEventListener('load',()=>ScrollTrigger.refresh());
 /* Anton/Fraunces land after first paint and change section heights — re-measure once they're in */
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ScrollTrigger.refresh());
 </script>
+<script src="particles.js"></script>
+<script>mountDust(document.getElementById('dust'),DUST_PROJECTS);</script>
 </body>
 </html>

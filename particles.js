@@ -2,7 +2,7 @@
    Thousands of dots hold the shape of a project, blow apart and settle into
    the next one while the name below scrambles across. Click to open it.
 
-   Use:  mountDust(document.getElementById('dust'), DUST_PROJECTS)
+   Used by index.html:  mountDust(document.getElementById('dust'), DUST_PROJECTS)
    No libraries. WebGL points, with a plain 2D canvas fallback. */
 (function(){
   'use strict';
@@ -206,7 +206,7 @@
     root.classList.add('dust');
     root.innerHTML=`
       <a class="dust-stage" data-hov><canvas aria-hidden="true"></canvas><span class="dust-sr"></span></a>
-      <div class="dust-name" aria-hidden="true"></div>
+      <div class="dust-name" aria-hidden="true" data-hov></div>
       <div class="dust-meta"></div>
       <div class="dust-bar">
         <button type="button" data-a="prev" aria-label="Previous project">←</button>

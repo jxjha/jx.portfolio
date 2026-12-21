@@ -116,6 +116,20 @@ body.menu-open{overflow:hidden}
 .hero-links{display:flex;gap:22px}
 .hero-links a{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color .3s}
 .hero-links a:hover{border-color:var(--ink)}
+/* headline sits a touch lower, with the dust cloud to its right */
+.hero-main{position:relative;margin-top:clamp(60px,14vh,160px)}
+@media(min-width:761px){.hero-main .hero-foot{margin-top:14px}}
+#heroDust{position:absolute;right:clamp(20px,7vw,120px);bottom:56px;width:min(36%,440px)}
+#heroDust .dust-stage{height:clamp(200px,40vh,380px);min-height:0}
+#heroDust .dust-name{font-size:clamp(17px,1.8vw,24px);min-height:1.6em;margin-top:6px}
+#heroDust .dust-meta,#heroDust .dust-bar{display:none}
+@media(max-width:760px){
+  .hero-main{margin-top:24px}
+  #heroDust{position:static;width:100%;margin-top:20px}
+  #heroDust .dust-stage{height:min(30vh,260px)}
+  .hero .hero-foot{margin-top:20px}
+}
+@media(pointer:fine){#heroDust .dust-stage,#heroDust .dust-name{cursor:none}}
 .scroll-cue{display:flex;flex-direction:column;align-items:center;gap:8px}
 .scroll-cue .bar{width:1px;height:44px;background:var(--ink);transform-origin:top;animation:cue 1.8s ease-in-out infinite}
 @keyframes cue{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
@@ -508,11 +522,12 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
       </div>
     </div>
   </div>
-  <div class="wrap">
+  <div class="wrap hero-main">
     <h1 data-parallax="0.1">
       <span class="line-mask"><span class="fill h-line">Creatively</span></span>
       <span class="line-mask"><span class="stroke h-line">Innovate</span></span>
     </h1>
+    <div id="heroDust"></div>
     <div class="hero-foot">
       <div class="hero-links reveal">
         <a href="gallery.html" data-hov>Gallery ↗</a>
@@ -932,6 +947,7 @@ window.addEventListener('load',()=>ScrollTrigger.refresh());
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ScrollTrigger.refresh());
 </script>
 <script src="particles.js"></script>
-<script>mountDust(document.getElementById('dust'),DUST_PROJECTS);</script>
+<script>mountDust(document.getElementById('heroDust'),DUST_PROJECTS,{count:innerWidth<700?1800:3200});
+mountDust(document.getElementById('dust'),DUST_PROJECTS);</script>
 </body>
 </html>

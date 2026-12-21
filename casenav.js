@@ -5,6 +5,8 @@
    The ring wraps, so there is never a dead end. */
 (function(){
   const ORDER=[
+    {f:'gtm.html',         t:'GTM Analytics Copilot'},
+    {f:'crm.html',         t:'Jx CRM'},
     {f:'burgir.html',      t:'Burgergrill Meister'},
     {f:'vedang.html',      t:'Vedang Yoga'},
     {f:'revamp.html',      t:'ReVamp — Smart Wardrobe'},

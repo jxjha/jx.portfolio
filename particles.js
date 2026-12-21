@@ -136,7 +136,7 @@
   }
 
   /* ---------- RENDERERS ---------- */
-  const TONES=[[241,232,216],[217,113,63],[194,90,46]];   // bone, sienna-2, sienna
+  const TONES=[[30,20,17],[90,32,29],[176,74,32]];       // ink, oxblood, deep sienna
 
   function glRenderer(canvas,n,tone,size){
     const gl=canvas.getContext('webgl',{alpha:true,antialias:false,premultipliedAlpha:true});
@@ -148,7 +148,7 @@
       'void main(){v=col;gl_Position=vec4(p.x/res.x*2.-1.,1.-p.y/res.y*2.,0,1);gl_PointSize=s*px;}'));
     gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,
       'precision mediump float;varying vec3 v;void main(){float d=length(gl_PointCoord-.5);'+
-      'float a=smoothstep(.5,.2,d)*.92;gl_FragColor=vec4(v*a,a);}'));
+      'float a=smoothstep(.5,.2,d)*.98;gl_FragColor=vec4(v*a,a);}'));
     gl.linkProgram(prog);
     if(!gl.getProgramParameter(prog,gl.LINK_STATUS))return null;
     gl.useProgram(prog);
@@ -180,24 +180,24 @@
 
   /* ---------- STYLES ---------- */
   const CSS=`
-  .dust{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;color:#F1E8D8;text-align:center}
+  .dust{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;color:#1E1411;text-align:center}
   .dust-stage{display:block;width:100%;height:min(58vh,520px);min-height:280px;cursor:pointer;color:inherit;text-decoration:none;touch-action:pan-y}
   .dust-stage canvas{display:block;width:100%;height:100%}
-  .dust-name{font-family:'Fraunces',serif;font-size:clamp(24px,4.2vw,46px);line-height:1.15;min-height:2.3em;display:flex;align-items:center;justify-content:center;padding:0 16px;margin-top:10px;text-wrap:balance}
-  .dust-name.glitch{text-shadow:2px 0 rgba(217,113,63,.85),-2px 0 rgba(120,190,200,.7)}
-  .dust-meta{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#D9713F;min-height:3.2em;padding:0 16px}
+  .dust-name{font-family:'Fraunces',serif;font-size:clamp(24px,4.2vw,46px);line-height:1.15;min-height:2.3em;display:flex;align-items:center;justify-content:center;padding:0 16px;margin-top:10px;cursor:pointer;text-wrap:balance}
+  .dust-name.glitch{text-shadow:2px 0 rgba(194,90,46,.8),-2px 0 rgba(36,104,116,.6)}
+  .dust-meta{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#5A201D;min-height:3.2em;padding:0 16px}
   .dust-bar{display:flex;align-items:center;gap:6px;margin-top:8px;font-family:'Space Mono',monospace;font-size:12px}
-  .dust-bar button{font:inherit;color:inherit;background:none;border:1px solid rgba(241,232,216,.28);border-radius:99px;min-width:44px;height:44px;cursor:pointer}
-  .dust-bar button:hover{border-color:#D9713F}
-  .dust-count{min-width:76px;opacity:.7;letter-spacing:.14em}
-  .dust a:focus-visible,.dust button:focus-visible{outline:2px solid #D9713F;outline-offset:3px}
+  .dust-bar button{font:inherit;color:inherit;background:none;border:1px solid rgba(30,20,17,.35);border-radius:99px;min-width:44px;height:44px;cursor:pointer}
+  .dust-bar button:hover{background:#1E1411;color:#F1E8D8}
+  .dust-count{min-width:76px;opacity:.8;letter-spacing:.14em}
+  .dust a:focus-visible,.dust button:focus-visible{outline:2px solid #5A201D;outline-offset:3px}
   .dust-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`;
 
   const GLYPHS='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&@$*+=<>/\\[]{}_';
 
   /* ---------- MOUNT ---------- */
   window.mountDust=function(root,projects,opts){
-    const o=Object.assign({hold:4000,morph:1700},opts);
+    const o=Object.assign({hold:1100,morph:900},opts);
     if(!root||!projects||!projects.length)return;
     if(!document.getElementById('dust-style')){
       const st=document.createElement('style');st.id='dust-style';st.textContent=CSS;document.head.appendChild(st);
@@ -221,9 +221,9 @@
     const n=innerWidth<700?2600:6000;
     const tone=new Uint8Array(n),size=new Float32Array(n),seed=new Float32Array(n);
     for(let i=0;i<n;i++){
-      const r=Math.random();tone[i]=r<.68?0:r<.88?1:2;
+      const r=Math.random();tone[i]=r<.45?0:r<.85?1:2;
       seed[i]=Math.random()*6.283;
-      size[i]=(innerWidth<700?1.9:2.1)+Math.random()*1.5;
+      size[i]=(innerWidth<700?2.2:2.5)+Math.random()*1.5;
     }
     const gfx=glRenderer(canvas,n,tone,size)||flatRenderer(canvas,n,tone,size);
 
@@ -345,8 +345,10 @@
       else go(index+(b.dataset.a==='next'?1:-1));
     });
     stage.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
-    stage.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true;});
-    stage.addEventListener('pointerleave',()=>{hover=false;mouse.x=mouse.y=-9999;});
+    nameEl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true;});
+    nameEl.addEventListener('pointerleave',()=>{hover=false;});
+    nameEl.addEventListener('click',()=>stage.click());
+    stage.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-9999;});
     stage.addEventListener('focus',()=>{focus=stage.matches(':focus-visible');});
     stage.addEventListener('blur',()=>{focus=false;});
     stage.addEventListener('keydown',e=>{

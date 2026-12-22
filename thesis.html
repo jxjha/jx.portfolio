@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Expectation Exchange Model · Master's Thesis · Janmesh Jha</title>
 <meta name="description" content="A Master's thesis at Bosch Rexroth diagnosing how HQ and 80+ country units miscommunicate, and a formal model to fix it. Grade 1.3.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -146,6 +146,45 @@ a{color:inherit;text-decoration:none}
 </style>
 <link rel="stylesheet" href="paper.css">
 <link rel="stylesheet" href="system.css">
+<style>
+/* phone fixes: full width outro, heading rhythm, readable diagrams */
+.diagram-hint{display:none;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sienna);margin:0 0 10px}
+.model .diagram-hint{color:var(--sienna-2)}
+@media(max-width:640px){
+  .bar{padding:14px 16px}
+  .bar .id{font-size:17px;white-space:nowrap}
+  .bar .mono{display:none}
+  .rhero{min-height:auto;padding:calc(104px + env(safe-area-inset-top,0px)) 0 64px}
+  .rhero .kick{flex-wrap:wrap;gap:8px 10px;align-items:flex-start}
+  .rhero .kick .dot{flex:0 0 auto;margin-top:5px}
+  .rhero .kick .mono{font-size:10.5px!important;letter-spacing:.12em!important;line-height:1.7;min-width:0}
+  .rhero h1{font-size:clamp(36px,11vw,52px);line-height:.98;letter-spacing:-.01em}
+  .ch-title{line-height:1.02}
+  .ch-head{flex-wrap:wrap;gap:8px 14px}
+  .hero-badges .b{max-width:100%}
+  .meta-row{gap:18px 22px}
+  .meta-row div{flex:1 1 38%;min-width:0;overflow-wrap:break-word}
+  .diagram-hint{display:block}
+  .pressure{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .pressure svg{min-width:460px}
+  .gaps-stat{width:100%;grid-template-columns:auto minmax(0,1fr);padding:22px;gap:16px}
+  .gaps-stat .big{font-size:52px}
+  .gap-note{text-align:left;line-height:1.6}
+  .model{width:100%;padding:22px 18px}
+  .loop{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .loop svg{min-width:760px;max-width:none}
+  .flow-panel{padding:18px;min-height:0}
+  .outcomes{gap:10px}
+  .outc{padding:18px}
+  .outro{width:100%;max-width:none;margin-left:0;margin-right:0}
+  .outro .wrap{width:100%;max-width:none}
+  .outro a{max-width:100%;justify-content:center;text-align:center;line-height:1.5}
+  .spine-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:520px){
+  .chip-cards{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -192,8 +231,9 @@ a{color:inherit;text-decoration:none}
   <div class="wrap">
     <div class="ch-head"><span class="ch-num">01</span><h2 class="ch-title">The problem</h2></div>
     <p class="ch-lead reveal">A global company runs on trust between two levels: an HQ that sets strategy and country units that execute it. When that breaks down quietly, everyone still shows up. They just work past each other.</p>
+    <p class="diagram-hint">Swipe sideways to read the diagram &rarr;</p>
     <div class="pressure-wrap">
-      <div class="pressure reveal">
+      <div class="pressure reveal" tabindex="0" role="region" aria-label="Diagram of HQ and country units. Scroll sideways to read it.">
         <svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" font-family="'Space Mono', monospace">
           <defs>
             <linearGradient id="gapg" x1="0" y1="0" x2="1" y2="0">
@@ -304,7 +344,8 @@ a{color:inherit;text-decoration:none}
       <span class="lbl">Interactive · Expectation Exchange Model</span>
       <h3>Four flows. One cadence. Measurable alignment.</h3>
 
-      <div class="loop">
+      <p class="diagram-hint">Swipe sideways to read the model &rarr;</p>
+      <div class="loop" tabindex="0" role="region" aria-label="Expectation Exchange model diagram. Scroll sideways to read all four flows.">
         <svg viewBox="0 0 920 380" xmlns="http://www.w3.org/2000/svg" font-family="'Space Mono', monospace">
           <!-- HQ node -->
           <g>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Assortment Management · Live Dashboard · Janmesh Jha</title>
 <meta name="description" content="A live, multi-view BI dashboard, geography, products, customers, pricing, and per-model margins.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -81,6 +81,40 @@ table.dt tr:hover td{background:var(--bone-2)}
 </style>
 <link rel="stylesheet" href="paper.css">
 <link rel="stylesheet" href="system.css">
+<style>
+/* phone fixes: stack cards, scrollable tables and tabs, wrapped KPIs */
+.tabwrap{flex:0 0 auto}
+.scroll-hint{display:none;font-family:'Archivo',sans-serif;font-size:11px;font-weight:600;color:#175CD3;margin:0 0 8px}
+@media(max-width:680px){
+  html,body{overflow-x:clip;max-width:100%}
+  .appbar{flex-wrap:wrap;gap:6px 14px;padding:10px 16px}
+  .appbar .l{flex-wrap:wrap;gap:6px 14px;min-width:0}
+  .appbar .ttl small{display:block;margin:2px 0 0}
+  .tabwrap{position:relative;background:#fff}
+  .tabwrap::after{content:'';position:absolute;top:0;right:0;bottom:1px;width:44px;background:linear-gradient(90deg,rgba(255,255,255,0),#fff 78%);pointer-events:none}
+  .tabbar{padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .tabbar::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;padding:12px 13px}
+  .content{padding:12px 14px 18px}
+  .face.active{height:auto}
+  .fgrid{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;height:auto}
+  .panel{grid-column:auto!important;grid-row:auto!important;min-width:0;padding:13px 14px}
+  .panel h3,.panel .sub{overflow-wrap:break-word}
+  .cbox{height:230px;min-width:0}
+  .tbox{overflow-x:auto;overflow-y:auto;max-height:340px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  table.dt{min-width:540px}
+  #t_config{min-width:430px}
+  #t_nl{min-width:400px}
+  .scroll-hint{display:block}
+  .spotrow{flex-wrap:wrap;gap:12px 20px}
+  .mcontrol{gap:10px}
+  .mcontrol select{flex:1 1 100%;max-width:100%;min-width:0;text-overflow:ellipsis}
+  .mstats{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .mstat{min-width:0;padding:10px 12px}
+  .mstat b{font-size:20px;overflow-wrap:break-word}
+  .mnote{flex:1 1 100%;margin-left:0;overflow-wrap:break-word;line-height:1.5}
+}
+</style>
 </head>
 <body class="dashboard-pro">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -96,18 +130,18 @@ table.dt tr:hover td{background:var(--bone-2)}
     <div class="r" id="miniKpis"></div>
   </div>
 
-  <nav class="tabbar">
+  <div class="tabwrap"><nav class="tabbar" aria-label="Dashboard views">
     <button class="tab active" data-face="overview" data-hov>Overview</button>
     <button class="tab" data-face="geography" data-hov>Geography</button>
     <button class="tab" data-face="products" data-hov>Products</button>
     <button class="tab" data-face="customers" data-hov>Customers</button>
     <button class="tab" data-face="pricing" data-hov>Pricing</button>
     <button class="tab" data-face="margins" data-hov>Margins ✦</button>
-  </nav>
+  </nav></div>
 
-  <div class="content">
+  <div class="content" id="main">
     <!-- OVERVIEW -->
-    <section id="main" class="face active" id="face-overview">
+    <section class="face active" id="face-overview">
       <div class="fgrid" style="grid-template-columns:1.5fr 1fr;grid-template-rows:1fr 1fr">
         <div class="panel"><h3>Monthly revenue &amp; orders</h3><div class="sub">Q11 · seasonality</div><div class="cbox"><canvas id="c_monthly"></canvas></div></div>
         <div class="panel"><h3>Order pipeline</h3><div class="sub">Q8 · status funnel</div><div class="cbox"><canvas id="c_status"></canvas></div></div>
@@ -121,7 +155,7 @@ table.dt tr:hover td{background:var(--bone-2)}
       <div class="fgrid" style="grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr">
         <div class="panel" style="grid-row:span 2"><h3>Revenue by country</h3><div class="sub">Q7 · geographic performance</div><div class="cbox"><canvas id="c_country"></canvas></div></div>
         <div class="panel"><h3>Avg discount by market</h3><div class="sub">pricing pressure</div><div class="cbox"><canvas id="c_disc_geo"></canvas></div></div>
-        <div class="panel"><h3>Market detail</h3><div class="sub">orders · customers · revenue</div><div class="tbox"><table class="dt" id="t_country"></table></div></div>
+        <div class="panel"><h3>Market detail</h3><div class="sub">orders · customers · revenue</div><p class="scroll-hint">Swipe sideways for all columns &rarr;</p><div class="tbox"><table class="dt" id="t_country"></table></div></div>
       </div>
     </section>
 
@@ -131,7 +165,7 @@ table.dt tr:hover td{background:var(--bone-2)}
         <div class="panel"><h3>Revenue by series</h3><div class="sub">Q6</div><div class="cbox"><canvas id="c_series"></canvas></div></div>
         <div class="panel"><h3>Revenue by size class</h3><div class="sub">form-factor demand</div><div class="cbox"><canvas id="c_size"></canvas></div></div>
         <div class="panel"><h3>Revenue by propeller count</h3><div class="sub">Q2</div><div class="cbox"><canvas id="c_prop"></canvas></div></div>
-        <div class="panel"><h3>Popular configurations</h3><div class="sub">Q9 · ≥5 orders</div><div class="tbox"><table class="dt" id="t_config"></table></div></div>
+        <div class="panel"><h3>Popular configurations</h3><div class="sub">Q9 · ≥5 orders</div><p class="scroll-hint">Swipe sideways for all columns &rarr;</p><div class="tbox"><table class="dt" id="t_config"></table></div></div>
       </div>
     </section>
 
@@ -140,11 +174,11 @@ table.dt tr:hover td{background:var(--bone-2)}
       <div class="fgrid" style="grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr">
         <div class="panel"><h3>Lifetime value tiers</h3><div class="sub">Q10</div><div class="cbox"><canvas id="c_clv"></canvas></div></div>
         <div class="panel"><h3>Repeat vs one-time</h3><div class="sub">Q4 · loyalty base</div><div class="cbox"><canvas id="c_repeat"></canvas></div></div>
-        <div class="panel"><h3>Top repeat customers</h3><div class="sub">Q4 · highest spend</div><div class="tbox"><table class="dt" id="t_customers"></table></div></div>
+        <div class="panel"><h3>Top repeat customers</h3><div class="sub">Q4 · highest spend</div><p class="scroll-hint">Swipe sideways for all columns &rarr;</p><div class="tbox"><table class="dt" id="t_customers"></table></div></div>
         <div class="panel">
           <h3>Market spotlights</h3><div class="sub">Q1 Germany · Q3 Netherlands &gt;€2K</div>
           <div class="spotrow"><div><div class="big" id="de_rev"></div><div class="lbl">DE revenue · <span id="de_orders"></span> orders</div></div><div><div class="big" id="nl_count"></div><div class="lbl">NL high-value customers</div></div></div>
-          <div class="tbox"><table class="dt" id="t_nl"></table></div>
+          <p class="scroll-hint">Swipe sideways for all columns &rarr;</p><div class="tbox"><table class="dt" id="t_nl"></table></div>
         </div>
       </div>
     </section>
@@ -154,7 +188,7 @@ table.dt tr:hover td{background:var(--bone-2)}
       <div class="fgrid" style="grid-template-columns:1fr 1fr;grid-template-rows:1.35fr 1fr">
         <div class="panel"><h3>Avg order value by discount band</h3><div class="sub">Q12</div><div class="cbox"><canvas id="c_disc"></canvas></div></div>
         <div class="panel"><h3>Orders by discount band</h3><div class="sub">Q12 · volume</div><div class="cbox"><canvas id="c_disc2"></canvas></div></div>
-        <div class="panel" style="grid-column:span 2"><h3>Discount bands detail</h3><div class="sub">orders · revenue · avg order · discount given</div><div class="tbox"><table class="dt" id="t_disc"></table></div></div>
+        <div class="panel" style="grid-column:span 2"><h3>Discount bands detail</h3><div class="sub">orders · revenue · avg order · discount given</div><p class="scroll-hint">Swipe sideways for all columns &rarr;</p><div class="tbox"><table class="dt" id="t_disc"></table></div></div>
       </div>
     </section>
 
@@ -192,7 +226,7 @@ document.getElementById('miniKpis').innerHTML=[[eurS(D.kpis.total_revenue),'Reve
 const gridX={grid:{display:false},ticks:{maxRotation:0,autoSkip:true,font:{size:9}}};
 const gridY={grid:{color:'rgba(30,20,17,.06)'},ticks:{callback:v=>v>=1000?(v/1000)+'k':v,font:{size:9}}};
 function bar(id,labels,data,o={}){return new Chart(document.getElementById(id),{type:'bar',data:{labels,datasets:[{data,backgroundColor:o.colors||C.oxblood,borderRadius:5,maxBarThickness:40}]},options:{indexAxis:o.h?'y':'x',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>o.money?eur(c.raw):(o.pct?c.raw+'%':c.raw.toLocaleString())}}},scales:o.h?{x:gridY,y:{grid:{display:false},ticks:{font:{size:9}}}}:{x:gridX,y:gridY}}});}
-function doughnut(id,labels,data){return new Chart(document.getElementById(id),{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:PAL,borderColor:C.bone,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:'56%',plugins:{legend:{position:'right'},tooltip:{callbacks:{label:c=>c.label+': '+eur(c.raw)}}}}});}
+function doughnut(id,labels,data){return new Chart(document.getElementById(id),{type:'doughnut',data:{labels,datasets:[{data,backgroundColor:PAL,borderColor:C.bone,borderWidth:2}]},options:{responsive:true,maintainAspectRatio:false,cutout:'56%',plugins:{legend:{position:window.innerWidth<640?'bottom':'right'},tooltip:{callbacks:{label:c=>c.label+': '+eur(c.raw)}}}}});}
 
 const built={};
 function initFace(f){
@@ -266,7 +300,7 @@ function renderModel(idx){
 /* tabs */
 const tabs=[...document.querySelectorAll('.tab')];const faces={};
 document.querySelectorAll('.face').forEach(el=>faces[el.id.replace('face-','')]=el);
-function show(f){tabs.forEach(t=>t.classList.toggle('active',t.dataset.face===f));Object.entries(faces).forEach(([k,el])=>el.classList.toggle('active',k===f));initFace(f);}
+function show(f){tabs.forEach(t=>t.classList.toggle('active',t.dataset.face===f));Object.entries(faces).forEach(([k,el])=>el.classList.toggle('active',k===f));initFace(f);const at=tabs.find(t=>t.dataset.face===f);if(at)at.scrollIntoView({block:'nearest',inline:'nearest'});}
 tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.face)));
 initFace('overview');
 

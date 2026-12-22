@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Burgergrill Meister · 3D Recipe Trainer · Janmesh Jha</title>
 <meta name="description" content="A 3D learning app that teaches an entire burger menu by having you build each recipe. Made for grill colleagues on part-time shifts. 37 recipes, a service-shift mode, spaced review, works offline. Live and in use.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -184,6 +184,37 @@ a{color:inherit;text-decoration:none}
 </style>
 <link rel="stylesheet" href="paper.css">
 <link rel="stylesheet" href="system.css">
+<style>
+/* phone fixes: glow clear of hero text, bar fits one line */
+@media(max-width:640px){
+  .bar{padding:14px 16px}
+  .bar .id{font-size:15px;white-space:nowrap}
+  .bar .mono{display:none}
+  .rhero{min-height:auto;padding:calc(96px + env(safe-area-inset-top,0px)) 0 64px}
+  .rhero .glow{left:auto;right:-190px;top:-140px;width:380px;height:380px;opacity:.5}
+  .rhero .wrap{position:relative;z-index:2}
+  .rhero .kick .mono{font-size:10.5px!important;letter-spacing:.12em!important;line-height:1.7;min-width:0}
+  .rhero h1{line-height:.95;letter-spacing:-.01em}
+  .hero-badges .b{max-width:100%}
+  .meta-row{gap:18px 22px}
+  .meta-row div{flex:1 1 38%;min-width:0;overflow-wrap:break-word}
+  .ch-head{flex-wrap:wrap;gap:8px 14px}
+  .ch-title{line-height:1.02}
+  .outro::before{top:26px}
+  .outro a{max-width:100%;justify-content:center;text-align:center;line-height:1.5}
+  .spine-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+@media(max-width:640px){
+  .rhero .grill{height:16%;opacity:.55;z-index:0}
+  .rhero .wrap{order:2}
+  .stackart{order:3;width:168px;margin:30px auto 0}
+  .deal{grid-template-columns:40px minmax(0,1fr);gap:12px;padding:18px}
+  .deal .status{grid-column:2;justify-self:start}
+  .money-l{padding:24px}
+  .shot .cap{font-size:10px}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Assortment Management · Data, Schema & BI · Janmesh Jha</title>
 <meta name="description" content="Turning a messy product portfolio into data-driven decisions: schema, SQL, and BI. From Bosch Rexroth, rebuilt on synthetic data.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -114,6 +114,33 @@ a{color:inherit;text-decoration:none}
 </style>
 <link rel="stylesheet" href="paper.css">
 <link rel="stylesheet" href="system.css">
+<style>
+/* phone fixes: eyebrow clear of the fixed bar, readable schema */
+.diagram-hint{display:none;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sienna);margin:0 0 10px}
+@media(max-width:640px){
+  .bar{padding:14px 16px}
+  .bar .id{font-size:17px;white-space:nowrap}
+  .bar .mono{display:none}
+  .rhero{min-height:auto;padding:calc(104px + env(safe-area-inset-top,0px)) 0 64px}
+  .rhero .kick{flex-wrap:wrap;gap:8px 10px;align-items:flex-start}
+  .rhero .kick .dot{flex:0 0 auto;margin-top:5px}
+  .rhero .kick .mono{font-size:10.5px!important;letter-spacing:.12em!important;line-height:1.7;min-width:0}
+  .rhero h1{font-size:clamp(36px,11vw,52px);line-height:.98;letter-spacing:-.01em}
+  .ch-title{line-height:1.02}
+  .ch-head{flex-wrap:wrap;gap:8px 14px}
+  .herocta{max-width:100%;justify-content:center;text-align:center;font-size:11.5px;letter-spacing:.08em;padding:14px 18px;line-height:1.5}
+  .meta-row{gap:18px 22px}
+  .meta-row div{flex:1 1 38%;min-width:0;overflow-wrap:break-word}
+  .privacy{padding:18px}
+  .diagram-hint{display:block}
+  .erd{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px}
+  .erd svg{min-width:880px}
+  .sqlq .top{padding:16px}
+  .sqlq pre{font-size:11.5px;padding:16px}
+  .outro .cta{max-width:100%;justify-content:center;text-align:center;font-size:12px;padding:15px 20px;line-height:1.5}
+  .spine-grid{grid-template-columns:minmax(0,1fr)}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -184,7 +211,8 @@ a{color:inherit;text-decoration:none}
   <div class="wrap">
     <div class="ch-head"><span class="ch-num">03</span><h2 class="ch-title">Data structure</h2></div>
     <p class="ch-lead reveal">Three source tables joined on clean keys, plus one denormalised reporting view that powers the dashboard.</p>
-    <div class="erd reveal">
+    <p class="diagram-hint">Swipe sideways to read the schema &rarr;</p>
+    <div class="erd reveal" tabindex="0" role="region" aria-label="Schema diagram. Scroll sideways to read all tables.">
       <svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" font-family="'Space Mono', monospace">
         <!-- connectors -->
         <g stroke="#5A201D" stroke-width="1.6" fill="none">

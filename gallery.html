@@ -93,8 +93,10 @@ a{color:inherit;text-decoration:none}
 }
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <canvas id="scene"></canvas>
 <div class="scroller"></div>
 
@@ -119,7 +121,7 @@ a{color:inherit;text-decoration:none}
 <div class="lightbox" id="lightbox">
   <button class="lb-close" id="lbClose" data-hov>Close ✕</button>
   <div class="lb-nav lb-prev" id="lbPrev" data-hov>‹</div>
-  <img id="lbImg" src="" alt="photograph">
+  <img loading="lazy" decoding="async" id="lbImg" src="" alt="photograph">
   <div class="lb-nav lb-next" id="lbNext" data-hov>›</div>
   <div class="lb-count" id="lbCount"></div>
 </div>
@@ -147,13 +149,13 @@ function fovFor(){const a=innerWidth/innerHeight;return a<0.75?92:a<1?82:68;}
 const camera=new THREE.PerspectiveCamera(fovFor(),innerWidth/innerHeight,0.1,600);
 const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('scene'),antialias:true});
 renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.outputEncoding=THREE.sRGBEncoding;
 
 /* ---------- winding path through space ---------- */
 const pts=[];
 const SEG=14, STEP=27;
-// lead-in runway — start farther back so the path & first photo are seen from a distance
+// lead-in runway, start farther back so the path & first photo are seen from a distance
 pts.push(new THREE.Vector3(0,0.5,STEP*1.9));
 pts.push(new THREE.Vector3(2,0,STEP*0.9));
 for(let i=0;i<SEG;i++){
@@ -362,5 +364,9 @@ addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px
 document.addEventListener('mouseover',e=>{if(e.target.closest('[data-hov]'))document.body.classList.add('hovering');});
 document.addEventListener('mouseout',e=>{if(e.target.closest('[data-hov]'))document.body.classList.remove('hovering');});
 </script>
+<details class="fallback-panel"><summary>Grid view: all 21 photographs</summary><div class="fb-body">
+<p style="font-size:13.5px;line-height:1.6;margin-bottom:12px">The 3D cruise is an enhancement. Every photograph, as a captioned grid:</p>
+<div class="fb-grid"><figure><img src="assets/gallery/g00.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 1 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 01 of 21</figcaption></figure><figure><img src="assets/gallery/g01.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 2 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 02 of 21</figcaption></figure><figure><img src="assets/gallery/g02.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 3 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 03 of 21</figcaption></figure><figure><img src="assets/gallery/g03.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 4 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 04 of 21</figcaption></figure><figure><img src="assets/gallery/g04.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 5 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 05 of 21</figcaption></figure><figure><img src="assets/gallery/g05.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 6 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 06 of 21</figcaption></figure><figure><img src="assets/gallery/g06.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 7 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 07 of 21</figcaption></figure><figure><img src="assets/gallery/g07.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 8 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 08 of 21</figcaption></figure><figure><img src="assets/gallery/g08.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 9 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 09 of 21</figcaption></figure><figure><img src="assets/gallery/g09.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 10 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 10 of 21</figcaption></figure><figure><img src="assets/gallery/g10.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 11 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 11 of 21</figcaption></figure><figure><img src="assets/gallery/g11.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 12 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 12 of 21</figcaption></figure><figure><img src="assets/gallery/g12.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 13 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 13 of 21</figcaption></figure><figure><img src="assets/gallery/g13.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 14 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 14 of 21</figcaption></figure><figure><img src="assets/gallery/g14.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 15 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 15 of 21</figcaption></figure><figure><img src="assets/gallery/g15.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 16 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 16 of 21</figcaption></figure><figure><img src="assets/gallery/g16.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 17 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 17 of 21</figcaption></figure><figure><img src="assets/gallery/g17.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 18 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 18 of 21</figcaption></figure><figure><img src="assets/gallery/g18.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 19 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 19 of 21</figcaption></figure><figure><img src="assets/gallery/g19.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 20 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 20 of 21</figcaption></figure><figure><img src="assets/gallery/g20.jpg" width="600" height="800" loading="lazy" alt="Gallery photograph 21 of 21, from Janmesh’s travel and architecture set"><figcaption>Frame 21 of 21</figcaption></figure></div></div></details>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

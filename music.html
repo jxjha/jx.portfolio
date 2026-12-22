@@ -178,7 +178,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 }
 @media(max-width:330px){.grid{grid-template-columns:1fr}}
 
-/* touch devices never fire :hover — the disc peek and play badge must not depend on it */
+/* touch devices never fire :hover, the disc peek and play badge must not depend on it */
 @media(hover:none){
   .art .play{opacity:1;transform:translate(-50%,-50%) scale(1)}
   .art .disc{transform:translate(22%,-50%)}
@@ -189,10 +189,12 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 }
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="cursor"></div><div class="cursor-ring"></div>
-<audio id="track"></audio>
+<audio id="track" preload="none"></audio>
 
 <div class="topbar">
   <a href="index.html" data-hov>← Back</a>
@@ -200,7 +202,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
   <span class="cnt" id="topCount">13 SIDES</span>
 </div>
 
-<header class="lib-hero">
+<header id="main" class="lib-hero">
   <div class="lib-glow"></div>
   <div class="wrap hero-grid">
     <div>
@@ -314,7 +316,7 @@ function select(i){
   audio.src='assets/music/'+t.slug+'.mp3';
   rlTitle.textContent=t.title;
   rlabel.style.setProperty('--rh',t.hue);
-  bTitle.innerHTML=`<b>${t.title}</b> <em>— ${t.mood||''}${t.tag?' · '+t.tag:''}</em>`;
+  bTitle.innerHTML=`<b>${t.title}</b> <em>, ${t.mood||''}${t.tag?' · '+t.tag:''}</em>`;
   setPlaying(true);
 }
 function step(d){
@@ -349,12 +351,12 @@ let dragging=false;
 seek.addEventListener('mousedown',()=>{dragging=true;});
 window.addEventListener('mouseup',()=>{dragging=false;});
 window.addEventListener('mousemove',e=>{if(dragging)seekTo(e);});
-/* touch drag — Touch objects carry clientX, so seekTo takes them as-is */
+/* touch drag, Touch objects carry clientX, so seekTo takes them as-is */
 seek.addEventListener('touchstart',e=>{dragging=true;seekTo(e.touches[0]);},{passive:true});
 seek.addEventListener('touchmove',e=>{if(dragging)seekTo(e.touches[0]);},{passive:true});
 window.addEventListener('touchend',()=>{dragging=false;});
 
-/* the bar wraps to two rows on narrow screens — reserve exactly its height */
+/* the bar wraps to two rows on narrow screens, reserve exactly its height */
 const barEl=document.querySelector('.bar');
 function fitBar(){document.body.style.paddingBottom=(barEl.offsetHeight+18)+'px';}
 addEventListener('resize',fitBar);
@@ -388,7 +390,7 @@ scene.addEventListener('mouseleave',()=>{mxN=0;myN=0;});
   requestAnimationFrame(deckLoop);
 })();
 
-/* ambient level bars — decorative motion, not a real spectrum analyser */
+/* ambient level bars, decorative motion, not a real spectrum analyser */
 const levelsEl=document.getElementById('levels');
 const NBARS=44;
 levelsEl.innerHTML=Array.from({length:NBARS},()=>'<i></i>').join('');
@@ -426,9 +428,10 @@ document.addEventListener('mouseout',e=>{if(e.target.closest('[data-hov]'))docum
   cur=i;const t=TRACKS[i];
   audio.src='assets/music/'+t.slug+'.mp3';
   rlTitle.textContent=t.title;rlabel.style.setProperty('--rh',t.hue);
-  bTitle.innerHTML=`<b>${t.title}</b> <em>— ${t.mood||''}</em>`;
+  bTitle.innerHTML=`<b>${t.title}</b> <em>, ${t.mood||''}</em>`;
   ui();
 })();
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

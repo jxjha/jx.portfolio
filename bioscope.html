@@ -47,7 +47,7 @@ img{display:block;max-width:100%}
 .bar .mono{font-size:11px;letter-spacing:.14em;color:var(--muted)}
 .progress{position:fixed;top:0;left:0;height:3px;background:var(--sienna);width:0;z-index:401}
 
-/* ── THE OBJECT — full-bleed stage ── */
+/* ── THE OBJECT, full-bleed stage ── */
 .stage{position:relative;height:100vh;min-height:560px;width:100%;overflow:hidden;
   background:radial-gradient(ellipse 90% 70% at 50% 62%,#3a2415 0%,#1d1209 55%,#120b06 100%)}
 #scene{position:absolute;inset:0;display:block;touch-action:none}
@@ -76,7 +76,7 @@ img{display:block;max-width:100%}
   color:var(--bone);display:grid;place-items:center;cursor:none;font-size:14px;transition:background .3s,border-color .3s}
 .soundbtn:hover{background:var(--sienna);border-color:var(--sienna)}
 
-/* ── PEEP VIEW — you are inside the box ── */
+/* ── PEEP VIEW, you are inside the box ── */
 .peep{position:fixed;inset:0;z-index:600;background:#080503;display:grid;place-items:center;
   opacity:0;pointer-events:none;transition:opacity .55s ease}
 .peep.open{opacity:1;pointer-events:auto}
@@ -159,8 +159,10 @@ img{display:block;max-width:100%}
 }
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="cursor"></div><div class="cursor-ring"></div>
 <div class="progress" id="progress"></div>
 <div class="bar">
@@ -170,7 +172,7 @@ img{display:block;max-width:100%}
 </div>
 
 <!-- ── THE OBJECT ── -->
-<section class="stage">
+<section id="main" class="stage">
   <canvas id="scene"></canvas>
   <div class="stage-ui">
     <div class="stage-title">
@@ -200,6 +202,11 @@ img{display:block;max-width:100%}
     </div>
   </div>
 </div>
+
+<figure class="sys-figure bioscope-poster" style="max-width:760px;margin:0 auto;padding:0 clamp(20px,5vw,64px)">
+<div class="browser-frame"><img src="assets/bioscope/man-through-hole.jpg" width="1080" height="720" loading="lazy" alt="Poster frame from the bioscope reel: a man seen through the peep hole of the painted box"></div>
+<figcaption>FIG. 01: A frame from the reel inside the box. If WebGL is unavailable in your browser, the crank and lens will not move. The story below still reads in full, and this poster is what the peep hole shows.</figcaption></figure>
+<noscript><p class="webgl-note" style="margin:18px auto">JavaScript is off, so the bioscope cannot turn. The photographs and the story on this page still work.</p></noscript>
 
 <!-- 01 THE MEMORY -->
 <section class="chapter">
@@ -305,7 +312,7 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){document.getElement
   var stage=canvas.parentElement;
 
   var renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.outputEncoding=THREE.sRGBEncoding;
   renderer.toneMapping=THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure=1.15;
@@ -324,7 +331,7 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){document.getElement
     camera.updateProjectionMatrix();
   }
 
-  /* lighting — a warm key from the front-left as though from a street lamp,
+  /* lighting, a warm key from the front-left as though from a street lamp,
      a cool fill behind, and a dim ambient so the black side never goes flat */
   scene.add(new THREE.HemisphereLight(0xffe0b0,0x120a04,0.55));
   var key=new THREE.DirectionalLight(0xffd9a0,2.1);
@@ -497,7 +504,7 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){document.getElement
     var f=frames[frameIndex];
     peepTitle.textContent=f.title;
     peepCount.textContent=String(frameIndex+1).padStart(2,'0')+' / '+String(frames.length).padStart(2,'0');
-    /* cross-fade two stacked <img> so frames dissolve rather than cut */
+    /* cross-fade two stacked <img loading="lazy" decoding="async" alt=""> so frames dissolve rather than cut */
     var incoming=peepImgs[0].classList.contains('on')?peepImgs[1]:peepImgs[0];
     var outgoing=incoming===peepImgs[0]?peepImgs[1]:peepImgs[0];
     incoming.src=f.src;
@@ -623,5 +630,6 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){document.getElement
 })();
 </script>
 <script src="casenav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

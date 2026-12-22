@@ -33,7 +33,7 @@ a{color:inherit;text-decoration:none}
 .topbar a{pointer-events:auto;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);opacity:.8}
 .topbar a:hover{opacity:1}
 .topbar .t{font-family:'Anton',sans-serif;font-size:19px;letter-spacing:.03em}
-/* caption — top centre */
+/* caption, top centre */
 .cap{position:absolute;top:74px;left:50%;transform:translateX(-50%) translateY(0);max-width:min(640px,90vw);text-align:center;transition:opacity .4s ease,transform .4s ease}
 .cap .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sienna);margin-bottom:10px}
 .cap h2{font-family:'Archivo',sans-serif;font-weight:600;font-size:clamp(22px,4vw,46px);line-height:1;letter-spacing:.01em;text-transform:uppercase;color:var(--ink)}
@@ -89,8 +89,10 @@ a{color:inherit;text-decoration:none}
 .pp-note{font-family:'Space Mono',monospace;font-size:10px;color:rgba(241,232,216,.4);margin-top:22px;letter-spacing:.05em}
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <canvas id="scene"></canvas>
 <div class="scroller"></div>
 <div class="cursor"></div><div class="cursor-ring"></div>
@@ -136,7 +138,7 @@ scene.fog=new THREE.Fog(0xEBCB9E,80,300);
 function fovFor(){const a=innerWidth/innerHeight;return a<0.75?76:a<1?66:52;}
 const camera=new THREE.PerspectiveCamera(fovFor(),innerWidth/innerHeight,0.1,600);
 const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('scene'),antialias:true,alpha:true});
-renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 /* filmic tonemapping so highlights roll off and the whole scene reads photographic, not flat */
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;
@@ -150,7 +152,7 @@ sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.045;sun.shadow.radius=3.5;
 const scam=sun.shadow.camera;scam.left=-140;scam.right=140;scam.top=140;scam.bottom=-140;scam.far=340;scene.add(sun);
 const fill=new THREE.DirectionalLight(0xbcd2ff,0.3);fill.position.set(50,26,-24);scene.add(fill);
 
-/* lego-plate texture — faint circle grid so the whole world reads as brick baseplates */
+/* lego-plate texture, faint circle grid so the whole world reads as brick baseplates */
 function plateTex(base,rx,ry){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');
   x.fillStyle=base;x.fillRect(0,0,128,128);
   x.fillStyle='rgba(0,0,0,0.10)';
@@ -162,23 +164,23 @@ function plateTex(base,rx,ry){const c=document.createElement('canvas');c.width=c
   t.anisotropy=renderer.capabilities.getMaxAnisotropy();return t;}
 
 /* every flat ground decal (road, markings, sidewalks, cross-streets) sits within
-   a few hundredths of the plane under it — far past the depth buffer's precision
+   a few hundredths of the plane under it, far past the depth buffer's precision
    at 200+ units out, which made them z-fight and flicker on scroll. Polygon
    offset pulls each layer forward in depth space instead of relying on the gap. */
 function decal(mat,order){mat.polygonOffset=true;mat.polygonOffsetFactor=-order;mat.polygonOffsetUnits=-order*2;return mat;}
 
-/* ground + road — matte, plate-textured */
+/* ground + road, matte, plate-textured */
 const ground=new THREE.Mesh(new THREE.PlaneGeometry(800,1000),new THREE.MeshStandardMaterial({color:0x7c9c58,roughness:0.85,metalness:0.02,map:plateTex('#7c9c58',80,100)}));
 ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
 const ROADW=14;
 const road=new THREE.Mesh(new THREE.PlaneGeometry(ROADW,1000),decal(new THREE.MeshStandardMaterial({color:0x3f3b36,roughness:0.9,metalness:0.02,map:plateTex('#3f3b36',3,150)}),1));
 road.rotation.x=-Math.PI/2;road.position.y=0.02;road.receiveShadow=true;scene.add(road);
-/* raised curbs along the road edge — smooth lego border tile */
+/* raised curbs along the road edge, smooth lego border tile */
 [-1,1].forEach(s=>{const curb=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.36,1000),new THREE.MeshStandardMaterial({color:0xdcd2be,roughness:0.7,metalness:0.05}));curb.position.set(s*(ROADW/2+0.25),0.18,0);curb.castShadow=curb.receiveShadow=true;scene.add(curb);});
 const dashMat=decal(new THREE.MeshStandardMaterial({color:0xE7D3A8,roughness:.9}),3);
 for(let z=60;z>-280;z-=8){const d=new THREE.Mesh(new THREE.PlaneGeometry(0.5,3.4),dashMat);d.rotation.x=-Math.PI/2;d.position.set(0,0.04,z);scene.add(d);}
 [-1,1].forEach(s=>{const sw=new THREE.Mesh(new THREE.PlaneGeometry(4,1000),decal(new THREE.MeshStandardMaterial({color:0xC9B89A,roughness:1}),2));sw.rotation.x=-Math.PI/2;sw.position.set(s*(ROADW/2+2),0.03,0);sw.receiveShadow=true;scene.add(sw);});
-/* cross-streets — kept clear of the main road/sidewalk footprint. They used to
+/* cross-streets, kept clear of the main road/sidewalk footprint. They used to
    span the full width at y=0.021, a hair above the road at y=0.02, which
    z-fought and flickered as horizontal bands across the tarmac on scroll. */
 const CROSSW=70-(ROADW/2+4.2);
@@ -194,7 +196,7 @@ function box(w,h,d,color,rough=.85){return new THREE.Mesh(new THREE.BoxGeometry(
 function facadeTex(cols,rows,base,win,litc){const c=document.createElement('canvas');c.width=cols*16;c.height=rows*16;const x=c.getContext('2d');x.fillStyle=base;x.fillRect(0,0,c.width,c.height);for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){x.fillStyle=Math.random()<0.34?litc:win;x.fillRect(i*16+3,j*16+3,10,11);}const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;return t;}
 const CREAM=0xEDE4D3,WARM=0xE7D6BC;
 
-/* lego-tree helper — chunky brown cylinder trunk + a single stylised green ball,
+/* lego-tree helper, chunky brown cylinder trunk + a single stylised green ball,
    flat-shaded so the plastic look reads. Muted greens keep them ambient. */
 const GREENS=[0x5f7a45,0x687f4d,0x557040];
 function tree(x,z){const g=new THREE.Group();
@@ -220,13 +222,13 @@ function bGarage(){const g=new THREE.Group();
   const door=box(6,3.6,0.3,0x8a4a2a);door.position.set(0,1.8,4.55);g.add(door);
   for(let y=0.7;y<3.4;y+=0.6){const s=box(6,0.08,0.34,0x5a2f1a);s.position.set(0,y,4.6);g.add(s);}
   const sign=box(4,0.9,0.2,0xC25A2E);sign.position.set(0,4.3,4.6);g.add(sign);
-  /* a whole parked fleet, not one lonely scooter — a docking rail plus a row of
+  /* a whole parked fleet, not one lonely scooter, a docking rail plus a row of
      bright decks so the shared-scooter story reads at a glance from the road */
   const rail=box(12,0.16,0.16,0x8a7a5e);rail.position.set(0,0.9,5.9);g.add(rail);
   [[-5.75,0xE0A93B],[-3.45,0xC25A2E],[-1.15,0xE8D9B8],[1.15,0x3f7d7d],[3.45,0xE0A93B],[5.75,0xC25A2E]].forEach(([sx,col],i)=>{
     g.add(scooter(sx,7,col,-0.28+(i%2?0.16:0)));});
   return g;}
-/* single shared scooter — deck, stem, handlebar, wheels, kickstand */
+/* single shared scooter, deck, stem, handlebar, wheels, kickstand */
 function scooter(x,z,col,rot){const sg=new THREE.Group();sg.position.set(x,0,z);sg.rotation.y=rot||0;
   const deck=box(2.2,0.18,0.5,col);deck.position.y=0.5;deck.castShadow=true;sg.add(deck);
   const grip=box(2.24,0.06,0.3,0x2a2a2e);grip.position.y=0.6;sg.add(grip);
@@ -269,18 +271,18 @@ function bStartup(){const g=new THREE.Group();
 
 /* ---- hero buildings + their projects ---- */
 const HERO=[
- {build:bOpen,x:-16,z:-12,k:'2018 — 2021',h:'Media, Magazine\n& Mischief',role:'Amazing Amdavad · LFA · Freelance',p:'A city-media brand to 200k, a university magazine across six editions, and a freelance camera. Loud, open, creative.',
-  projects:[{n:'Amazing Amdavad — 7k → 200k followers',link:'amdavad.html'},{n:'LFA Magazine — 6 editions, Creative Head'},{n:'Freelance photography',link:'gallery.html'},{n:'Founded Chess & Photography clubs'}]},
- {build:bGarage,x:16,z:-56,k:'2021 — 2022',h:"Founder's\nAssociate",role:'Hello Skate Mobility · seed-stage startup',p:'A shared-scooter startup where I wore every hat — roadmap, operations, launches, fundraising. Scrappy and all-in.',
-  projects:[{n:'The full year — product, ops, GTM, fundraising',link:'skate.html'},{n:'95%+ fleet uptime operations'},{n:'GTM & new campus launches'},{n:'Fundraising decks · 2 B2B partnerships'}]},
+ {build:bOpen,x:-16,z:-12,k:'2018 to 2021',h:'Media, Magazine\n& Mischief',role:'Amazing Amdavad · LFA · Freelance',p:'A city-media brand to 200k, a university magazine across six editions, and a freelance camera. Loud, open, creative.',
+  projects:[{n:'Amazing Amdavad, 7k → 200k followers',link:'amdavad.html'},{n:'LFA Magazine, 6 editions, Creative Head'},{n:'Freelance photography',link:'gallery.html'},{n:'Founded Chess & Photography clubs'}]},
+ {build:bGarage,x:16,z:-56,k:'2021 to 2022',h:"Founder's\nAssociate",role:'Hello Skate Mobility · seed-stage startup',p:'A shared-scooter startup where I wore every hat, roadmap, operations, launches, fundraising. Scrappy and all-in.',
+  projects:[{n:'The full year, product, ops, GTM, fundraising',link:'skate.html'},{n:'95%+ fleet uptime operations'},{n:'GTM & new campus launches'},{n:'Fundraising decks · 2 B2B partnerships'}]},
  {build:bStudio,x:-16,z:-100,k:'2024',h:'Multimedia\n& UX',role:'Bosch Rexroth AG · Ulm',p:'AI video pipelines, learning content in seven languages, and UX that lifted usability 17%. A production studio.',
-  projects:[{n:'Multimedia & UX — the full case study',link:'studio.html'},{n:'AI video pipeline — Synthesia + OBS'},{n:'7-language learning paths'},{n:'UX/UI — +17% usability'}]},
- {build:bOffice,x:16,z:-144,k:'2025',h:'Data &\nDigitalisation',role:'Bosch Rexroth AG · Sales & Distribution',p:'SAP and Power BI across 20 markets — dashboards, surveys, tool analytics. Structured and data-lit.',
-  projects:[{n:'Assortment Management dashboard',link:'assortment.html'},{n:'Distributor dashboards — 20 markets'},{n:'Customer surveys — +10% response'},{n:'Tool-adoption analytics → 4 UX recs'}]},
- {build:bUniversity,x:-16,z:-190,k:'2022 — 2025',h:'Hochschule\nHarz',role:'M.Eng. · thesis + academic projects',p:'Where the case studies were born — a 1.3 thesis and a stack of projects, from smart wardrobes to solar drones.',
-  projects:[{n:"Master's Thesis — Expectation Exchange (1.3)",link:'thesis.html'},{n:'ReVamp — Smart Wardrobe',link:'revamp.html'},{n:'Drone Enterprise — SQL & BI',link:'assortment.html'},{n:'UAV Photogrammetry → Solar',link:'uav.html'},{n:'Bias & Artificial Intelligence',link:'bias.html'},{n:'Future of Sustainable Agriculture',link:'agriculture.html'}]},
- {build:bStartup,x:16,z:-234,k:'Feb — Oct 2026',h:'0 → 1\nVenture',role:'Stealth startup · Product & Strategy · Ulm (remote)',p:'Product and strategy for a new venture: taking ideas from ideation to market assessment, deciding what was worth building, and turning setbacks into product changes.',
-  projects:[{n:'Product discovery — ideation to market assessment'},{n:'Product strategy & go-to-market'},{n:'UX design & iteration'},{n:'Built with Claude Code · data visualisation'}]}
+  projects:[{n:'Multimedia & UX, the full case study',link:'studio.html'},{n:'AI video pipeline, Synthesia + OBS'},{n:'7-language learning paths'},{n:'UX/UI, +17% usability'}]},
+ {build:bOffice,x:16,z:-144,k:'2025',h:'Data &\nDigitalisation',role:'Bosch Rexroth AG · Sales & Distribution',p:'SAP and Power BI across 20 markets, dashboards, surveys, tool analytics. Structured and data-lit.',
+  projects:[{n:'Assortment Management dashboard',link:'assortment.html'},{n:'Distributor dashboards, 20 markets'},{n:'Customer surveys, +10% response'},{n:'Tool-adoption analytics → 4 UX recs'}]},
+ {build:bUniversity,x:-16,z:-190,k:'2022 to 2025',h:'Hochschule\nHarz',role:'M.Eng. · thesis + academic projects',p:'Where the case studies were born, a 1.3 thesis and a stack of projects, from smart wardrobes to solar drones.',
+  projects:[{n:"Master's Thesis, Expectation Exchange (1.3)",link:'thesis.html'},{n:'ReVamp, Smart Wardrobe',link:'revamp.html'},{n:'Drone Enterprise, SQL & BI',link:'assortment.html'},{n:'UAV Photogrammetry → Solar',link:'uav.html'},{n:'Bias & Artificial Intelligence',link:'bias.html'},{n:'Future of Sustainable Agriculture',link:'agriculture.html'}]},
+ {build:bStartup,x:16,z:-234,k:'Feb, Oct 2026',h:'0 → 1\nVenture',role:'Stealth startup · Product & Strategy · Ulm (remote)',p:'Product and strategy for a new venture: taking ideas from ideation to market assessment, deciding what was worth building, and turning setbacks into product changes.',
+  projects:[{n:'Product discovery, ideation to market assessment'},{n:'Product strategy & go-to-market'},{n:'UX design & iteration'},{n:'Built with Claude Code · data visualisation'}]}
 ];
 /* ── LEGO STUD helper ── a single cylinder geometry, instanced per building
    so hundreds of studs cost almost nothing. Studs are the visual language. */
@@ -300,7 +302,7 @@ function studPlate(w,d,y,color,rough){
   return inst;
 }
 
-/* ── HERO buildings — the ones the story is actually about.
+/* ── HERO buildings, the ones the story is actually about.
    Painted in punchy lego primaries and crowned with a stud plate so they
    read as the "hero brick" against the dull filler city. Each still uses
    the original bOpen/bGarage/bStudio/bOffice/bUniversity composition;
@@ -334,7 +336,7 @@ HERO.forEach((b,i)=>{
   beam.position.set(b.x,22,b.z);g.userData.beam=beam;scene.add(beam);
 });
 
-/* ── DULL filler city — matte muted greys/tans so the eye passes over them.
+/* ── DULL filler city, matte muted greys/tans so the eye passes over them.
    No lit windows, subtle studs, quiet parapets. Everything that ISN'T a hero
    building is deliberately painted down so the hero buildings can pop. */
 const DULLS=[0x8f867a,0x9a938a,0x7f7a73,0xa8a29a,0x74706b,0xb3aca1];
@@ -345,11 +347,11 @@ for(let i=0;i<52;i++){const side=Math.random()<.5?-1:1;const x=side*(27+Math.ran
   fb.position.set(x,h/2,z);fb.castShadow=fb.receiveShadow=true;scene.add(fb);
   /* thin, matching-tone parapet so the silhouette still reads as a building */
   const par=box(w+0.1,0.4,w+0.1,col,.95);par.position.set(x,h+0.2,z);par.material.color.multiplyScalar(0.82);scene.add(par);
-  /* quiet studs — same tone as the block, small so they read as texture, not focal */
+  /* quiet studs, same tone as the block, small so they read as texture, not focal */
   const studs=studPlate(w-0.2,w-0.2,h+0.36,new THREE.Color(col).multiplyScalar(0.94),0.85);
   studs.position.set(x,0,z);scene.add(studs);
 }
-/* cars — body, dark glass cabin, wheels, emissive headlights, oriented to their lane */
+/* cars, body, dark glass cabin, wheels, emissive headlights, oriented to their lane */
 const CARC=[0xC0392B,0x2980B9,0xF1C40F,0xE9DDC5,0x27AE60,0x8E44AD];
 function carMesh(col){const g=new THREE.Group();
   const body=new THREE.Mesh(new THREE.BoxGeometry(2,0.8,4),new THREE.MeshStandardMaterial({color:col,roughness:0.32,metalness:0.5}));body.position.y=0.66;body.castShadow=true;g.add(body);
@@ -383,7 +385,7 @@ const stagesEl=document.getElementById('stages');HERO.forEach(()=>{const d=docum
 const dots=[...stagesEl.children];
 const cap=document.getElementById('cap'),capK=document.getElementById('capK'),capH=document.getElementById('capH');
 let curStage=-1;
-/* update text immediately and keep the caption up — the old fade-out +
+/* update text immediately and keep the caption up, the old fade-out +
    setTimeout swap reset opacity to 0 on every stage change, so buildings
    scrolled past faster than the timeout never showed their caption. */
 function setStage(i){if(i===curStage)return;curStage=i;const b=HERO[i];
@@ -441,7 +443,7 @@ function frame(){
   /* Pop-in bounce: back-ease with overshoot + squash/stretch as the brick lands.
      rise 0→1 as the camera approaches. easeOutBack overshoots ~1.10 then settles.
      While bouncing (rise between ~0.6 and 1) we apply a horizontal squash that
-     inversely compensates the vertical stretch — reads as a satisfying "pop". */
+     inversely compensates the vertical stretch, reads as a satisfying "pop". */
   let near=0,nd=1e9;
   const easeOutBack=t=>{const c1=1.70158, c3=c1+1; if(t<=0)return 0; if(t>=1)return 1; return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2);};
   heroGroups.forEach((g)=>{
@@ -454,7 +456,7 @@ function frame(){
     const squash=1+Math.max(0,risen-1)*0.8;      // horizontal stretch on the overshoot
     const invsquash=Math.max(0.85,1/squash);
     g.scale.x=squash; g.scale.z=squash;
-    /* rotate a touch during the last stretch of rise — a tiny wiggle of arrival */
+    /* rotate a touch during the last stretch of rise, a tiny wiggle of arrival */
     const wiggle=(1-Math.min(1,risen))*(risen>0.05?1:0);
     g.rotation.z=Math.sin(performance.now()*0.008)*wiggle*0.02;
     const dist=Math.abs(tz-g.userData.z);if(dist<nd){nd=dist;near=g.userData.idx;}
@@ -482,5 +484,10 @@ addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px
 document.addEventListener('mouseover',e=>{if(e.target.closest('[data-hov]'))document.body.classList.add('hovering');});
 document.addEventListener('mouseout',e=>{if(e.target.closest('[data-hov]'))document.body.classList.remove('hovering');});
 </script>
+<script defer src="/_vercel/insights/script.js"></script>
+<details class="fallback-panel"><summary>List view: roles, companies, dates</summary><div class="fb-body">
+<p style="font-size:13.5px;line-height:1.6;margin-bottom:8px">The 3D street is an enhancement. The same journey as a plain list:</p>
+<table><thead><tr><th>When</th><th>Where and role</th><th></th></tr></thead><tbody><tr><td>2018 to 2021</td><td><b>Amazing Amdavad, LFA, freelance</b><br>Media, magazine and mischief</td><td><a href="amdavad.html">Case study</a></td></tr><tr><td>2021 to 2022</td><td><b>Hello Skate Mobility, seed stage</b><br>Founder’s Associate</td><td><a href="skate.html">Case study</a></td></tr><tr><td>2024</td><td><b>Bosch Rexroth AG, Ulm</b><br>Multimedia and UX intern</td><td><a href="studio.html">Case study</a></td></tr><tr><td>2025</td><td><b>Bosch Rexroth AG, Sales and Distribution</b><br>Data and digitalisation</td><td><a href="assortment.html">Case study</a></td></tr><tr><td>2022 to 2025</td><td><b>Hochschule Harz</b><br>M.Eng., thesis and academic projects</td><td><a href="thesis.html">Case study</a></td></tr><tr><td>Feb to Oct 2026</td><td><b>Stealth startup, Ulm (remote)</b><br>0 to 1 venture, Product and Strategy</td><td><a href="scooter-agv.html">Case study</a></td></tr></tbody></table></div></details>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

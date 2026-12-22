@@ -180,8 +180,8 @@ body.dashboard-pro .synthetic-banner b{font-weight:800}
   .bar:has(> .id){position:fixed;top:0;left:0;right:0;width:auto;z-index:1000;
     display:flex;align-items:center;justify-content:space-between;gap:12px;
     box-sizing:border-box;mix-blend-mode:normal;pointer-events:auto;
-    background:rgba(241,232,216,.94);color:var(--ink);
-    -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+    background:#F1E8D8;color:var(--ink);
+    -webkit-backdrop-filter:none;backdrop-filter:none;
     border-bottom:1px solid var(--line);
     padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px))
             8px max(16px,env(safe-area-inset-left,0px))}
@@ -263,4 +263,19 @@ body.dashboard-pro .synthetic-banner b{font-weight:800}
 
   .btn,.sys-btn{min-height:48px}
   .phone-frame{max-width:min(300px,100%)}
+}
+
+/* flow line: dots travelling left to right along a connector, used by
+   the LMS pipeline steps. Paused off-screen by flow.js. */
+.flow-line{position:relative;height:14px;margin:30px 2px 4px;overflow:hidden}
+.flow-line::before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;
+  transform:translateY(-50%);background:rgba(90,32,29,.28);border-radius:2px}
+.flow-line::after{content:'';position:absolute;inset:0;
+  background-image:radial-gradient(circle at 4px 50%,#C25A2E 3.5px,transparent 4.5px);
+  background-size:56px 100%;background-repeat:repeat-x;
+  animation:flow-dots 1.6s linear infinite}
+.flow-line.flow-paused::after{animation-play-state:paused}
+@keyframes flow-dots{from{background-position-x:0}to{background-position-x:56px}}
+@media (prefers-reduced-motion:reduce){
+  .flow-line::after{animation:none}
 }

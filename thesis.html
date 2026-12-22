@@ -363,10 +363,10 @@ a{color:inherit;text-decoration:none}
           </g>
 
           <!-- Flow arrows (labelled) -->
-          <g class="flow" data-i="0"><path d="M235 152 C 380 90, 540 90, 685 152" stroke="#E2703A" stroke-width="2" fill="none" marker-end="url(#arrH2C)"/><text x="460" y="80" text-anchor="middle" fill="rgba(241,232,216,.85)" font-size="12" letter-spacing="1">01 · CAPABILITIES  →</text></g>
-          <g class="flow" data-i="1"><path d="M235 194 C 380 176, 540 176, 685 194" stroke="#E2703A" stroke-width="2" fill="none" marker-end="url(#arrH2C)"/><text x="460" y="168" text-anchor="middle" fill="rgba(241,232,216,.85)" font-size="12" letter-spacing="1">02 · CONSTRAINTS  →</text></g>
-          <g class="flow" data-i="2"><path d="M685 230 C 540 246, 380 246, 235 230" stroke="#C25A2E" stroke-width="2" fill="none" marker-end="url(#arrC2H)"/><text x="460" y="272" text-anchor="middle" fill="rgba(241,232,216,.85)" font-size="12" letter-spacing="1">03 · NEEDS  ←</text></g>
-          <g class="flow" data-i="3"><path d="M685 264 C 540 320, 380 320, 235 264" stroke="#C25A2E" stroke-width="2" fill="none" marker-end="url(#arrC2H)"/><text x="460" y="342" text-anchor="middle" fill="rgba(241,232,216,.85)" font-size="12" letter-spacing="1">04 · FEEDBACK  ←</text></g>
+          <g class="flow" data-i="0"><path data-flow data-flow-color="#E8A06A" data-flow-r="4.5" d="M235 152 C 380 90, 540 90, 685 152" stroke="#E2703A" stroke-width="2" fill="none" marker-end="url(#arrH2C)"/><text x="460" y="80" text-anchor="middle" fill="rgba(241,232,216,.85)" font-size="12" letter-spacing="1">01 · CAPABILITIES  →</text></g>
+          <g class="flow" data-i="1"><path data-flow data-flow-color="#E8A06A" data-flow-r="4.5" d="M235 194 C 380 176, 540 176, 685 194" stroke="#E2703A" stroke-width="2" fill="none" marker-end="url(#arrH2C)"/><text x="460" y="168" text-anchor="middle" fill="rgba(241,232,216,.85)" font-size="12" letter-spacing="1">02 · CONSTRAINTS  →</text></g>
+          <g class="flow" data-i="2"><path data-flow data-flow-color="#E8A06A" data-flow-r="4.5" d="M685 230 C 540 246, 380 246, 235 230" stroke="#C25A2E" stroke-width="2" fill="none" marker-end="url(#arrC2H)"/><text x="460" y="272" text-anchor="middle" fill="rgba(241,232,216,.85)" font-size="12" letter-spacing="1">03 · NEEDS  ←</text></g>
+          <g class="flow" data-i="3"><path data-flow data-flow-color="#E8A06A" data-flow-r="4.5" d="M685 264 C 540 320, 380 320, 235 264" stroke="#C25A2E" stroke-width="2" fill="none" marker-end="url(#arrC2H)"/><text x="460" y="342" text-anchor="middle" fill="rgba(241,232,216,.85)" font-size="12" letter-spacing="1">04 · FEEDBACK  ←</text></g>
 
           <defs>
             <marker id="arrH2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E2703A"/></marker>
@@ -466,5 +466,6 @@ flows.forEach((f,i)=>{f.addEventListener('mouseenter',()=>showFlow(i));f.addEven
 </script>
 <script src="casenav.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="flow.js" defer></script>
 </body>
 </html>

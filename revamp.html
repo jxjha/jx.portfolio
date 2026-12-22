@@ -221,11 +221,11 @@ a{color:inherit;text-decoration:none}
 <path d="M70 100h160M70 140h160M70 180h160" stroke="#C25A2E" stroke-width="3"/>
 <circle cx="105" cy="100" r="7" fill="#5A201D"/><circle cx="150" cy="140" r="7" fill="#5A201D"/><circle cx="120" cy="180" r="7" fill="#5A201D"/>
 <text x="62" y="272">1. TAGGED CLOTHES</text>
-<path d="M275 150h70" stroke="#5A201D" stroke-width="3"/><path d="M335 140l14 10-14 10" fill="none" stroke="#5A201D" stroke-width="3"/>
+<path data-flow data-flow-r="5" d="M275 150h70" stroke="#5A201D" stroke-width="3"/><path d="M335 140l14 10-14 10" fill="none" stroke="#5A201D" stroke-width="3"/>
 <rect x="360" y="60" width="220" height="180" rx="10" fill="#F1E8D8" stroke="#5A201D" stroke-width="2"/>
 <rect x="395" y="95" width="150" height="16" fill="#C25A2E"/><rect x="395" y="130" width="110" height="16" fill="#E9DDC8" stroke="#5A201D"/><rect x="395" y="165" width="130" height="16" fill="#E9DDC8" stroke="#5A201D"/>
 <text x="382" y="272">2. WHAT YOU OWN</text>
-<path d="M595 150h70" stroke="#5A201D" stroke-width="3"/><path d="M655 140l14 10-14 10" fill="none" stroke="#5A201D" stroke-width="3"/>
+<path data-flow data-flow-r="5" d="M595 150h70" stroke="#5A201D" stroke-width="3"/><path d="M655 140l14 10-14 10" fill="none" stroke="#5A201D" stroke-width="3"/>
 <rect x="680" y="60" width="200" height="180" rx="10" fill="#5A201D"/>
 <text x="712" y="130" fill="#F1E8D8" font-size="17">WEAR THIS</text>
 <text x="712" y="162" fill="#F1E8D8" font-size="17">TODAY</text>
@@ -426,5 +426,6 @@ secs.forEach((s,i)=>{if(!s)return;ScrollTrigger.create({trigger:s,start:'top 40%
 </script>
 <script src="casenav.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="flow.js" defer></script>
 </body>
 </html>

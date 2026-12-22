@@ -216,9 +216,9 @@ a{color:inherit;text-decoration:none}
       <svg viewBox="0 0 1000 560" xmlns="http://www.w3.org/2000/svg" font-family="'Space Mono', monospace">
         <!-- connectors -->
         <g stroke="#5A201D" stroke-width="1.6" fill="none">
-          <path d="M300 150 C 345 150, 345 175, 388 175"/>
-          <path d="M700 140 C 655 140, 655 175, 612 175"/>
-          <path d="M500 360 L 500 405" stroke-dasharray="6 5"/>
+          <path data-flow d="M300 150 C 345 150, 345 175, 388 175"/>
+          <path data-flow d="M700 140 C 655 140, 655 175, 612 175"/>
+          <path data-flow d="M500 360 L 500 405" stroke-dasharray="6 5"/>
         </g>
         <g font-size="13" fill="#5A201D">
           <text x="312" y="142">1</text><text x="366" y="170">∞</text>
@@ -457,5 +457,6 @@ document.querySelectorAll('.sqlq .top').forEach(t=>t.addEventListener('click',()
 </script>
 <script src="casenav.js"></script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="flow.js" defer></script>
 </body>
 </html>

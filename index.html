@@ -232,14 +232,37 @@ section,header.hero,footer.contact{position:relative;z-index:0}
 #dust .dust-stage{height:min(50vh,460px)}
 /* the site draws its own cursor, so the showcase must not bring back the system one */
 @media(pointer:fine){#dust .dust-stage,#dust .dust-name,#dust button{cursor:none}}
-.pindex{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,80px);align-items:start}
-.plist{border-top:1px solid var(--line)}
+/* The shelf: the list scrolls inside its own container, the plate
+   stays put, and one drawn line becomes whichever project is active.
+   Scroll chaining is left natural, so reaching either end of the
+   list hands the scroll back to the page. */
+.pindex{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:start;
+        --shelf-h:clamp(500px,64vh,580px);--plate-h:clamp(580px,74vh,660px)}
+.plist-wrap{position:relative}
+.plist{border-top:1px solid var(--line);height:var(--shelf-h);overflow-y:auto;
+       overscroll-behavior-y:auto;scrollbar-width:thin;scrollbar-color:rgba(194,90,46,.55) transparent;
+       padding-right:14px}
+.plist::-webkit-scrollbar{width:4px}
+.plist::-webkit-scrollbar-track{background:transparent}
+.plist::-webkit-scrollbar-thumb{background:rgba(194,90,46,.55);border-radius:4px}
+/* fade edges say "more inside" without a heavy scrollbar */
+.plist-wrap::before,.plist-wrap::after{content:'';position:absolute;left:0;right:14px;height:44px;
+  pointer-events:none;z-index:2;opacity:0;transition:opacity .35s}
+.plist-wrap::before{top:0;background:linear-gradient(var(--bone),transparent)}
+.plist-wrap::after{bottom:26px;background:linear-gradient(transparent,var(--bone))}
+.plist-wrap.can-up::before{opacity:1}
+.plist-wrap.can-down::after{opacity:1}
+.shelf-foot{display:flex;align-items:center;gap:14px;margin-top:12px;
+  font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.shelf-foot .track{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden}
+.shelf-foot .track i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--sienna);
+  transform-origin:left;transform:scaleX(0)}
 .prow{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(14px,2vw,28px);align-items:baseline;
-      padding:clamp(18px,2.1vw,26px) 0;border-bottom:1px solid var(--line);position:relative;
-      transition:padding-left .45s cubic-bezier(.2,.8,.2,1);color:inherit}
+      padding:clamp(20px,2.2vw,27px) 0;border-bottom:1px solid var(--line);position:relative;
+      transition:padding-left .45s cubic-bezier(.2,.8,.2,1),opacity .35s;color:inherit;opacity:.55}
 .prow::after{content:'';position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--sienna);
              transition:width .55s cubic-bezier(.2,.8,.2,1)}
-.prow:hover,.prow.on{padding-left:12px}
+.prow:hover,.prow.on{padding-left:12px;opacity:1}
 .prow:hover::after,.prow.on::after{width:100%}
 .prow .pn{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--sienna);
           opacity:.75;transition:opacity .4s}
@@ -250,46 +273,60 @@ section,header.hero,footer.contact{position:relative;z-index:0}
           color:var(--muted);white-space:nowrap}
 .prow .pmark,.prow .psum{display:none}
 
-/* the specimen plate, a museum label, essentially */
-.pplate{position:sticky;top:clamp(90px,12vh,130px);border:1px solid var(--line);border-radius:2px;
-        background:rgba(255,255,255,.28);padding:clamp(24px,2.6vw,36px);overflow:hidden}
-.pplate .ptop{display:flex;justify-content:space-between;align-items:baseline;
+/* the specimen plate, sticky while the list scrolls beside it.
+   The line is the centrepiece now, the words are the label. */
+.pplate{position:sticky;top:clamp(88px,11vh,120px);border:1px solid var(--line);border-radius:2px;
+        background:rgba(255,255,255,.28);padding:clamp(22px,2.4vw,32px);overflow:hidden;
+        height:var(--plate-h)}
+.pplate>a{display:flex;flex-direction:column;align-items:stretch;width:100%;height:100%;color:inherit;min-height:0}
+.pplate .ptop{display:flex;justify-content:space-between;align-items:baseline;flex:none;
               font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
               color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line)}
-/* the mark is a signature, not the subject, keep it small so the words lead */
-.pplate .pfig{position:relative;display:grid;place-items:center;padding:clamp(16px,2.2vw,24px) 0;min-height:104px}
+.pplate .pfig{position:relative;flex:1;min-height:180px}
 .pplate .pfig .watermark{position:absolute;inset:0;display:grid;place-items:center;
-                         font-family:'Anton',sans-serif;font-size:clamp(58px,7vw,88px);color:var(--sienna);
+                         font-family:'Anton',sans-serif;font-size:clamp(90px,10vw,140px);color:var(--sienna);
                          opacity:.05;line-height:1;pointer-events:none;user-select:none}
-.pplate .pfig svg{width:clamp(74px,7.5vw,96px);height:auto;position:relative;z-index:2;
-                  animation:markIn .55s cubic-bezier(.2,.8,.2,1)}
-@keyframes markIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.pplate .pbody{border-top:1px solid var(--line);padding-top:18px}
-.pplate .pttl{font-family:'Fraunces',serif;font-size:clamp(19px,1.9vw,25px);line-height:1.2;margin-bottom:10px}
-.pplate .pdesc{font-size:14px;line-height:1.72;color:#4b3b31;margin-bottom:18px}
+.pplate .pfig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pplate .pbody{border-top:1px solid var(--line);padding-top:16px;flex:none}
+.pplate .pttl{font-family:'Fraunces',serif;font-size:clamp(19px,1.9vw,25px);line-height:1.2;margin-bottom:8px}
+.pplate .pdesc{font-size:13.5px;line-height:1.65;color:#4b3b31;margin-bottom:14px;
+               display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 /* what's actually in the case study, the promise, in three beats */
-.pplate .pinside{list-style:none;display:flex;flex-direction:column;gap:8px;margin:0 0 20px;
-                 padding-top:16px;border-top:1px dashed var(--line)}
+.pplate .pinside{list-style:none;display:flex;flex-direction:column;gap:7px;margin:0 0 16px;
+                 padding-top:14px;border-top:1px dashed var(--line)}
 .pplate .pinside li{position:relative;padding-left:18px;font-family:'Space Mono',monospace;
                     font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#6d5b4c;line-height:1.5}
 .pplate .pinside li::before{content:'';position:absolute;left:0;top:.52em;width:8px;height:1px;background:var(--sienna)}
+.pplate .pfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .pplate .pgo{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
              color:var(--oxblood);display:inline-flex;gap:9px;align-items:center;transition:gap .35s}
 .pplate:hover .pgo{gap:15px}
-.pplate .pmeta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.pplate .pmeta{display:flex;flex-wrap:wrap;gap:8px}
 .pplate .pmeta span{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
                     color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:5px 10px}
+.pplate .swap{animation:plateIn .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes plateIn{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.pplate .swap{animation:none}.prow{transition:none}}
 
 @media(max-width:900px){
-  /* no room for a plate, fold the mark and the description into each row */
-  .pindex{grid-template-columns:1fr;gap:0}
-  .pplate{display:none;position:static;top:auto}
-  .prow{grid-template-columns:auto 1fr auto;align-items:start}
+  /* one column: a compact sticky plate with the line, list scrolls
+     beneath it in its container, then the page takes over */
+  .pindex{grid-template-columns:1fr;gap:14px;--shelf-h:min(52svh,480px)}
+  .pplate{order:-1;top:calc(72px + env(safe-area-inset-top,0px));height:auto;z-index:5;
+          background:rgba(241,232,216,.94);backdrop-filter:blur(8px);padding:14px 18px}
+  .pplate>a{flex-direction:row;align-items:center;gap:16px}
+  .pplate .ptop{display:none}
+  .pplate .pfig{flex:none;width:104px;height:104px;min-height:0}
+  .pplate .pfig .watermark{font-size:64px}
+  .pplate .pbody{border-top:none;padding-top:0;flex:1;min-width:0}
+  .pplate .pttl{font-size:19px;margin-bottom:4px}
+  .pplate .pdesc{-webkit-line-clamp:2;font-size:12.5px;margin-bottom:6px;overflow-wrap:break-word}
+  .pplate .pinside,.pplate .pmeta{display:none}
+  .prow{grid-template-columns:auto 1fr;align-items:start;opacity:.6}
+  .prow.on{opacity:1}
   .prow .pm{display:none}
-  .prow .pmark{display:block;width:34px;opacity:.5;align-self:center}
-  .prow .pmark svg{width:100%;height:auto}
-  /* there's no plate to read here, so the row has to carry the summary itself */
-  .prow .psum{display:block;grid-column:2;font-size:13px;line-height:1.55;color:#5A4636;margin-top:7px}
+  .prow .psum{display:block;grid-column:2;font-size:13px;line-height:1.55;color:#5A4636;margin-top:6px;
+               display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 }
 
 /* GALLERY PORTAL */
@@ -644,8 +681,15 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
 <h3 class="shelf-head">The rest of the shelf</h3>
 <p class="shelf-sub">Eleven more, no repeats. The six above are the selected work; everything else lives here.</p>
 <div class="pindex">
-      <div class="plist" id="plist"></div>
-      <aside class="pplate" id="pplate"></aside>
+      <div class="plist-wrap" id="plistWrap">
+        <div class="plist" id="plist" role="group" aria-label="More projects. Scroll inside this list, or hover a project to preview it."></div>
+        <div class="shelf-foot" aria-hidden="true">
+          <span>Scroll the shelf</span>
+          <span class="track"><i id="shelfProgress"></i></span>
+          <span id="shelfCount">07 / 16</span>
+        </div>
+      </div>
+      <aside class="pplate" id="pplate" aria-label="Project preview"></aside>
     </div>
   </div>
 </section>
@@ -719,6 +763,7 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script src="music-data.js"></script>
+<script src="shelf-line.js"></script>
 <script>
 /* floating gallery teaser images */
 (function(){
@@ -834,22 +879,22 @@ const PROJECTS=[
   d:'Three workstreams from one desk, an AI-driven video pipeline run solo, learning content localised into seven languages, and internal tools measurably easier to use.',
   inside:['AI video pipeline, end to end','Seven-language rollout','+17% measured usability lift'],
   go:'Step into the studio', tags:['Synthesia','UX','+17%']},
- {href:'podcast-radio.html', t:'Podcast Radio', m:'Fun project · live', mark:'bioscope',
+ {href:'podcast-radio.html', t:'Podcast Radio', m:'Fun project · live', mark:'radio',
   s:'My curation of podcasters and topics, for you all.',
   d:'My taste, on a dial. 27 shows curated into a tactile radio. Press play, land on a fresh topic. Creators credited, audio streams from publishers.',
   inside:['27 shows, favourites weighted','Chapter hopping','Tactile chassis design'],
   go:'Press play', tags:['Fun','Curation','Live']},
- {href:'uav.html',       t:'UAV → Solar Yield',         m:'Geospatial · 3D',        mark:'contour',
+ {href:'uav.html',       t:'UAV → Solar Yield',         m:'Geospatial · 3D',        mark:'drone',
   s:'A drone survey turned into a roof’s annual solar yield.',
   d:'One campus roof in Wernigerode: photogrammetry rebuilds it in 3D, radiation modelling turns that surface into 155 MWh a year. Fly through the result yourself.',
   inside:['Drone survey → point cloud','3D photogrammetry model','155 MWh/year, modelled'],
   go:'Take the flight', tags:['QGIS','Photogrammetry','Energy']},
- {href:'bias.html',      t:'Bias & Artificial Intelligence', m:'Research · interactive', mark:'curves',
+ {href:'bias.html',      t:'Bias & Artificial Intelligence', m:'Research · interactive', mark:'scales',
   s:'The four doors bias walks through, and a fairness explorer to test them.',
   d:'How bias enters a model, the four high-stakes arenas where it costs people most, and what actually counters it, with a live explorer for the trade-offs.',
   inside:['Four sources of bias','Four arenas where it bites','Interactive fairness explorer'],
   go:'Try the explorer', tags:['AI ethics','Fairness','Interactive']},
- {href:'agriculture.html',t:'The Future of Farming',    m:'Tech assessment',        mark:'radar',
+ {href:'agriculture.html',t:'The Future of Farming',    m:'Tech assessment',        mark:'sprout',
   s:'Which food-system technologies are actually ready, ranked and sequenced.',
   d:'What could realistically make US and UK food systems sustainable: a PESTEL scan, eight technologies placed by maturity, and four SDG-aligned bets ranked by impact.',
   inside:['PESTEL + megatrend scan','Eight technologies, by maturity','Four bets, ranked'],
@@ -861,41 +906,107 @@ const PROJECTS=[
   go:'See the growth loop', tags:['Media','Community','28× growth']}
 ];
 (function(){
-  const list=document.getElementById('plist'), plate=document.getElementById('pplate');
+  const list=document.getElementById('plist'), plate=document.getElementById('pplate'),
+        wrap=document.getElementById('plistWrap'), progress=document.getElementById('shelfProgress'),
+        count=document.getElementById('shelfCount');
   if(!list||!plate)return;
   list.innerHTML=PROJECTS.map((p,i)=>`<a class="prow" href="${p.href}" data-hov data-i="${i}">
       <span class="pn">${String(i+7).padStart(2,'0')}</span>
       <span class="pt">${p.t}</span>
       <span class="pm">${p.m}</span>
-      <span class="pmark">${MARKS[p.mark]}</span>
       <span class="psum">${p.s}</span>
     </a>`).join('');
   const rows=[...list.querySelectorAll('.prow')];
+
+  /* the plate is built once; only its words swap, the canvas and its
+     line persist so the morph has something to morph from */
+  plate.innerHTML=`<a data-hov>
+      <div class="ptop"><span class="pfig-no"></span><span class="pfig-meta"></span></div>
+      <div class="pfig" aria-hidden="true">
+        <span class="watermark"></span>
+        <canvas id="shelfCanvas"></canvas>
+      </div>
+      <div class="pbody">
+        <div class="pttl"></div>
+        <p class="pdesc"></p>
+        <ul class="pinside"></ul>
+        <div class="pfoot">
+          <span class="pgo"></span>
+          <div class="pmeta"></div>
+        </div>
+      </div>
+    </a>`;
+  const link=plate.querySelector('a'), body=plate.querySelector('.pbody'),
+        elNo=plate.querySelector('.pfig-no'), elMeta=plate.querySelector('.pfig-meta'),
+        elMark=plate.querySelector('.watermark'), elTtl=plate.querySelector('.pttl'),
+        elDesc=plate.querySelector('.pdesc'), elInside=plate.querySelector('.pinside'),
+        elGo=plate.querySelector('.pgo'), elTags=plate.querySelector('.pmeta');
+  const line=window.ShelfLine?ShelfLine.create(document.getElementById('shelfCanvas')):null;
+
   let active=-1;
   function show(i){
-    if(i===active)return; active=i;
-    const p=PROJECTS[i];
-    rows.forEach((r,j)=>r.classList.toggle('on',j===i));
-    plate.innerHTML=`<a href="${p.href}" data-hov style="display:block;color:inherit">
-        <div class="ptop"><span>Fig. ${String(i+7).padStart(2,'0')}</span><span>${p.m}</span></div>
-        <div class="pfig" style="color:var(--sienna)">
-          <span class="watermark">${String(i+7).padStart(2,'0')}</span>
-          ${MARKS[p.mark]}
-        </div>
-        <div class="pbody">
-          <div class="pttl">${p.t}</div>
-          <p class="pdesc">${p.d}</p>
-          <ul class="pinside">${p.inside.map(x=>`<li>${x}</li>`).join('')}</ul>
-          <span class="pgo">${p.go} <span>→</span></span>
-          <div class="pmeta">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
-        </div>
-      </a>`;
+    if(i===active||!PROJECTS[i])return; active=i;
+    const p=PROJECTS[i],no=String(i+7).padStart(2,'0');
+    rows.forEach((r,j)=>{
+      r.classList.toggle('on',j===i);
+      if(j===i)r.setAttribute('aria-current','true');else r.removeAttribute('aria-current');
+    });
+    link.href=p.href;
+    link.setAttribute('aria-label','Open '+p.t);
+    elNo.textContent='Fig. '+no;
+    elMeta.textContent=p.m;
+    elMark.textContent=no;
+    elTtl.textContent=p.t;
+    elDesc.textContent=p.d;
+    elInside.innerHTML=p.inside.map(x=>`<li>${x}</li>`).join('');
+    elGo.innerHTML=p.go+' <span>\u2192</span>';
+    elTags.innerHTML=p.tags.map(t=>`<span>${t}</span>`).join('');
+    if(count)count.textContent=no+' / 16';
+    if(line)line.set(p.mark);
+    body.classList.remove('swap');void body.offsetWidth;body.classList.add('swap');
   }
+
+  /* who is in charge of the active row: hover, then focus, then
+     whichever row sits nearest the middle of the scroll container */
+  let hovering=false,focused=false,userScrolled=false;
+  /* scroll position maps across the whole shelf, so the line walks
+     every project from first to last as the list travels */
+  function scrollRow(){
+    const max=list.scrollHeight-list.clientHeight;
+    const f=max>0?list.scrollTop/max:0;
+    return Math.round(f*(rows.length-1));
+  }
+  ['wheel','touchstart','keydown'].forEach(ev=>
+    list.addEventListener(ev,()=>{userScrolled=true;},{passive:true}));
+  let ticking=false;
+  function onScroll(){
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(()=>{
+      ticking=false;
+      const max=list.scrollHeight-list.clientHeight;
+      const f=max>0?list.scrollTop/max:0;
+      if(progress)progress.style.transform=`scaleX(${f.toFixed(4)})`;
+      if(wrap){
+        wrap.classList.toggle('can-up',list.scrollTop>8);
+        wrap.classList.toggle('can-down',list.scrollTop<max-8);
+      }
+      if(userScrolled&&!hovering&&!focused)show(scrollRow());
+    });
+  }
+  list.addEventListener('scroll',onScroll,{passive:true});
+
   rows.forEach((r,i)=>{
-    r.addEventListener('mouseenter',()=>show(i));
-    r.addEventListener('focus',()=>show(i));
+    r.addEventListener('mouseenter',()=>{hovering=true;show(i);});
+    r.addEventListener('focus',()=>{
+      focused=true;show(i);
+      r.scrollIntoView({block:'nearest'});
+    });
+    r.addEventListener('blur',()=>{focused=false;});
   });
+  list.addEventListener('mouseleave',()=>{hovering=false;if(userScrolled)show(scrollRow());});
+
   show(0);
+  onScroll();
 })();
 
 /* project tilt */

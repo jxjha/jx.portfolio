@@ -33,7 +33,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 @media (hover:none){body{cursor:auto}.cursor,.cursor-ring{display:none}}
 
 /* topbar */
-.topbar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(20px,4vw,48px);background:linear-gradient(180deg,rgba(61,23,18,.95),rgba(61,23,18,0));backdrop-filter:blur(6px)}
+.topbar{position:sticky;top:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:18px max(4vw,calc((100vw - 1240px)/2));background:linear-gradient(180deg,rgba(61,23,18,.95),rgba(61,23,18,0));backdrop-filter:blur(6px)}
 .topbar a,.topbar span{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
 .topbar a{display:inline-flex;gap:8px;align-items:center;opacity:.85;transition:opacity .3s}
 .topbar a:hover{opacity:1}
@@ -41,34 +41,37 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 .topbar .cnt{color:var(--muted)}
 
 /* hero */
-.lib-hero{position:relative;padding:clamp(24px,5vh,54px) 0 clamp(30px,6vh,64px);overflow:hidden}
+.lib-hero{position:relative;padding:clamp(18px,3.5vh,36px) 0 clamp(18px,3.5vh,36px);overflow:hidden}
 .lib-glow{position:absolute;left:50%;top:40%;width:min(1000px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(194,90,46,.2),transparent 62%);pointer-events:none}
 .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,4vw,60px);align-items:center}
-.lib-h{font-family:'Anton',sans-serif;font-size:clamp(44px,8.4vw,124px);line-height:.84;text-transform:uppercase;margin:14px 0 0}
+.lib-h{font-family:'Anton',sans-serif;font-size:clamp(44px,8.4vw,124px);line-height:.98;text-transform:uppercase;margin:14px 0 0}
 .lib-sub{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(15px,1.7vw,21px);opacity:.74;margin-top:20px;max-width:44ch}
 .lib-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .lib-stats span{font-size:11px;letter-spacing:.1em;padding:8px 14px;border:1px solid rgba(241,232,216,.22);border-radius:100px;color:rgba(241,232,216,.8)}
 
 /* ── 3D turntable ── */
-.deck-scene{perspective:1500px;perspective-origin:50% 46%;display:flex;justify-content:center;align-items:center;padding:20px 0}
+.deck-scene{perspective:1500px;perspective-origin:50% 46%;display:flex;justify-content:center;align-items:center;padding:4px 0}
 .deck{position:relative;width:min(460px,84vw);height:min(306px,58vw);transform-style:preserve-3d;transform:rotateX(45deg);will-change:transform}
 .plinth{position:absolute;inset:0;background:linear-gradient(150deg,#25150f,#160c09);border-radius:16px;box-shadow:0 44px 76px -24px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.06)}
 .platter{position:absolute;height:88%;aspect-ratio:1;left:5%;top:6%;transform:translateZ(14px);border-radius:50%;background:#0c0706;box-shadow:0 8px 24px rgba(0,0,0,.6),inset 0 0 0 3px rgba(255,255,255,.05)}
-.record{position:absolute;inset:4%;border-radius:50%;background:repeating-radial-gradient(circle at center,#150c0a 0 2px,#2a1813 2px 3px);animation:spin 30s linear infinite}
+.record{position:absolute;inset:4%;border-radius:50%;background:repeating-radial-gradient(circle at center,#120a08 0 1px,#241511 1px 2px,#0d0706 2px 4px);animation:spin 30s linear infinite}
 .record.spin{animation-duration:3.6s}
-.strobe{position:absolute;inset:-1%;border-radius:50%;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 1.4deg,transparent 1.4deg 7deg)}
+.strobe{position:absolute;inset:1.5%;border-radius:50%;background:repeating-conic-gradient(rgba(241,232,216,.28) 0 1deg,transparent 1deg 6deg);-webkit-mask:radial-gradient(circle,transparent 0 91%,#000 92% 97%,transparent 98%);mask:radial-gradient(circle,transparent 0 91%,#000 92% 97%,transparent 98%)}
 .rlabel{position:absolute;top:50%;left:50%;width:40%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 30%,hsl(var(--rh,22) 62% 46%),#3b1109);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.12);padding:4px;transition:background .6s}
-.rlabel b{font-family:'Anton',sans-serif;font-size:12px;line-height:.95;color:var(--bone);max-width:94%}
+.rlabel b{font-family:'Anton',sans-serif;font-size:clamp(11px,2.6vw,15px);line-height:1;color:var(--bone);max-width:92%;text-transform:uppercase}
+.rlabel .rl-brand{font-size:8px;font-weight:700;color:rgba(241,232,216,.92);letter-spacing:.18em;margin:0 0 4px}
 .rlabel span{font-size:7px;color:rgba(255,255,255,.65);margin-top:3px;letter-spacing:.06em}
 .spindle{position:absolute;top:50%;left:50%;width:4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#d9c9a8}
 /* Tonearm rests off the vinyl (8deg, tip clear of the record edge) and swings on when playing: JS drives --arm from -38deg at the outer groove to -24deg near the label as the track progresses. */
 .tonearm{position:absolute;top:20%;right:6%;width:46%;height:7px;border-radius:7px;background:linear-gradient(90deg,#241512 0 16%,#f1e8d8 16% 100%);transform-origin:right center;transform:translateZ(22px) rotate(var(--arm,8deg));transition:transform 1s cubic-bezier(.34,1.25,.5,1);box-shadow:0 4px 8px rgba(0,0,0,.5)}
 @media(prefers-reduced-motion:reduce){.tonearm{transition:none}}
 .tonearm::after{content:'';position:absolute;right:-9px;top:-10px;width:28px;height:28px;border-radius:50%;background:linear-gradient(145deg,#e9ddc8,#a9977a);box-shadow:0 3px 7px rgba(0,0,0,.5)}
-.tonearm::before{content:'';position:absolute;left:-3px;top:-4px;width:15px;height:15px;background:#1a0f0b;border-radius:3px}
-.deck .brand{position:absolute;left:6%;bottom:8%;font-family:'Anton',sans-serif;font-size:11px;color:rgba(241,232,216,.4);letter-spacing:.12em;transform:translateZ(12px)}
-.deck .btns{position:absolute;right:7%;bottom:14%;display:flex;flex-direction:column;gap:7px;transform:translateZ(12px)}
-.deck .btns b{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e9ddc8,#8a7a5a);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.tonearm::before{content:'';position:absolute;left:-8px;top:-5px;width:24px;height:16px;background:linear-gradient(145deg,#3a241c,#160c09);border:1px solid rgba(241,232,216,.35);border-radius:3px;transform:rotate(-18deg);box-shadow:0 3px 6px rgba(0,0,0,.55)}
+.deck .brand{position:absolute;left:6%;bottom:8%;font-family:'Anton',sans-serif;font-size:11px;color:rgba(241,232,216,.78);letter-spacing:.12em;transform:translateZ(12px)}
+.deck .btns{position:absolute;right:6%;bottom:10%;display:flex;gap:14px;transform:translateZ(12px)}
+.deck .knob{display:flex;flex-direction:column;align-items:center;gap:4px}
+.deck .knob i{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1e8d8,#8a7a5a);box-shadow:0 2px 4px rgba(0,0,0,.55),inset 0 0 0 2px rgba(0,0,0,.25)}
+.deck .knob em{font-family:'Space Mono',monospace;font-style:normal;font-size:7px;letter-spacing:.14em;color:rgba(241,232,216,.72)}
 .deck .led{position:absolute;right:7%;top:12%;width:8px;height:8px;border-radius:50%;background:#6a2a1a;transform:translateZ(12px);transition:background .3s,box-shadow .3s}
 .playing-audio .deck .led{background:var(--sienna-2);box-shadow:0 0 8px var(--sienna-2)}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -78,35 +81,48 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 .levels i{flex:1;background:linear-gradient(180deg,var(--sienna-2),rgba(194,90,46,.25));border-radius:2px;height:8%;transition:height .12s linear}
 
 /* ── the crate ── */
-.crate{padding:clamp(30px,6vh,60px) 0 40px}
+.crate{padding:clamp(24px,4vh,44px) 0 72px}
 .crate-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid rgba(241,232,216,.16);padding-bottom:14px;margin-bottom:clamp(24px,4vh,40px)}
 .crate-head h2{font-family:'Anton',sans-serif;font-size:clamp(24px,3.4vw,44px);text-transform:uppercase;letter-spacing:.01em}
-.crate-head .hint{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.crate-head .hint{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(241,232,216,.88)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:clamp(18px,2.4vw,30px)}
 
 .sleeve{position:relative;text-align:left;display:flex;flex-direction:column;gap:12px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .sleeve:hover{transform:translateY(-6px)}
 .art{position:relative;aspect-ratio:1;border-radius:4px;overflow:hidden;isolation:isolate;box-shadow:0 18px 40px -16px rgba(0,0,0,.75)}
-.art .cover{position:absolute;inset:0;z-index:3;border-radius:4px;
-  background:
-    radial-gradient(circle at 26% 22%, hsl(var(--h) 68% 50% / .95), transparent 58%),
-    radial-gradient(circle at 78% 80%, hsl(var(--h) 58% 22% / .95), transparent 62%),
-    linear-gradient(150deg, #1c0f0b, #0d0807);
-  box-shadow:inset 0 0 0 1px rgba(241,232,216,.14), inset 0 1px 0 rgba(255,255,255,.12);
+.art{container-type:inline-size}
+.art .cover{position:absolute;inset:0;z-index:3;border-radius:4px;overflow:hidden;
+  background:var(--bg,#3d1712);color:var(--fg,#F1E8D8);
+  box-shadow:inset 0 0 0 1px rgba(241,232,216,.18), inset 0 1px 0 rgba(255,255,255,.12);
   transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-.art .cover::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 1px,transparent 1px 9px);opacity:.6}
-.art .cnum{position:absolute;left:14px;bottom:12px;z-index:4;font-family:'Anton',sans-serif;font-size:30px;line-height:1;color:rgba(241,232,216,.9);text-shadow:0 2px 10px rgba(0,0,0,.5)}
-.art .cmark{position:absolute;right:12px;top:12px;z-index:4;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:rgba(241,232,216,.72)}
+.art .pat{position:absolute;inset:0;opacity:.9}
+.pat-rings{background:repeating-radial-gradient(circle at 78% 18%,transparent 0 14px,var(--ac) 14px 16px,transparent 16px 30px)}
+.pat-stripes{background:repeating-linear-gradient(115deg,transparent 0 18px,color-mix(in srgb,var(--ac) 55%,transparent) 18px 21px)}
+.pat-sun{background:radial-gradient(circle at 50% 118%,var(--ac) 0 34%,transparent 35%),repeating-linear-gradient(0deg,transparent 0 16px,rgba(241,232,216,.14) 16px 17px)}
+.pat-grid{background:repeating-linear-gradient(0deg,rgba(241,232,216,.13) 0 1px,transparent 1px 22px),repeating-linear-gradient(90deg,rgba(241,232,216,.13) 0 1px,transparent 1px 22px)}
+.pat-dots{background:radial-gradient(circle,var(--ac) 2.2px,transparent 2.8px);background-size:20px 20px;background-position:72% 12%}
+.pat-bars{background:linear-gradient(90deg,transparent 58%,var(--ac) 58% 64%,transparent 64% 70%,var(--ac) 70% 73%,transparent 73% 79%,var(--ac) 79% 88%,transparent 88%)}
+.pat-arc{background:radial-gradient(circle at -10% 110%,transparent 0 52%,var(--ac) 53% 55%,transparent 56% 66%,var(--ac) 67% 68%,transparent 69%)}
+.pat-diag{background:linear-gradient(135deg,transparent 0 58%,var(--ac) 58% 72%,transparent 72%)}
+.pat-wave{background:repeating-radial-gradient(circle at 50% 135%,transparent 0 12px,color-mix(in srgb,var(--ac) 70%,transparent) 12px 14px,transparent 14px 26px)}
+.pat-blocks{background:linear-gradient(90deg,var(--ac) 0 22%,transparent 22%),linear-gradient(0deg,transparent 0 72%,color-mix(in srgb,var(--ac) 45%,transparent) 72%)}
+.pat-horizon{background:linear-gradient(0deg,var(--ac) 0 26%,transparent 26%),radial-gradient(circle at 74% 30%,var(--fg) 0 9%,transparent 10%)}
+.pat-cross{background:linear-gradient(90deg,transparent 0 68%,color-mix(in srgb,var(--ac) 65%,transparent) 68% 74%,transparent 74%),linear-gradient(0deg,transparent 0 30%,color-mix(in srgb,var(--ac) 65%,transparent) 30% 35%,transparent 35%)}
+.art .ctop{position:absolute;left:7%;right:7%;top:6%;z-index:4;display:flex;justify-content:space-between;font-size:8.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.92}
+.art .ctitle{position:absolute;left:7%;right:16%;bottom:20%;z-index:4;font-family:'Anton',sans-serif;font-size:12.5cqw;line-height:.98;text-transform:uppercase;text-wrap:balance}
+.art .cmood{position:absolute;left:7%;bottom:7%;z-index:4;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.88}
 .art .disc{position:absolute;top:50%;right:6%;z-index:2;width:76%;aspect-ratio:1;transform:translate(0,-50%);border-radius:50%;
-  background:repeating-radial-gradient(circle at center,#140b09 0 2px,#291711 2px 3px);
+  background:repeating-radial-gradient(circle at center,#120a08 0 1px,#241511 1px 2px,#0d0706 2px 4px);
   box-shadow:0 10px 26px rgba(0,0,0,.6);transition:transform .45s cubic-bezier(.2,.8,.2,1);animation:spin 24s linear infinite;animation-play-state:paused}
-.art .disc::after{content:'';position:absolute;top:50%;left:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 30%, hsl(var(--h) 64% 48%), #3a1109);box-shadow:inset 0 0 0 2px rgba(255,255,255,.1)}
+.art .disc::after{content:'';position:absolute;top:50%;left:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 32% 30%,var(--ac,#C25A2E),#3a1109);box-shadow:inset 0 0 0 2px rgba(255,255,255,.14)}
 .sleeve:hover .disc,.sleeve.active .disc{transform:translate(34%,-50%)}
 .sleeve.active .disc{animation-play-state:running}
 .sleeve:hover .cover{transform:translateX(-5%) rotate(-1.2deg)}
-.art .play{position:absolute;left:50%;top:50%;z-index:5;transform:translate(-50%,-50%) scale(.86);width:52px;height:52px;border-radius:50%;background:rgba(13,9,8,.62);backdrop-filter:blur(4px);border:1px solid rgba(241,232,216,.5);display:flex;align-items:center;justify-content:center;font-size:14px;opacity:0;transition:opacity .3s,transform .3s}
-.sleeve:hover .play{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.sleeve.active .play{opacity:1;transform:translate(-50%,-50%) scale(1);background:var(--sienna);border-color:var(--sienna)}
+.art .play{position:absolute;right:6%;bottom:6%;z-index:5;width:46px;height:46px;border-radius:50%;background:rgba(13,9,8,.78);border:1px solid rgba(241,232,216,.75);display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--bone);opacity:1;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:background .3s,transform .3s}
+.sleeve:hover .play{transform:scale(1.07)}
+.sleeve.active .play{background:var(--sienna);border-color:var(--sienna)}
+.sleeve:focus-visible,.ctrl button:focus-visible,.topbar a:focus-visible{outline:2px solid var(--sienna-2);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.record,.art .disc{animation:none}.sleeve,.art .cover,.art .disc{transition:none}}
 .meta{display:flex;flex-direction:column;gap:5px}
 .meta .tn{font-family:'Fraunces',serif;font-size:19px;line-height:1.15}
 .meta .tm{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -166,9 +182,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
   .grid{grid-template-columns:repeat(2,1fr);gap:14px}
   .meta .tn{font-size:15px}
   .meta .tm{font-size:9px}
-  .art .cnum{font-size:22px;left:10px;bottom:9px}
-  .art .cmark{display:none}
-  .art .play{width:42px;height:42px;font-size:12px}
+  .art .play{width:44px;height:44px;font-size:14px}
 
   .bar-in{flex-wrap:wrap;gap:10px 14px;padding:12px 20px}
   .ctrl{order:2}
@@ -181,7 +195,6 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 
 /* touch devices never fire :hover, the disc peek and play badge must not depend on it */
 @media(hover:none){
-  .art .play{opacity:1;transform:translate(-50%,-50%) scale(1)}
   .art .disc{transform:translate(22%,-50%)}
   .art .cover{transform:translateX(-3%) rotate(-.8deg)}
   .sleeve:hover{transform:none}
@@ -247,7 +260,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 <div class="topbar">
   <a href="index.html" data-hov>← Back</a>
   <span class="title">THE RECORD LIBRARY</span>
-  <span class="cnt" id="topCount">13 SIDES</span>
+  <span class="cnt" id="topCount">12 SIDES</span>
 </div>
 
 <header id="main" class="lib-hero">
@@ -258,7 +271,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
       <h1 class="lib-h">The Record<br>Library</h1>
       <p class="lib-sub">Where the analytical brain switches off. Beats made late, mixed loud, kept honest.</p>
       <div class="lib-stats">
-        <span id="stTracks">13 tracks</span>
+        <span id="stTracks">12 tracks</span>
         <span>1 already sold</span>
         <span>Made on headphones</span>
       </div>
@@ -269,12 +282,12 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
         <div class="plinth"></div>
         <div class="platter">
           <div class="record" id="record"><div class="strobe"></div></div>
-          <div class="rlabel" id="rlabel"><b id="rlTitle">JX</b><span>45 RPM</span></div>
+          <div class="rlabel" id="rlabel"><span class="rl-brand">JX·AUDIO</span><b id="rlTitle">Pick a record</b><span>45 RPM · SIDE A</span></div>
           <div class="spindle"></div>
         </div>
         <div class="tonearm" id="tonearm"></div>
         <div class="led"></div>
-        <div class="btns"><b></b><b></b></div>
+        <div class="btns"><span class="knob"><i></i><em>START</em></span><span class="knob"><i></i><em>SPEED</em></span></div>
         <div class="brand">JX·AUDIO</div>
       </div>
     </div>
@@ -284,7 +297,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
 <main class="crate wrap">
   <div class="crate-head">
     <h2>The Crate</h2>
-    <span class="hint">◆ Click a sleeve to drop the needle</span>
+    <span class="hint">▶ Tap a sleeve to drop the needle</span>
   </div>
   <div class="grid" id="grid"></div>
 </main>
@@ -300,7 +313,7 @@ button{font:inherit;color:inherit;background:none;border:none;cursor:none}
       <button class="shuffle" id="shuf" data-hov aria-label="Shuffle" title="Shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h4.2c4.6 0 5.4 12 10 12H21"/><path d="M17.5 14.5 21 18l-3.5 3.5"/><path d="M3 18h4.2c1.9 0 3.1-2 4.3-4.6"/><path d="M13.8 8.4C15 6.1 16 6 17.2 6H21"/><path d="M17.5 2.5 21 6l-3.5 3.5"/></svg></button>
     </div>
     <div class="bnow">
-      <div class="bt" id="bTitle"><b>Pick a record</b> <em>· the crate is below</em></div>
+      <div class="bt" id="bTitle"><b>Pick a record</b> <em>· tap a sleeve to play</em></div>
       <div class="seek" id="seek" data-hov><i id="fill"></i><b id="knob"></b></div>
     </div>
     <div class="btime"><span id="tCur">0:00</span> / <span id="tDur">0:00</span></div>
@@ -327,23 +340,41 @@ let cur=-1,playing=false,shuffle=false;
 document.getElementById('topCount').textContent=TRACKS.length+' SIDES';
 document.getElementById('stTracks').textContent=TRACKS.length+' tracks';
 
+/* sleeve artwork: one bone/oxblood/sienna family, distinct composition per track */
+const ART={
+ 'zen':            {bg:'#E9DFC9',fg:'#3d1712',ac:'#C25A2E',pat:'rings'},
+ 'evening-party':  {bg:'#5A201D',fg:'#F1E8D8',ac:'#E8A33D',pat:'sun'},
+ 'too-hard':       {bg:'#1c0f0b',fg:'#F1E8D8',ac:'#C25A2E',pat:'blocks'},
+ 'vocals-and-hard':{bg:'#C25A2E',fg:'#241009',ac:'#F1E8D8',pat:'bars'},
+ 'bass-round':     {bg:'#2b100c',fg:'#F1E8D8',ac:'#E2703A',pat:'arc'},
+ 'chalti-gaadi':   {bg:'#E2703A',fg:'#2b100c',ac:'#5A201D',pat:'stripes'},
+ 'dance-and-vibes':{bg:'#3d1712',fg:'#F1E8D8',ac:'#E8A33D',pat:'dots'},
+ 'fun-and-chill':  {bg:'#DCC7A3',fg:'#3d1712',ac:'#9CAF88',pat:'horizon'},
+ 'bouncy':         {bg:'#F1E8D8',fg:'#5A201D',ac:'#C25A2E',pat:'wave'},
+ 'sitaar':         {bg:'#7A2E1B',fg:'#F1E8D8',ac:'#E8A33D',pat:'grid'},
+ 'slow-and-moody': {bg:'#4A3428',fg:'#F1E8D8',ac:'#B8A88F',pat:'diag'},
+ 'slow-synth-dark':{bg:'#160c09',fg:'#DCC7A3',ac:'#8A5A44',pat:'cross'}
+};
+const artFor=t=>ART[t.slug]||{bg:'#3d1712',fg:'#F1E8D8',ac:'#C25A2E',pat:'rings'};
 /* build the crate */
-grid.innerHTML=TRACKS.map((t,i)=>`
-  <button class="sleeve" data-hov data-i="${i}" style="--h:${t.hue}">
+grid.innerHTML=TRACKS.map((t,i)=>{const a=artFor(t);return `
+  <button class="sleeve" data-hov data-i="${i}" aria-label="Play ${t.title}" style="--bg:${a.bg};--fg:${a.fg};--ac:${a.ac}">
     <div class="art">
       <div class="disc"></div>
       <div class="cover">
-        <span class="cnum">${String(i+1).padStart(2,'0')}</span>
-        <span class="cmark">JX·AUDIO</span>
+        <span class="pat pat-${a.pat}"></span>
+        <span class="ctop"><span>JX·AUDIO</span><span>${String(i+1).padStart(2,'0')}</span></span>
+        <span class="ctitle">${t.title}</span>
+        <span class="cmood">${t.mood||''}</span>
       </div>
-      <span class="play">▶</span>
+      <span class="play" aria-hidden="true">▶</span>
     </div>
     <div class="meta">
       <span class="tn">${t.title}</span>
       <span class="tm">${t.mood||''}</span>
       ${t.tag?`<span class="tagpill">${t.tag}</span>`:''}
     </div>
-  </button>`).join('');
+  </button>`;}).join('');
 const sleeves=[...grid.querySelectorAll('.sleeve')];
 sleeves.forEach(s=>s.addEventListener('click',()=>select(+s.dataset.i)));
 
@@ -416,7 +447,7 @@ window.addEventListener('touchend',()=>{dragging=false;});
 
 /* the bar wraps to two rows on narrow screens, reserve exactly its height */
 const barEl=document.querySelector('.bar');
-function fitBar(){document.body.style.paddingBottom=(barEl.offsetHeight+18)+'px';}
+function fitBar(){document.body.style.paddingBottom=(barEl.offsetHeight+64)+'px';}
 addEventListener('resize',fitBar);
 addEventListener('load',fitBar);
 fitBar();

@@ -92,6 +92,12 @@
       poly(c,[[96,290],[86,360],[176,292]]);
       box(c,108,198,38,54,6); box(c,180,160,38,92,6); box(c,252,118,38,134,6);
     },
+    agv(c){
+      const eye=(x,y)=>{frame(c,x,y,88,88,12,22);box(c,x+29,y+29,30,30,4);};
+      eye(76,40); eye(236,40); eye(76,190);
+      [[206,60],[190,120],[206,190],[244,160],[290,196],[252,232],[322,244],[206,250],[322,160]].forEach(p=>box(c,p[0],p[1],28,28,4));
+      path(c,'M40 350C120 300 260 390 360 330',false,18);
+    },
     people(c){
       disc(c,200,106,48); path(c,'M118 250c0-60 36-88 82-88s82 28 82 88Z',true);
       [70,330].forEach(x=>{disc(c,x,212,32);path(c,`M${x-54} 318c0-42 23-62 54-62s54 20 54 62Z`,true);});
@@ -99,10 +105,11 @@
     }
   };
 
-  /* ---------- the thirteen ---------- */
+  /* ---------- the projects ---------- */
   window.DUST_PROJECTS=[
     {t:'GTM Analytics Copilot',  m:'Side project · 2026 · live',          shape:'chat',     href:'gtm.html'},
     {t:'Jx CRM',                 m:'Side project · 2026 · live',          shape:'people',   href:'crm.html'},
+    {t:'Scooter AGV',            m:'Robotics prototype · in progress', shape:'agv', href:'scooter-agv.html'},
     {t:'Burgergrill Meister',    m:'Side project · 2026 · live',   shape:'burger',   href:'burgir.html'},
     {t:'Vedang Yog Studio',      m:'Client website · live',        shape:'lotus',    href:'vedang.html'},
     {t:'ReVamp Smart Wardrobe',  m:'Product · 2022–23',            shape:'hanger',   href:'revamp.html'},

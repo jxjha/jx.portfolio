@@ -7,6 +7,7 @@
   const ORDER=[
     {f:'gtm.html',         t:'GTM Analytics Copilot'},
     {f:'crm.html',         t:'Jx CRM'},
+    {f:'scooter-agv.html', t:'Scooter AGV'},
     {f:'burgir.html',      t:'Burgergrill Meister'},
     {f:'vedang.html',      t:'Vedang Yoga'},
     {f:'revamp.html',      t:'ReVamp — Smart Wardrobe'},

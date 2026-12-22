@@ -598,13 +598,14 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
             <g><rect x="70" y="232" width="168" height="96" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="90" cy="252" r="5" fill="#5A201D"/><text x="106" y="256" font-size="11" fill="#5a4a38">03 · Multimedia</text><text x="90" y="306" font-size="9" fill="#8a7a63">Bosch Rexroth</text></g>
             <g><rect x="386" y="224" width="168" height="70" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="406" cy="244" r="5" fill="#3a4a4a"/><text x="422" y="248" font-size="11" fill="#5a4a38">04 · Data &amp; BI</text><text x="406" y="280" font-size="9" fill="#8a7a63">Bosch Rexroth</text></g>
             <g><rect x="386" y="306" width="168" height="58" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="406" cy="330" r="5" fill="#A8583C"/><text x="422" y="334" font-size="11" fill="#5a4a38">05 · Hochschule Harz</text></g>
+            <g><rect x="70" y="338" width="168" height="34" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="90" cy="355" r="5" fill="#7a3b8f"/><text x="106" y="359" font-size="11" fill="#5a4a38">06 · 0→1 Venture</text></g>
           </g>
           <!-- cars -->
           <circle cx="313" cy="150" r="4" fill="#C25A2E"/><circle cx="329" cy="250" r="4" fill="#5A201D"/>
         </svg>
       </a>
       <div class="city-copy">
-        <p class="reveal">Instead of a CV timeline: a little city. Five buildings for five chapters of work, from a scooter startup to a university full of case studies. Click any building to see what I made there.</p>
+        <p class="reveal">Instead of a CV timeline: a little city. Six buildings for six chapters of work, from a scooter startup to a university full of case studies. Click any building to see what I made there.</p>
         <a href="journey.html" class="enter-street reveal" data-hov>Walk the street →</a>
         <p class="mono reveal" style="font-size:11px;color:var(--muted);margin-top:18px">Top-down on arrival · a building reveals with every scroll.</p>
       </div>
@@ -773,6 +774,7 @@ const MARKS={
   bioscope:SVG(`<path d="M26 44h68a6 6 0 0 1 6 6v26a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6V50a6 6 0 0 1 6-6Z"/><circle cx="42" cy="63" r="8"/><circle cx="60" cy="63" r="8"/><circle cx="78" cy="63" r="8"/><path d="M32 44V36h56v8"/><path d="M20 58h-7M13 58v-9l-6-4"/><circle cx="7" cy="45" r="4"/><path d="M34 88l-8 16M86 88l8 16"/>`),
   chat:SVG(`<rect x="18" y="24" width="84" height="62" rx="12"/><path d="M36 86l-4 18 24-18"/><path d="M40 70V58M60 70V44M80 70V36"/>`),
   people:SVG(`<circle cx="60" cy="38" r="13"/><path d="M38 80c0-16 10-23 22-23s22 7 22 23Z"/><circle cx="24" cy="58" r="8"/><circle cx="96" cy="58" r="8"/><path d="M10 90c0-11 6-16 14-16s14 5 14 16M82 90c0-11 6-16 14-16s14 5 14 16"/><path d="M38 100h44"/>`),
+  agv:SVG(`<rect x="22" y="16" width="26" height="26" rx="3"/><rect x="72" y="16" width="26" height="26" rx="3"/><rect x="22" y="64" width="26" height="26" rx="3"/><path d="M62 64h12v12H62zM86 80h12v12H86z"/><path d="M14 108c24-12 68 10 92-4" stroke-dasharray="8 7"/>`),
   lotus:SVG(`<path d="M60 40c-6 12-6 30 0 46 6-16 6-34 0-46Z"/><path d="M60 86c-9-8-23-11-35-5 7 14 23 18 35 5Z"/><path d="M60 86c9-8 23-11 35-5-7 14-23 18-35 5Z"/><path d="M60 86c-6-12-19-22-33-22-2 16 12 29 33 22Z"/><path d="M60 86c6-12 19-22 33-22 2 16-12 29-33 22Z"/><path d="M22 90c12 6 64 6 76 0"/>`)
 };
 /* Each entry carries three levels of promise: `s` is the one-line summary the
@@ -789,6 +791,11 @@ const PROJECTS=[
   d:'Built to replace a spreadsheet of applications: overdue follow-ups on one screen, a drag-and-drop pipeline, a network you keep warm, and Claude drafting the messages.',
   inside:['Today view of what needs you','Pipeline board from Wishlist to Offer','Claude drafts and keyword fit score'],
   go:'Open the case study', tags:['CRM','Claude','Job search','PWA']},
+ {href:'scooter-agv.html', t:'Scooter AGV', m:'Robotics prototype · in progress', mark:'agv',
+  s:'A phone-guided kick-scooter robot that follows a line or QR checkpoints.',
+  d:'A robotics prototype still being built: a kick scooter that drives itself along a line or between QR checkpoints, guided by a phone. I own the concept, requirements, design reviews and test plan.',
+  inside:['Line and QR-checkpoint following','Requirements and design reviews','Phased test plan'],
+  go:'Open the case study', tags:['Robotics','Prototype','In progress']},
  {href:'burgir.html',    t:'Burgergrill Meister',       m:'Side project · 2026 · live', mark:'burger',
   s:'A 3D app that teaches a whole burger menu by having you build each recipe.',
   d:'Built for my own grill colleagues on part-time shifts: a 3D trainer where you assemble each of 37 recipes, get graded, and drill your weak spots. Live and already in use, and a second restaurant wants one too.',

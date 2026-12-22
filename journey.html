@@ -23,7 +23,7 @@ body{background:linear-gradient(180deg,#F0DFC0 0%,#EBC98E 55%,#E7B57A 100%);colo
 ::selection{background:var(--sienna);color:var(--bone)}
 a{color:inherit;text-decoration:none}
 #scene{position:fixed;inset:0;z-index:1}
-.scroller{position:relative;z-index:2;height:760vh;pointer-events:none}
+.scroller{position:relative;z-index:2;height:900vh;pointer-events:none}
 .cursor{position:fixed;top:0;left:0;width:10px;height:10px;border-radius:50%;background:var(--sienna);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply}
 .cursor-ring{position:fixed;top:0;left:0;width:36px;height:36px;border:1px solid var(--oxblood);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .2s,height .2s}
 .hovering .cursor{width:0;height:0}.hovering .cursor-ring{width:54px;height:54px;background:rgba(194,90,46,.14)}
@@ -260,6 +260,13 @@ function bUniversity(){const g=new THREE.Group();
   for(let i=-2;i<=2;i++){const col=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,5,14),new THREE.MeshStandardMaterial({color:0xEFE6D6}));col.position.set(i*1.5,3,4.4);col.castShadow=true;g.add(col);}
   const flag=box(0.1,3,0.1,0xd9c9a8);flag.position.set(0,19,0);g.add(flag);const cloth=box(0.1,0.9,1.4,0xC25A2E);cloth.position.set(0,20,0.75);g.add(cloth);return g;}
 
+function bStartup(){const g=new THREE.Group();
+  const b=box(11,7,9,0xEDE4D3);b.position.y=3.5;b.castShadow=b.receiveShadow=true;g.add(b);
+  const top=box(7,4,6,0xEDE4D3);top.position.set(-1.5,9,0);top.castShadow=true;g.add(top);
+  for(let i=-1;i<=1;i++){const win=box(2.4,3,0.2,0x27506b);win.position.set(i*3.2,3.4,4.55);g.add(win);}
+  const mast=box(0.18,4,0.18,0x2a2a2e);mast.position.set(3.6,9,-2);g.add(mast);
+  const tip=box(0.7,0.7,0.7,0xF3C24B);tip.position.set(3.6,11.2,-2);g.add(tip);return g;}
+
 /* ---- hero buildings + their projects ---- */
 const HERO=[
  {build:bOpen,x:-16,z:-12,k:'2018 — 2021',h:'Media, Magazine\n& Mischief',role:'Amazing Amdavad · LFA · Freelance',p:'A city-media brand to 200k, a university magazine across six editions, and a freelance camera. Loud, open, creative.',
@@ -271,7 +278,9 @@ const HERO=[
  {build:bOffice,x:16,z:-144,k:'2025',h:'Data &\nDigitalisation',role:'Bosch Rexroth AG · Sales & Distribution',p:'SAP and Power BI across 20 markets — dashboards, surveys, tool analytics. Structured and data-lit.',
   projects:[{n:'Assortment Management dashboard',link:'assortment.html'},{n:'Distributor dashboards — 20 markets'},{n:'Customer surveys — +10% response'},{n:'Tool-adoption analytics → 4 UX recs'}]},
  {build:bUniversity,x:-16,z:-190,k:'2022 — 2025',h:'Hochschule\nHarz',role:'M.Eng. · thesis + academic projects',p:'Where the case studies were born — a 1.3 thesis and a stack of projects, from smart wardrobes to solar drones.',
-  projects:[{n:"Master's Thesis — Expectation Exchange (1.3)",link:'thesis.html'},{n:'ReVamp — Smart Wardrobe',link:'revamp.html'},{n:'Drone Enterprise — SQL & BI',link:'assortment.html'},{n:'UAV Photogrammetry → Solar',link:'uav.html'},{n:'Bias & Artificial Intelligence',link:'bias.html'},{n:'Future of Sustainable Agriculture',link:'agriculture.html'}]}
+  projects:[{n:"Master's Thesis — Expectation Exchange (1.3)",link:'thesis.html'},{n:'ReVamp — Smart Wardrobe',link:'revamp.html'},{n:'Drone Enterprise — SQL & BI',link:'assortment.html'},{n:'UAV Photogrammetry → Solar',link:'uav.html'},{n:'Bias & Artificial Intelligence',link:'bias.html'},{n:'Future of Sustainable Agriculture',link:'agriculture.html'}]},
+ {build:bStartup,x:16,z:-234,k:'Feb — Oct 2026',h:'0 → 1\nVenture',role:'Stealth startup · Product & Strategy · Ulm (remote)',p:'Product and strategy for a new venture: taking ideas from ideation to market assessment, deciding what was worth building, and turning setbacks into product changes.',
+  projects:[{n:'Product discovery — ideation to market assessment'},{n:'Product strategy & go-to-market'},{n:'UX design & iteration'},{n:'Built with Claude Code · data visualisation'}]}
 ];
 /* ── LEGO STUD helper ── a single cylinder geometry, instanced per building
    so hundreds of studs cost almost nothing. Studs are the visual language. */
@@ -296,7 +305,7 @@ function studPlate(w,d,y,color,rough){
    read as the "hero brick" against the dull filler city. Each still uses
    the original bOpen/bGarage/bStudio/bOffice/bUniversity composition;
    we just recolour on top and add the stud crown. */
-const HERO_PALETTE=[0xD82E2E,0x2b6cb0,0xE8A61B,0x2f7a3f,0xE6DED1]; // red, blue, yellow, green, ivory
+const HERO_PALETTE=[0xD82E2E,0x2b6cb0,0xE8A61B,0x2f7a3f,0xE6DED1,0x7a3b8f]; // red, blue, yellow, green, ivory, plum
 const heroGroups=[];
 HERO.forEach((b,i)=>{
   const g=b.build();g.position.set(b.x,0,b.z);g.rotation.y=b.x>0?-0.5:0.5;g.scale.y=0.02;
@@ -329,7 +338,7 @@ HERO.forEach((b,i)=>{
    No lit windows, subtle studs, quiet parapets. Everything that ISN'T a hero
    building is deliberately painted down so the hero buildings can pop. */
 const DULLS=[0x8f867a,0x9a938a,0x7f7a73,0xa8a29a,0x74706b,0xb3aca1];
-for(let i=0;i<52;i++){const side=Math.random()<.5?-1:1;const x=side*(27+Math.random()*44);const z=40-Math.random()*300;
+for(let i=0;i<52;i++){const side=Math.random()<.5?-1:1;const x=side*(27+Math.random()*44);const z=40-Math.random()*344;
   if(x<-24&&x>-80&&z<-60&&z>-120)continue; // keep the park clear
   const h=4+Math.random()*22;const w=6+Math.random()*7;const col=DULLS[i%DULLS.length];
   const fb=new THREE.Mesh(new THREE.BoxGeometry(w,h,w),new THREE.MeshStandardMaterial({color:col,roughness:0.9,metalness:0.02}));
@@ -360,7 +369,7 @@ function streetlight(x,z){const g=new THREE.Group();const m=new THREE.MeshStanda
   const arm=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.12,0.12),m);arm.position.set(inward*0.7,6.9,0);g.add(arm);
   const lamp=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.2,0.42),new THREE.MeshStandardMaterial({color:0xfff0c0,emissive:0xffdf9a,emissiveIntensity:0.75}));lamp.position.set(inward*1.4,6.78,0);g.add(lamp);
   g.position.set(x,0,z);return g;}
-for(let z=12;z>-236;z-=40){scene.add(streetlight(ROADW/2+1.6,z));scene.add(streetlight(-(ROADW/2+1.6),z-20));}
+for(let z=12;z>-280;z-=40){scene.add(streetlight(ROADW/2+1.6,z));scene.add(streetlight(-(ROADW/2+1.6),z-20));}
 
 /* ---- scroll ---- */
 const lenis=new Lenis({lerp:0.08});function raf(t){lenis.raf(t);requestAnimationFrame(raf);}requestAnimationFrame(raf);
@@ -409,7 +418,7 @@ canvasEl.addEventListener('click',e=>{const i=pick(e.clientX,e.clientY);if(i>=0&
 const smooth=(a,b,x)=>{const t=Math.min(Math.max((x-a)/(b-a),0),1);return t*t*(3-2*t);};
 const lerp=(a,b,t)=>a+(b-a)*t;
 const camPos=new THREE.Vector3(),look=new THREE.Vector3();
-const Z0=-12,Z1=-190;
+const Z0=-12,Z1=-234;
 
 function frame(){
   requestAnimationFrame(frame);

@@ -19,7 +19,7 @@ I am a product manager working where industrial systems meet data. This site is 
 | [Multilingual Learning Systems](lms.html) | Case study | Seven language learning paths live in the LMS at Bosch Rexroth. |
 | [Scooter AGV](scooter-agv.html) | Case study | Stealth 0 to 1 robotics prototype, hardware testing next. |
 
-The full index on the home page lists all 16 projects, including client work ([Vedang Yog Studio](vedang.html), live at vedangyoga.in) and fun work ([Podcast Radio](podcast-radio.html), twelve curated shows, creators credited).
+The full index on the home page lists all 17 projects, including client work ([Vedang Yog Studio](vedang.html), live at vedangyoga.in) and fun work ([Podcast Radio](podcast-radio.html), twelve curated shows, creators credited).
 
 ## Structure
 

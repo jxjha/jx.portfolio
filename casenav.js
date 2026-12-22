@@ -20,7 +20,8 @@
     {f:'bias.html',        t:'Bias & Artificial Intelligence'},
     {f:'agriculture.html', t:'The Future of Farming'},
     {f:'amdavad.html',     t:'Amazing Amdavad'},
-    {f:'podcast-radio.html',t:'Podcast Radio'}
+    {f:'podcast-radio.html',t:'Podcast Radio'},
+    {f:'german-tetris.html',t:'German Grammar Tetris'}
   ];
   const here=(location.pathname.split('/').pop()||'').toLowerCase();
   const i=ORDER.findIndex(p=>p.f===here);

@@ -330,8 +330,9 @@ section,header.hero,footer.contact{position:relative;z-index:0}
 .rlabel b{font-family:'Anton',sans-serif;font-size:12px;line-height:.95;color:var(--bone);max-width:94%}
 .rlabel span{font-family:'Space Mono',monospace;font-size:7px;color:rgba(255,255,255,.65);margin-top:3px;letter-spacing:.06em}
 .spindle{position:absolute;top:50%;left:50%;width:4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#d9c9a8}
-.tonearm{position:absolute;top:20%;right:6%;width:46%;height:7px;border-radius:7px;background:linear-gradient(90deg,#241512 0 16%,#f1e8d8 16% 100%);transform-origin:right center;transform:translateZ(22px) rotate(-34deg);transition:transform 1s cubic-bezier(.34,1.25,.5,1);box-shadow:0 4px 8px rgba(0,0,0,.5)}
-.tonearm.on{transform:translateZ(22px) rotate(6deg)}
+/* Tonearm rests off the vinyl (8deg, tip clear of the record edge) and swings on when playing: JS drives --arm from -38deg at the outer groove to -24deg near the label as the track progresses. */
+.tonearm{position:absolute;top:20%;right:6%;width:46%;height:7px;border-radius:7px;background:linear-gradient(90deg,#241512 0 16%,#f1e8d8 16% 100%);transform-origin:right center;transform:translateZ(22px) rotate(var(--arm,8deg));transition:transform 1s cubic-bezier(.34,1.25,.5,1);box-shadow:0 4px 8px rgba(0,0,0,.5)}
+@media(prefers-reduced-motion:reduce){.tonearm{transition:none}}
 .tonearm::after{content:'';position:absolute;right:-9px;top:-10px;width:28px;height:28px;border-radius:50%;background:linear-gradient(145deg,#e9ddc8,#a9977a);box-shadow:0 3px 7px rgba(0,0,0,.5)}
 .tonearm::before{content:'';position:absolute;left:-3px;top:-4px;width:15px;height:15px;background:#1a0f0b;border-radius:3px}
 .deck .brand{position:absolute;left:6%;bottom:8%;font-family:'Anton',sans-serif;font-size:11px;color:rgba(241,232,216,.4);letter-spacing:.12em;transform:translateZ(12px)}
@@ -549,7 +550,7 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
     <div class="proof-strip reveal">
       <div><b>Bosch Rexroth</b><span>Data &amp; BI</span></div>
       <div><b>0→1 venture</b><span>Product &amp; Strategy</span></div>
-      <div><b><span class="n">17</span> shipped projects &amp; tools</b><span>Product · Data · Design</span></div>
+      <div><b><span class="n">16</span> shipped projects &amp; tools</b><span>Product · Data · Design</span></div>
     </div>
   </div>
   <!-- swiss: register mark -->
@@ -855,11 +856,6 @@ const PROJECTS=[
   d:'What could realistically make US and UK food systems sustainable: a PESTEL scan, eight technologies placed by maturity, and four SDG-aligned bets ranked by impact.',
   inside:['PESTEL + megatrend scan','Eight technologies, by maturity','Four bets, ranked'],
   go:'Explore the radar', tags:['PESTEL','Radar','SDG']},
- {href:'german-tetris.html', t:'German Grammar Tetris', m:'Fun project · live', mark:'blocks',
-  s:'Word rows fall slowly. Fix the verb conjugation before they land.',
-  d:'Learning German at B1, word order and endings are the hard part. So I built a game: 90 sentences, words already in their lanes, your one job is the conjugation.',
-  inside:['90 sentences, three levels','Slow step by step descent','Four switchable finishes'],
-  go:'Play a round', tags:['Fun','German','Live']},
  {href:'amdavad.html',   t:'Amazing Amdavad',           m:'Side venture · 2018–21', mark:'growth',
   s:'Co-founding a city-media brand and growing it 28× in three years.',
   d:'7,000 to 200,000 followers on a repeatable content-and-community loop, not a viral moment. My earliest product-strategy education, in disguise.',
@@ -919,9 +915,18 @@ const rlTitle=document.getElementById('rlTitle');
 let curT=-1,playing=false,playTarget=0;
 const musMeta=document.getElementById('musMeta');
 if(musMeta&&TRACKS.length)musMeta.textContent=`${TRACKS.length} tracks · 1 already sold`;
+/* tonearm: rest clear of the vinyl, on the groove while playing,
+   tracking inward with progress */
+const ARM_REST=8,ARM_OUTER=-38,ARM_INNER=-24;
+function armAngle(){
+  if(!playing)return ARM_REST;
+  const p=audio.duration?Math.min(audio.currentTime/audio.duration,1):0;
+  return ARM_OUTER+(ARM_INNER-ARM_OUTER)*p;
+}
 function ui(){
   record.classList.toggle('spin',playing);
   tonearm.classList.toggle('on',playing);
+  tonearm.style.setProperty('--arm',armAngle()+'deg');
   document.body.classList.toggle('playing-audio',playing);
   if(navPlay){navPlay.classList.toggle('playing',playing);const pt=navPlay.querySelector('.ptxt');if(pt)pt.textContent=playing?'PLAYING':'PLAY';}
   playTarget=playing?1:0;
@@ -943,6 +948,7 @@ function pickRandom(){
 function toggle(){if(curT<0){select(pickRandom());return;}setPlaying(!playing);}
 if(navPlay)navPlay.addEventListener('click',toggle);
 audio.addEventListener('ended',()=>select(pickRandom()));
+audio.addEventListener('timeupdate',()=>{if(playing)tonearm.style.setProperty('--arm',armAngle()+'deg');});
 
 /* deck 3D camera, straight-down bird's eye → 45° three-quarter as the section scrolls in */
 let musicScroll=0;

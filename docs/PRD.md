@@ -268,6 +268,8 @@ Co-founding a city-media brand and growing it 28×.
 **M-03** Playback state is reflected in the nav control across the site.
 
 **`bioscope.html` — देखो मगर प्यार से**
+
+> Status: temporarily disabled (2026-12-22) pending better photographs. The page serves a holding state, the Amdavad link and sitemap entry are removed, and the 3D code stays in the repo for re-enable.
 **B-01** A hand-cranked bioscope rebuilt as an interface, with a reel of photographs inside; the visitor turns the crank.
 **B-02** Carries the site's design thesis explicitly — the page that explains why every other page is built the way it is.
 **B-03** Grain and flicker animations respect `prefers-reduced-motion`.

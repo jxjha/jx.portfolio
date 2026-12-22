@@ -27,7 +27,7 @@ Plain HTML, CSS and vanilla JS. No build step, no framework, nothing to install.
 
 - `index.html`: hero, about, journey teaser, selected six, full index, gallery and music portals, contact.
 - Case studies: `gtm.html`, `crm.html`, `assortment.html`, `thesis.html`, `lms.html`, `scooter-agv.html`, `burgir.html`, `vedang.html`, `podcast-radio.html`, `skate.html`, `studio.html`, `revamp.html`, `uav.html`, `bias.html`, `agriculture.html`, `amdavad.html`.
-- Companion surfaces: `journey.html` (3D city with a list fallback), `gallery.html` (3D cruise with a grid fallback), `music.html`, `bioscope.html` (poster and WebGL fallback included), `dashboard.html` (professional light UI, synthetic data banner).
+- Companion surfaces: `journey.html` (3D city with a list fallback), `gallery.html` (3D cruise with a grid fallback), `music.html`, `bioscope.html` (temporarily disabled, holding page, pending photos), `dashboard.html` (professional light UI, synthetic data banner).
 - `system.css`: shared components. Nav helpers, eyebrow, meta grid, stat row, chips, buttons, figure and caption, browser and phone frames, prev/next, contact footer, case study spine, fallbacks, focus states, reduced motion.
 - `paper.css`: paper grain and type tightening, loaded before `system.css`.
 - `casenav.js`: the prev/next ring across all 16 case studies. It wraps, so no page is a dead end.

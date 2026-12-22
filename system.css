@@ -279,3 +279,14 @@ body.dashboard-pro .synthetic-banner b{font-weight:800}
 @media (prefers-reduced-motion:reduce){
   .flow-line::after{animation:none}
 }
+
+/* overlay panels: dimmed backdrop and a clear close button */
+.panel-backdrop{position:fixed;inset:0;z-index:890;background:rgba(20,10,8,.62);
+  opacity:0;pointer-events:none;transition:opacity .35s}
+.panel-backdrop.on{opacity:1;pointer-events:auto}
+.fallback-panel .fb-close{display:none;position:absolute;top:6px;right:6px;
+  width:44px;height:44px;min-width:44px;min-height:44px;border-radius:50%;
+  border:1px solid var(--line);background:var(--bone);color:var(--oxblood);
+  font-size:17px;line-height:1;cursor:pointer;place-items:center;z-index:2}
+.fallback-panel[open] .fb-close{display:grid}
+.fallback-panel[open] summary{padding-right:58px}

@@ -186,7 +186,7 @@ body .fallback-panel .fb-body{max-height:min(58dvh,560px);overflow:auto}
 
 <div class="pp-backdrop" id="ppBack"></div>
 <div class="projpanel" id="projpanel">
-  <button class="pp-close" id="ppClose" data-hov>✕</button>
+  <button class="pp-close" id="ppClose" data-hov aria-label="Close projects panel">✕</button>
   <div class="pp-k" id="ppK"></div>
   <h3 id="ppH"></h3>
   <div class="pp-role" id="ppRole"></div>
@@ -474,7 +474,7 @@ function openPanel(i){if(i<0)return;const b=HERO[i];
   document.getElementById('ppRole').textContent=b.role;
   document.getElementById('ppList').innerHTML=b.projects.map(pr=>pr.link?`<a class="pp-item link" href="${pr.link}" data-hov><span class="d"></span><span class="n">${pr.n}</span><span class="go">Open →</span></a>`:`<div class="pp-item"><span class="d"></span><span class="n">${pr.n}</span></div>`).join('');
   panel.classList.add('open');backdrop.classList.add('on');lenis.stop();}
-function closePanel(){panel.classList.remove('open');backdrop.classList.remove('on');lenis.start();}
+function closePanel(){if(!panel.classList.contains('open'))return;panel.classList.remove('open');backdrop.classList.remove('on');lenis.start();document.getElementById('capCta').focus();}
 document.getElementById('ppClose').addEventListener('click',closePanel);
 document.getElementById('capCta').addEventListener('click',()=>openPanel(curStage));
 backdrop.addEventListener('click',closePanel);
@@ -561,5 +561,6 @@ document.addEventListener('mouseout',e=>{if(e.target.closest('[data-hov]'))docum
 <p style="font-size:13.5px;line-height:1.6;margin-bottom:8px">The 3D street is an enhancement. The same journey as a plain list:</p>
 <table><thead><tr><th>When</th><th>Where and role</th><th></th></tr></thead><tbody><tr><td>2018 to 2021</td><td><b>Amazing Amdavad, LFA, freelance</b><br>Media, magazine and mischief</td><td><a href="amdavad.html">Case study</a></td></tr><tr><td>2021 to 2022</td><td><b>Hello Skate Mobility, seed stage</b><br>Founder’s Associate</td><td><a href="skate.html">Case study</a></td></tr><tr><td>2024</td><td><b>Bosch Rexroth AG, Ulm</b><br>Multimedia and UX intern</td><td><a href="studio.html">Case study</a></td></tr><tr><td>2025</td><td><b>Bosch Rexroth AG, Sales and Distribution</b><br>Data and digitalisation</td><td><a href="assortment.html">Case study</a></td></tr><tr><td>2022 to 2025</td><td><b>Hochschule Harz</b><br>M.Eng., thesis and academic projects</td><td><a href="thesis.html">Case study</a></td></tr><tr><td>Feb to Oct 2026</td><td><b>Stealth startup, Ulm (remote)</b><br>0 to 1 venture, Product and Strategy</td><td><a href="scooter-agv.html">Case study</a></td></tr></tbody></table></div></details>
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="flow.js" defer></script>
 </body>
 </html>

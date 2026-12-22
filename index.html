@@ -773,7 +773,7 @@ function setMenu(open){
 }
 burger.addEventListener('click',()=>setMenu(!navSheet.classList.contains('open')));
 navSheet.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
-window.addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false);});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&navSheet.classList.contains('open')){setMenu(false);burger.focus();}});
 /* the sheet only exists under 900px, make sure it can't get stuck open on resize */
 matchMedia('(min-width:901px)').addEventListener('change',e=>{if(e.matches)setMenu(false);});
 

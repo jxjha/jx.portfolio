@@ -70,4 +70,33 @@
     }, { rootMargin: '80px' });
     lines.forEach(function (line) { io2.observe(line); });
   }
+
+  /* fallback list/grid panels: dim backdrop, X, Escape, backdrop tap,
+     focus back to the toggle on close */
+  document.querySelectorAll('details.fallback-panel').forEach(function (panel) {
+    var summary = panel.querySelector('summary');
+    var backdrop = document.createElement('div');
+    backdrop.className = 'panel-backdrop';
+    backdrop.setAttribute('aria-hidden', 'true');
+    panel.parentNode.insertBefore(backdrop, panel);
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'fb-close';
+    close.setAttribute('aria-label', 'Close list view');
+    close.textContent = '\u2715';
+    panel.appendChild(close);
+    function shut() {
+      if (!panel.open) return;
+      panel.open = false;
+      if (summary) summary.focus();
+    }
+    panel.addEventListener('toggle', function () {
+      backdrop.classList.toggle('on', panel.open);
+    });
+    close.addEventListener('click', shut);
+    backdrop.addEventListener('click', shut);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') shut();
+    });
+  });
 })();

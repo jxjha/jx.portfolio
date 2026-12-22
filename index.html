@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Janmesh Jha · Creatively Innovate</title>
-<meta name="description" content="Portfolio of Janmesh Jha, product, data and design work told as stories, plus a photo gallery and a record library.">
+<meta name="description" content="Janmesh Jha — Product Manager in Germany. Industrial and data products, built and shipped: case studies, live tools, a photo gallery and a record library.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#5A201D">
 <meta property="og:type" content="website">
@@ -31,15 +31,14 @@
 :root{
   --bone:#F1E8D8; --bone-2:#E9DDC8;
   --ink:#1E1411; --oxblood:#5A201D; --oxblood-2:#4A1815;
-  --sienna:#C25A2E; --sienna-2:#D9713F; --muted:#8A7A66;
+  --sienna:#C25A2E; --sienna-2:#D9713F; --muted:#6B5A47;
   --line:rgba(30,20,17,.16);
 }
 *{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-snap-type:y proximity;scroll-behavior:smooth}
+html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;scroll-behavior:smooth;scroll-padding-top:84px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{background:var(--bone);color:var(--ink);font-family:'Archivo',sans-serif;overflow-x:hidden;cursor:none}
-/* section snapping (gallery page is exempt — it's its own file) */
-header.hero,section,footer.contact{scroll-snap-align:start;scroll-snap-stop:always}
-section{min-height:100vh}
+/* no scroll-snapping: sections flow at the reader's pace (calm over choreography) */
 ::selection{background:var(--sienna);color:var(--bone)}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
@@ -48,7 +47,10 @@ img{display:block;max-width:100%}
 .wrap{width:100%;max-width:1400px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
 .label{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--oxblood)}
 .sec-num{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.2em;color:var(--sienna)}
-.reveal{opacity:0;transform:translateY(40px)}
+/* .reveal starts visible; GSAP sets the hidden state itself, so content
+   survives a CDN failure or reduced-motion (PRD P0) */
+a:focus-visible,button:focus-visible{outline:2px solid var(--sienna);outline-offset:3px;border-radius:4px}
+.arr{width:.72em;height:.72em;display:inline-block;vertical-align:baseline;flex:none}
 .line-mask{overflow:hidden;display:block}
 
 /* cursor */
@@ -59,49 +61,43 @@ img{display:block;max-width:100%}
 @media (hover:none){body{cursor:auto}.cursor,.cursor-ring{display:none}}
 
 /* NAV */
-nav{position:fixed;top:0;left:0;width:100%;z-index:500;padding:20px 0;mix-blend-mode:difference;color:#fff;pointer-events:none}
+nav{position:fixed;top:0;left:0;width:100%;z-index:500;padding:12px 0;color:var(--ink);background:rgba(241,232,216,.9);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);border-bottom:1px solid var(--line)}
 nav a,nav .player{pointer-events:auto}
 nav .wrap{display:flex;align-items:center;justify-content:space-between}
 .nav-l{display:flex;align-items:center;gap:20px}
-.brand{font-family:'Anton',sans-serif;font-size:24px;letter-spacing:.02em}
-.nav-links{display:flex;gap:28px}
+.brand{font-family:'Anton',sans-serif;font-size:24px;letter-spacing:.02em;color:var(--oxblood);display:inline-flex;align-items:center;min-height:44px}
+.nav-links{display:flex;gap:28px;align-items:center}
 .nav-links a{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;position:relative}
-.nav-links a::after{content:'';position:absolute;left:0;bottom:-4px;width:0;height:1px;background:#fff;transition:width .3s}
+.nav-links a{display:inline-flex;align-items:center;min-height:44px}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:8px;width:0;height:1px;background:var(--sienna);transition:width .3s}
 .nav-links a:hover::after{width:100%}
 /* music play button */
-.player{display:flex;align-items:center;gap:10px;background:none;border:none;color:#fff;cursor:none}
-.player .rec{width:26px;height:26px;border-radius:50%;background:repeating-radial-gradient(circle at center,#fff 0 1px,#bbb 1px 2px);position:relative;display:grid;place-items:center}
-.player .rec::after{content:'';width:7px;height:7px;border-radius:50%;background:#111;position:absolute}
+.player{display:flex;align-items:center;gap:10px;background:none;border:none;color:var(--ink);cursor:none;min-height:44px;padding:0 4px}
+.player .rec{width:26px;height:26px;border-radius:50%;background:repeating-radial-gradient(circle at center,#3a2a20 0 1px,#1E1411 1px 2px);position:relative;display:grid;place-items:center}
+.player .rec::after{content:'';width:7px;height:7px;border-radius:50%;background:var(--sienna);position:absolute}
 .player.playing .rec{animation:spin 3s linear infinite}
 .player .ptxt{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* burger + full-screen sheet take over from .nav-links on small screens */
-.nav-burger{display:none;width:34px;height:34px;background:none;border:none;padding:0;position:relative;pointer-events:auto;cursor:none}
-.nav-burger span{position:absolute;left:6px;width:22px;height:2px;background:#fff;transition:transform .35s cubic-bezier(.7,0,.2,1),opacity .2s}
-.nav-burger span:nth-child(1){top:13px}
-.nav-burger span:nth-child(2){top:20px}
+.nav-burger{display:none;width:44px;height:44px;background:none;border:none;padding:0;position:relative;cursor:none}
+.nav-burger span{position:absolute;left:11px;width:22px;height:2px;background:var(--oxblood);transition:transform .35s cubic-bezier(.7,0,.2,1),opacity .2s}
+.nav-burger span:nth-child(1){top:18px}
+.nav-burger span:nth-child(2){top:25px}
+.nav-cv{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--oxblood);color:var(--oxblood);border-radius:100px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;gap:8px;transition:background .3s,color .3s}
+.nav-cv:hover{background:var(--oxblood);color:var(--bone)}
 .nav-burger.open span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
 .nav-burger.open span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
 .nav-sheet{position:fixed;inset:0;z-index:490;background:var(--ink);color:var(--bone);display:flex;flex-direction:column;justify-content:center;gap:2px;padding:0 8vw;transform:translateY(-101%);transition:transform .55s cubic-bezier(.7,0,.2,1);pointer-events:none;visibility:hidden}
 .nav-sheet.open{transform:translateY(0);pointer-events:auto;visibility:visible}
 .nav-sheet a{font-family:'Anton',sans-serif;font-size:clamp(30px,8.5vw,54px);text-transform:uppercase;line-height:1.18;color:var(--bone);transition:color .25s}
 .nav-sheet a:active{color:var(--sienna-2)}
-.nav-sheet .sheet-foot{margin-top:34px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.nav-sheet .sheet-foot{margin-top:34px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(241,232,216,.72)}
 body.menu-open{overflow:hidden}
 @media(max-width:900px){.nav-links{display:none}.nav-burger{display:block}}
 
 /* HERO */
-.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding-top:110px}
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:118px 0 56px}
 .hero h1{font-family:'Anton',sans-serif;line-height:.84;text-transform:uppercase;font-size:clamp(58px,14vw,230px);letter-spacing:-.01em}
-/* swiss trim — a hairline specimen strip along the very top of the hero */
-.spec-strip{position:absolute;top:0;left:0;right:0;height:34px;z-index:2;background:var(--bone);
-            border-bottom:1px solid var(--line);display:flex;align-items:center;
-            font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.18em;
-            text-transform:uppercase;color:var(--muted)}
-.spec-strip .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px}
-.spec-strip .l,.spec-strip .r{display:flex;gap:18px;align-items:center}
-.spec-strip b{font-weight:400;color:var(--ink)}
-@media(max-width:640px){.spec-strip{font-size:9px;letter-spacing:.12em}.spec-strip .r span:not(:last-child){display:none}}
 /* swiss trim — crosshair register mark tucked into the bottom-right */
 .reg-mark{position:absolute;right:clamp(20px,5vw,72px);bottom:24px;width:18px;height:18px;
           pointer-events:none;opacity:.55;z-index:2}
@@ -117,16 +113,33 @@ body.menu-open{overflow:hidden}
 .hero-links a{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color .3s}
 .hero-links a:hover{border-color:var(--ink)}
 /* headline sits a touch lower, with the dust cloud to its right */
-.hero-main{position:relative;margin-top:clamp(60px,14vh,160px)}
+.hero-main{position:relative}
+.hero-eyebrow{display:flex;align-items:center;gap:14px;font-family:'Space Mono',monospace;font-size:clamp(10px,1.1vw,12px);letter-spacing:.22em;text-transform:uppercase;color:var(--oxblood);margin-bottom:clamp(18px,3vh,30px)}
+.hero-eyebrow::before{content:'';width:34px;height:2px;background:var(--sienna);flex:none}
+.hero-sub{font-size:clamp(17px,1.9vw,22px);line-height:1.5;color:#3a2a20;max-width:54ch;margin-top:clamp(22px,3.5vh,34px)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.hero-ctas .btn{min-height:52px;padding:0 26px;font-size:13px}
+.btn.primary{background:var(--oxblood);border-color:var(--oxblood);color:var(--bone)}
+.btn.primary:hover{background:var(--sienna);border-color:var(--sienna);transform:translateY(-2px)}
+.btn.ghost{border-color:rgba(90,32,29,.55);color:var(--oxblood)}
+.btn.ghost:hover{border-color:var(--oxblood);background:rgba(90,32,29,.06);transform:translateY(-2px)}
+.proof-strip{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(40px,7vh,72px);border-top:1px solid var(--line)}
+.proof-strip div{padding:18px 22px 4px 0}
+.proof-strip div+div{border-left:1px solid var(--line);padding-left:22px}
+.proof-strip b{display:block;font-weight:600;font-size:clamp(16px,1.8vw,21px);letter-spacing:-.01em;color:var(--ink)}
+.proof-strip b .n{color:var(--sienna)}
+.proof-strip span{display:block;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+@media(max-width:640px){.proof-strip{grid-template-columns:1fr}.proof-strip div{padding:14px 0 2px}.proof-strip div+div{border-left:none;padding-left:0;border-top:1px solid var(--line)}}
 @media(min-width:761px){.hero-main .hero-foot{margin-top:14px}}
-#heroDust{position:absolute;right:clamp(20px,7vw,120px);bottom:56px;width:min(36%,440px)}
-#heroDust .dust-stage{height:clamp(200px,40vh,380px);min-height:0}
+#heroDust{position:absolute;right:clamp(20px,5vw,72px);top:8%;width:min(30%,380px);opacity:.9;pointer-events:none}
+#heroDust .dust-bar{display:none}
+#heroDust .dust-stage{height:clamp(180px,34vh,320px);min-height:0}
 #heroDust .dust-name{font-size:clamp(17px,1.8vw,24px);min-height:1.6em;margin-top:6px}
 #heroDust .dust-meta,#heroDust .dust-bar{display:none}
 @media(max-width:760px){
   .hero-main{margin-top:24px}
-  #heroDust{position:static;width:100%;margin-top:20px}
-  #heroDust .dust-stage{height:min(30vh,260px)}
+  #heroDust{position:static;width:100%;margin-top:8px}
+  #heroDust .dust-stage{height:min(24vh,220px)}
   .hero .hero-foot{margin-top:20px}
 }
 @media(pointer:fine){#heroDust .dust-stage,#heroDust .dust-name{cursor:none}}
@@ -142,7 +155,7 @@ section{position:relative}
 
 /* ABOUT / RESUME */
 .about{background:var(--oxblood);color:var(--bone);overflow:hidden}
-.about .label{color:var(--sienna-2)}
+.about .label{color:#EBA87E}
 .about-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center}
 .about-left .quote{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(22px,2.4vw,30px);line-height:1.4;border-left:2px solid var(--sienna);padding-left:22px;margin:22px 0}
 .facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:22px}
@@ -159,7 +172,7 @@ section{position:relative}
 /* avatar anchored to the actual "m" glyph and centred on it — 1.3x from centre */
 .resume-word .avatar{position:absolute;left:50%;bottom:0;transform:translateX(-50%) scale(1.3);transform-origin:center;height:1.28em;width:auto;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5));z-index:3;pointer-events:none}
 .resume-word .avatar.missing{display:none}
-.cv-hint{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--sienna-2);opacity:.5;transition:opacity .3s,transform .3s}
+.cv-hint{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone);border-bottom:1px solid var(--sienna-2);padding-bottom:3px;transition:transform .3s}
 .resume-cv:hover .cv-hint{opacity:1;transform:translateY(2px)}
 .resume-cv:hover .resume-word .resu{-webkit-text-stroke-color:var(--sienna-2)}
 .attention{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(17px,2vw,24px);margin-top:14px;opacity:.75}
@@ -275,11 +288,11 @@ section{position:relative}
   .prow .pmark{display:block;width:34px;opacity:.5;align-self:center}
   .prow .pmark svg{width:100%;height:auto}
   /* there's no plate to read here, so the row has to carry the summary itself */
-  .prow .psum{display:block;grid-column:2;font-size:13px;line-height:1.55;color:#6d5b4c;margin-top:7px}
+  .prow .psum{display:block;grid-column:2;font-size:13px;line-height:1.55;color:#5A4636;margin-top:7px}
 }
 
 /* GALLERY PORTAL */
-.portal{background:var(--ink);color:var(--bone);min-height:92vh;display:flex;align-items:center;overflow:hidden;position:relative}
+.portal{background:var(--ink);color:var(--bone);min-height:82svh;padding:72px 0;display:flex;align-items:center;overflow:hidden;position:relative}
 .portal .float{position:absolute;border-radius:6px;overflow:hidden;opacity:.5;filter:saturate(.9);box-shadow:0 20px 50px rgba(0,0,0,.5)}
 .portal .float img{width:100%;height:100%;object-fit:cover}
 .portal-inner{position:relative;z-index:5;text-align:center;width:100%}
@@ -290,13 +303,13 @@ section{position:relative}
 .portal .sub{font-family:'Fraunces',serif;font-style:italic;font-size:18px;opacity:.7;margin-top:26px}
 
 /* MUSIC */
-.music{background:var(--oxblood-2);color:var(--bone);overflow:hidden;position:relative;min-height:150vh;display:flex;align-items:center}
+.music{background:var(--oxblood-2);color:var(--bone);overflow:hidden;position:relative;min-height:100svh;padding:72px 0;display:flex;align-items:center}
 .music .label{color:var(--sienna-2);display:block}
 .mus-glow{position:absolute;left:50%;top:48%;width:min(1100px,130vw);aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(194,90,46,.22),transparent 62%);pointer-events:none}
 .mus-inner{position:relative;z-index:3;text-align:center;width:100%}
 .mus-inner h2{font-family:'Anton',sans-serif;font-size:clamp(48px,11vw,180px);line-height:.86;text-transform:uppercase;color:var(--bone);margin-top:22px}
 .music .sub{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(15px,1.7vw,20px);opacity:.72;margin:22px auto 0;max-width:50ch}
-.mus-meta{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(241,232,216,.45);margin-top:20px}
+.mus-meta{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(241,232,216,.78);margin-top:20px}
 .mus-enter{margin-top:34px;display:inline-flex;align-items:center;gap:12px;font-family:'Space Mono',monospace;font-size:14px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--bone);border-radius:100px;padding:18px 30px;transition:background .3s,color .3s,transform .3s}
 .mus-enter:hover{background:var(--bone);color:var(--ink);transform:translateY(-3px)}
 /* 3D turntable — camera swings from straight-down to a 45° three-quarter */
@@ -325,12 +338,13 @@ section{position:relative}
 .deck .btns b{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e9ddc8,#8a7a5a);box-shadow:0 2px 4px rgba(0,0,0,.5)}
 .deck .led{position:absolute;right:7%;top:12%;width:8px;height:8px;border-radius:50%;background:#6a2a1a;transform:translateZ(12px);transition:background .3s,box-shadow .3s}
 .playing-audio .deck .led{background:#e2703a;box-shadow:0 0 8px #e2703a}
-@media(max-width:820px){.music{min-height:120vh}.deck-cta{display:none}}
+@media(max-width:820px){.music{min-height:auto}.deck-cta{display:none}}
 
 /* CONTACT */
 .contact{background:var(--bone);color:var(--ink);padding-top:clamp(90px,13vh,160px)}
 .contact-big{font-family:'Anton',sans-serif;font-size:clamp(52px,12vw,180px);line-height:.86;text-transform:uppercase;letter-spacing:-.01em}
 .contact-big a:hover{color:var(--sienna)}
+.contact-open{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(18px,2.2vw,24px);line-height:1.45;color:#3a2a20;max-width:56ch;margin-top:26px}
 .contact-lines{display:flex;flex-direction:column;margin-top:64px;max-width:820px}
 .contact-lines a{font-family:'Space Mono',monospace;font-size:clamp(15px,1.7vw,20px);letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:22px 0;transition:color .3s,padding .3s}
 .contact-lines a:last-child{border-bottom:1px solid var(--line)}
@@ -364,7 +378,7 @@ section{position:relative}
 
   .prow{padding:16px 0}
 
-  .music{min-height:112vh}
+  .music{min-height:auto;padding:64px 0}
   .deck-stage{margin-top:24px}
   .mus-enter{padding:15px 22px;font-size:12px;margin-top:26px}
 
@@ -396,30 +410,36 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
   <div class="intro-coord" id="introCoord">00.0000° N   00.0000° E</div>
 </div>
 <script>
-/* Four fixes, one per place, each scrambling into focus. Budget: 1.52s of
-   coordinates + a 0.3s lift, so the hero is clear inside two seconds.
+/* Four fixes, one per place, each scrambling into focus. First visit only,
+   skippable on any input; budget ~0.64s of coordinates + a 0.24s lift.
    window.introReady lets the hero timeline wait for the panel to leave. */
 (function(){
   const el=document.getElementById('intro');
-  let release,restore=null;
+  let release,restore=null,done=false;
   window.introReady=new Promise(r=>{release=r;});
+  const seen=()=>{try{return localStorage.getItem('jx-intro-seen')==='1';}catch(e){return false;}};
+  const markSeen=()=>{try{localStorage.setItem('jx-intro-seen','1');}catch(e){}};
   const finish=()=>{
+    if(done)return;done=true;
+    markSeen();
     document.documentElement.classList.remove('intro-on');
     if(restore!==null)history.scrollRestoration=restore;   // hand scroll memory back to the browser
     if(el&&el.parentNode)el.remove();
     release();
   };
-  /* deep links and reduced-motion users go straight to the page */
-  const skip=!el||location.hash.length>1||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* deep links, reduced-motion users and returning visitors go straight to the page */
+  const skip=!el||location.hash.length>1||seen()||matchMedia('(prefers-reduced-motion:reduce)').matches;
   if(skip){finish();return;}
+  /* first visit only — and any tap or keypress skips it instantly */
+  ['pointerdown','keydown','touchstart'].forEach(ev=>window.addEventListener(ev,finish,{once:true,passive:true}));
 
   /* Visnagar, Ahmedabad, Wernigerode, Ulm — the places stay off screen.
      Longitudes are padded to a common width so the mono columns never jitter. */
   const ITEMS=[
-    {coord:'23.7000° N   72.5500° E',hold:360},
-    {coord:'23.0216° N   72.5797° E',hold:360},
-    {coord:'51.8401° N   10.7891° E',hold:360},
-    {coord:'48.4000° N    9.9830° E',hold:440}
+    {coord:'23.7000° N   72.5500° E',hold:150},
+    {coord:'23.0216° N   72.5797° E',hold:150},
+    {coord:'51.8401° N   10.7891° E',hold:150},
+    {coord:'48.4000° N    9.9830° E',hold:190}
   ];
   const TOTAL=ITEMS.reduce((s,i)=>s+i.hold,0);
   const coordEl=document.getElementById('introCoord');
@@ -462,7 +482,7 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
     if(t<TOTAL){requestAnimationFrame(frame);return;}
     coordEl.textContent=ITEMS[ITEMS.length-1].coord;
     el.classList.add('up');
-    setTimeout(finish,300);
+    setTimeout(finish,240);
   }
   requestAnimationFrame(frame);
 })();
@@ -471,7 +491,7 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
 <div class="cursor"></div>
 <div class="cursor-ring"></div>
 
-<audio id="track" loop></audio>
+<audio id="track" loop preload="none"></audio>
 
 <nav>
   <div class="wrap">
@@ -482,12 +502,11 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
       </button>
     </div>
     <div class="nav-links">
-      <a href="#about" data-hov>About</a>
-      <a href="#tree" data-hov>Been There</a>
       <a href="#projects" data-hov>Projects</a>
-      <a href="#gallery" data-hov>Gallery</a>
-      <a href="#music" data-hov>Music</a>
+      <a href="journey.html" data-hov>Journey</a>
+      <a href="#about" data-hov>About</a>
       <a href="#contact" data-hov>Contact</a>
+      <a class="nav-cv" href="assets/CV_JANMESHJHA.pdf" download data-hov>Download CV <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg></a>
     </div>
     <button class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navSheet">
       <span></span><span></span>
@@ -496,48 +515,34 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
 </nav>
 
 <div class="nav-sheet" id="navSheet">
-  <a href="#about">About</a>
-  <a href="#tree">Been There</a>
   <a href="#projects">Projects</a>
+  <a href="journey.html">Journey</a>
+  <a href="#about">About</a>
   <a href="#gallery">Gallery</a>
   <a href="#music">Music</a>
-  <a href="music.html">Record Library</a>
   <a href="#contact">Contact</a>
-  <div class="sheet-foot">Janmesh Jha, Creatively Innovate</div>
+  <a href="assets/CV_JANMESHJHA.pdf" download>Download CV</a>
+  <div class="sheet-foot">Janmesh Jha — Product Manager · Ulm / Munich</div>
 </div>
 
 <!-- HERO -->
 <header id="top" class="hero">
-  <!-- swiss: specimen strip -->
-  <div class="spec-strip" aria-hidden="true">
-    <div class="wrap">
-      <div class="l">
-        <span>N° <b>01</b></span>
-        <span>Specimen</span>
-        <span>MMXXVI</span>
-      </div>
-      <div class="r">
-        <span>48°24′N &nbsp; 9°59′E</span>
-        <span>Ulm / Munich</span>
-      </div>
-    </div>
-  </div>
   <div class="wrap hero-main">
-    <h1 data-parallax="0.1">
+    <p class="hero-eyebrow reveal">Janmesh Jha — Product Manager · Ulm / Munich, Germany</p>
+    <h1>
       <span class="line-mask"><span class="fill h-line">Creatively</span></span>
       <span class="line-mask"><span class="stroke h-line">Innovate</span></span>
     </h1>
-    <div id="heroDust"></div>
-    <div class="hero-foot">
-      <div class="hero-links reveal">
-        <a href="gallery.html" data-hov>Gallery ↗</a>
-        <a href="#music" data-hov>Music</a>
-        <a href="https://instagram.com/jxjha" target="_blank" data-hov>@jxjha</a>
-      </div>
-      <div class="scroll-cue reveal">
-        <span class="mono" style="font-size:10px;letter-spacing:.2em;color:var(--muted)">SCROLL</span>
-        <span class="bar"></span>
-      </div>
+    <div id="heroDust" aria-hidden="true"></div>
+    <p class="hero-sub reveal">I turn complex industrial and data problems into products people actually use — and I build the proof, not just the deck.</p>
+    <div class="hero-ctas reveal">
+      <a class="btn primary" href="#projects" data-hov>View selected work <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+      <a class="btn ghost" href="assets/CV_JANMESHJHA.pdf" download data-hov>Download CV <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg></a>
+    </div>
+    <div class="proof-strip reveal">
+      <div><b>Bosch Rexroth</b><span>Data &amp; BI</span></div>
+      <div><b>0→1 venture</b><span>Product &amp; Strategy</span></div>
+      <div><b><span class="n">14</span> shipped projects &amp; tools</b><span>Product · Data · Design</span></div>
     </div>
   </div>
   <!-- swiss: register mark -->
@@ -558,15 +563,15 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
           I convert <span class="em">complex</span> problems into <span class="em">simplified</span> stories.
         </p>
         <p class="about-lede reveal">
-          <span class="me-name">I, Janmesh Jha</span> — a creative generalist, into tech, media, business, and everything in between. I like problems that don't sit tidily inside one discipline, and the small, satisfying moment they suddenly do.
+          <span class="me-name">I'm Janmesh Jha</span>, a product manager working where industrial systems meet data. At Bosch Rexroth I turned assortment guesswork into a queryable model and a Monday-morning dashboard; at Hello Skate I wore product, ops and GTM hats in the same week. Now I build the tools I wish existed — a local-first GTM copilot, a CRM for one person's job search — and ship them live, so the work can be tried, not just described.
         </p>
       </div>
       <div class="resume-stage">
         <a class="resume-cv reveal" href="assets/CV_JANMESHJHA.pdf" download data-hov>
           <span class="resume-word" data-parallax="0.05">
-            <span class="resu">RESU</span><span class="me"><span class="mm">m<img class="avatar" src="assets/avatar.png" alt="Janmesh sitting on the letters" onerror="this.classList.add('missing')"></span>e</span>
+            <span class="resu">RESU</span><span class="me"><span class="mm">m<img class="avatar" src="assets/avatar.png" alt="Janmesh sitting on the letters" loading="lazy" decoding="async" onerror="this.classList.add('missing')"></span>e</span>
           </span>
-          <span class="cv-hint">Download CV ↓</span>
+          <span class="cv-hint">Download CV <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg></span>
         </a>
       </div>
     </div>
@@ -606,7 +611,7 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
       </a>
       <div class="city-copy">
         <p class="reveal">Instead of a CV timeline: a little city. Six buildings for six chapters of work, from a scooter startup to a university full of case studies. Click any building to see what I made there.</p>
-        <a href="journey.html" class="enter-street reveal" data-hov>Walk the street →</a>
+        <a href="journey.html" class="enter-street reveal" data-hov>Walk the street <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
         <p class="mono reveal" style="font-size:11px;color:var(--muted);margin-top:18px">Top-down on arrival · a building reveals with every scroll.</p>
       </div>
     </div>
@@ -635,7 +640,7 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
     <span class="label">04 · Through the lens</span>
     <h2>The<br>Gallery</h2>
     <div class="sub">A room in space. Float through it.</div>
-    <a href="gallery.html" class="enter" data-hov>Enter the gallery →</a>
+    <a href="gallery.html" class="enter" data-hov>Enter the gallery <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
   </div>
 </section>
 
@@ -665,10 +670,10 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
           </div>
         </a>
       </div>
-      <span class="deck-cta">Click the deck ↗</span>
+      <span class="deck-cta">Click the deck</span>
     </div>
 
-    <a href="music.html" class="mus-enter reveal" data-hov>Open the record library →</a>
+    <a href="music.html" class="mus-enter reveal" data-hov>Open the record library <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
     <div class="mus-meta reveal" id="musMeta">13 tracks · 1 already sold</div>
   </div>
 </section>
@@ -678,12 +683,14 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
   <div class="wrap">
     <span class="label reveal">06 · Say hi</span>
     <div class="contact-big reveal" style="margin-top:20px">
-      <a href="mailto:work.jxjha@gmail.com" data-hov>Say<br>Hello ↗</a>
+      <a href="mailto:work.jxjha@gmail.com" data-hov>Say<br>Hello <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></a>
     </div>
+    <p class="contact-open reveal">Open to Product Manager roles in Germany — based between Ulm and Munich, ready to relocate, full work authorisation, no sponsorship needed.</p>
     <div class="contact-lines reveal">
-      <a href="mailto:work.jxjha@gmail.com" data-hov><span>work.jxjha@gmail.com</span><span>↗</span></a>
-      <a href="https://linkedin.com/in/janmesh-jha" target="_blank" rel="noopener" data-hov><span>LinkedIn · Janmesh Jha</span><span>↗</span></a>
-      <a href="https://instagram.com/jxjha" target="_blank" rel="noopener" data-hov><span>Instagram · @jxjha</span><span>↗</span></a>
+      <a href="mailto:work.jxjha@gmail.com" data-hov><span>work.jxjha@gmail.com</span><span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span></a>
+      <a href="https://linkedin.com/in/janmesh-jha" target="_blank" rel="noopener" data-hov><span>LinkedIn · Janmesh Jha</span><span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span></a>
+      <a href="https://instagram.com/jxjha" target="_blank" rel="noopener" data-hov><span>Instagram · @jxjha</span><span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M8 6h10v10"/></svg></span></a>
+      <a href="assets/CV_JANMESHJHA.pdf" download data-hov><span>CV · PDF</span><span><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg></span></a>
     </div>
     <div class="foot-bottom">
       <span>© 2026 Janmesh Jha</span>
@@ -707,12 +714,16 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
     const d=document.createElement('div');d.className='float';
     d.style.cssText=`left:${a}%;top:${b}%;width:${w}px;height:${w*1.3}px`;
     d.dataset.depth=(0.1+Math.random()*0.3).toFixed(2);
-    d.innerHTML=`<img src="assets/gallery/g${n}.jpg" alt="">`;
+    d.innerHTML=`<img src="assets/gallery/g${n}.jpg" alt="" aria-hidden="true" loading="lazy" decoding="async" width="${w}" height="${Math.round(w*1.3)}">`;
     box.appendChild(d);
   });
 })();
 
-gsap.registerPlugin(ScrollTrigger);
+/* GSAP is an enhancement, never a dependency: if the CDN fails, the menu,
+   projects index, plate and music below must still render (PRD P0). */
+const hasGsap=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
+const reducedMotion=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(hasGsap)gsap.registerPlugin(ScrollTrigger);
 document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id.length>1&&document.querySelector(id);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'});}});});
 
 /* mobile menu */
@@ -738,22 +749,22 @@ window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left
 document.addEventListener('mouseover',e=>{if(e.target.closest('[data-hov]'))document.body.classList.add('hovering');});
 document.addEventListener('mouseout',e=>{if(e.target.closest('[data-hov]'))document.body.classList.remove('hovering');});
 
-/* hero reveal — held back until the coordinate intro has lifted */
-gsap.set('.h-line',{yPercent:110});
-gsap.set('.hero .reveal',{y:30});
-(window.introReady||Promise.resolve()).then(()=>{
-  gsap.to('.h-line',{yPercent:0,duration:1.1,ease:'power4.out',stagger:0.12,delay:0.05});
-  gsap.to('.hero .reveal',{opacity:1,y:0,duration:1,ease:'power3.out',stagger:0.12,delay:0.35});
-});
-
-/* reveals */
-gsap.utils.toArray('.reveal').forEach(el=>{if(el.closest('.hero'))return;gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});});
-
-/* parallax */
-gsap.utils.toArray('[data-parallax]').forEach(el=>{const amt=parseFloat(el.dataset.parallax);gsap.to(el,{yPercent:-amt*100,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});});
-
-/* floaters parallax */
-gsap.utils.toArray('.float').forEach(el=>{const d=parseFloat(el.dataset.depth);gsap.to(el,{yPercent:-d*120,ease:'none',scrollTrigger:{trigger:'#gallery',start:'top bottom',end:'bottom top',scrub:true}});});
+if(hasGsap&&!reducedMotion){
+  /* hero reveal — held back until the coordinate intro has lifted */
+  gsap.set('.h-line',{yPercent:110});
+  gsap.set('.hero .reveal',{opacity:0,y:30});
+  (window.introReady||Promise.resolve()).then(()=>{
+    gsap.to('.h-line',{yPercent:0,duration:1.1,ease:'power4.out',stagger:0.12,delay:0.05});
+    gsap.to('.hero .reveal',{opacity:1,y:0,duration:1,ease:'power3.out',stagger:0.12,delay:0.35});
+  });
+  /* reveals — fromTo so the hidden state only ever exists when GSAP will undo it */
+  gsap.utils.toArray('.reveal').forEach(el=>{if(el.closest('.hero'))return;
+    gsap.fromTo(el,{opacity:0,y:40},{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}});});
+  /* parallax */
+  gsap.utils.toArray('[data-parallax]').forEach(el=>{const amt=parseFloat(el.dataset.parallax);gsap.to(el,{yPercent:-amt*100,ease:'none',scrollTrigger:{trigger:el,start:'top bottom',end:'bottom top',scrub:true}});});
+  /* floaters parallax */
+  gsap.utils.toArray('.float').forEach(el=>{const d=parseFloat(el.dataset.depth);gsap.to(el,{yPercent:-d*120,ease:'none',scrollTrigger:{trigger:'#gallery',start:'top bottom',end:'bottom top',scrub:true}});});
+}
 
 
 /* PROJECTS — index + specimen plate.
@@ -932,7 +943,10 @@ audio.addEventListener('ended',()=>select(pickRandom()));
 
 /* deck 3D camera — straight-down bird's eye → 45° three-quarter as the section scrolls in */
 let musicScroll=0;
-ScrollTrigger.create({trigger:'#music',start:'top bottom',end:'bottom top',onUpdate:s=>{musicScroll=s.progress;}});
+if(hasGsap)ScrollTrigger.create({trigger:'#music',start:'top bottom',end:'bottom top',onUpdate:s=>{musicScroll=s.progress;}});
+else{const upd=()=>{const r=document.getElementById('music').getBoundingClientRect();
+  musicScroll=Math.min(1,Math.max(0,(innerHeight-r.top)/(innerHeight+r.height)));};
+  addEventListener('scroll',upd,{passive:true});upd();}
 const lerpF=(a,b,t)=>a+(b-a)*t;const smoothF=x=>{x=Math.min(Math.max(x,0),1);return x*x*(3-2*x);};
 let camX=2,camY=0,camZ=0,camS=0.9,pT=0;
 (function deckLoop(){
@@ -949,12 +963,16 @@ let camX=2,camY=0,camZ=0,camS=0.9,pT=0;
   requestAnimationFrame(deckLoop);
 })();
 
-window.addEventListener('load',()=>ScrollTrigger.refresh());
-/* Anton/Fraunces land after first paint and change section heights — re-measure once they're in */
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ScrollTrigger.refresh());
+if(hasGsap){
+  window.addEventListener('load',()=>ScrollTrigger.refresh());
+  /* Anton/Fraunces land after first paint and change section heights — re-measure once they're in */
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>ScrollTrigger.refresh());
+}
 </script>
 <script src="particles.js"></script>
-<script>mountDust(document.getElementById('heroDust'),DUST_PROJECTS,{count:innerWidth<700?1800:3200});
-mountDust(document.getElementById('dust'),DUST_PROJECTS);</script>
+<script>mountDust(document.getElementById('heroDust'),DUST_PROJECTS,{count:innerWidth<700?900:1600});
+mountDust(document.getElementById('dust'),DUST_PROJECTS);
+/* hero dust is decoration now — keep it out of the tab order */
+document.querySelectorAll('#heroDust a,#heroDust button').forEach(el=>{el.tabIndex=-1;el.setAttribute('aria-hidden','true');});</script>
 </body>
 </html>

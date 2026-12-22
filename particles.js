@@ -1,6 +1,8 @@
 /* particles.js — the dust showcase.
-   Thousands of dots hold the shape of a project, blow apart and settle into
-   the next one while the name below scrambles across. Click to open it.
+   Thousands of dots hold the shape of a project and settle into the next
+   when the visitor asks (prev/next, swipe, arrow keys). No autoplay and
+   no name scramble: motion responds to the reader, it doesn't perform at
+   them. Click to open the project.
 
    Used by index.html:  mountDust(document.getElementById('dust'), DUST_PROJECTS)
    No libraries. WebGL points, with a plain 2D canvas fallback. */
@@ -191,7 +193,6 @@
   .dust-stage{display:block;width:100%;height:min(58vh,520px);min-height:280px;cursor:pointer;color:inherit;text-decoration:none;touch-action:pan-y}
   .dust-stage canvas{display:block;width:100%;height:100%}
   .dust-name{font-family:'Fraunces',serif;font-size:clamp(24px,4.2vw,46px);line-height:1.15;min-height:2.3em;display:flex;align-items:center;justify-content:center;padding:0 16px;margin-top:10px;cursor:pointer;text-wrap:balance}
-  .dust-name.glitch{text-shadow:2px 0 rgba(194,90,46,.8),-2px 0 rgba(36,104,116,.6)}
   .dust-meta{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#5A201D;min-height:3.2em;padding:0 16px}
   .dust-bar{display:flex;align-items:center;gap:6px;margin-top:8px;font-family:'Space Mono',monospace;font-size:12px}
   .dust-bar button{font:inherit;color:inherit;background:none;border:1px solid rgba(30,20,17,.35);border-radius:99px;min-width:44px;height:44px;cursor:pointer}
@@ -200,7 +201,6 @@
   .dust a:focus-visible,.dust button:focus-visible{outline:2px solid #5A201D;outline-offset:3px}
   .dust-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}`;
 
-  const GLYPHS='ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&@$*+=<>/\\[]{}_';
 
   /* ---------- MOUNT ---------- */
   window.mountDust=function(root,projects,opts){
@@ -225,7 +225,7 @@
     const stage=$('.dust-stage'),canvas=$('canvas'),nameEl=$('.dust-name'),metaEl=$('.dust-meta'),
           countEl=$('.dust-count'),srEl=$('.dust-sr'),pauseBtn=$('[data-a=pause]');
 
-    const n=o.count||(innerWidth<700?2600:6000);
+    const n=o.count||(innerWidth<700?1800:3600);
     const tone=new Uint8Array(n),size=new Float32Array(n),seed=new Float32Array(n);
     for(let i=0;i<n;i++){
       const r=Math.random();tone[i]=r<.45?0:r<.85?1:2;
@@ -240,13 +240,13 @@
     const pos=new Float32Array(n*2),vel=new Float32Array(n*2),home=new Float32Array(n*2),
           from=new Float32Array(n*2),delay=new Float32Array(n);
     let W=0,H=0,R=0,cx=0,cy=0,index=0;
-    let morphAt=-1e9,heldSince=0,paused=still,hover=false,focus=false,visible=true,raf=0,last=0;
+    let morphAt=-1e9,heldSince=0,paused=still||o.autoplay!==true,hover=false,focus=false,visible=true,raf=0,last=0;
     const mouse={x:-9999,y:-9999};
 
     const toPx=(src,i,out)=>{out[i*2]=cx+src[i*2]*R;out[i*2+1]=cy+src[i*2+1]*R;};
 
     function resize(){
-      const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
+      const r=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,1.5);
       if(!r.width||!r.height)return;
       const first=!W;
       W=r.width;H=r.height;R=Math.min(W,H)*.45;cx=W/2;cy=H/2;
@@ -263,18 +263,8 @@
       if(still)gfx.draw(pos);
     }
 
-    /* the name: each letter churns, then locks left to right */
-    function paintName(k){
-      const t=projects[index].t;
-      if(k>=1){nameEl.textContent=t;nameEl.classList.remove('glitch');return;}
-      nameEl.classList.add('glitch');
-      let s='';
-      for(let i=0;i<t.length;i++){
-        const lock=.25+.75*(i/t.length);
-        s+=t[i]===' '||k>=lock?t[i]:GLYPHS[Math.random()*GLYPHS.length|0];
-      }
-      nameEl.textContent=s;
-    }
+    /* the name is always the name — no scramble, it just changes */
+    function paintName(){nameEl.textContent=projects[index].t;}
 
     function label(){
       const p=projects[index];
@@ -282,6 +272,7 @@
       srEl.textContent='Open '+p.t;
       metaEl.textContent=p.m;
       countEl.textContent=String(index+1).padStart(2,'0')+' / '+String(projects.length).padStart(2,'0');
+      paintName();
     }
 
     function go(i){
@@ -294,10 +285,9 @@
       }
       morphAt=now;heldSince=now+o.morph;
       label();
-      if(still){pos.set(home);gfx.draw(pos);paintName(1);}
+      if(still){pos.set(home);gfx.draw(pos);paintName();}
     }
 
-    let tick=0;
     function frame(now){
       raf=requestAnimationFrame(frame);
       const dt=Math.min((now-last)/16.67||1,3);last=now;
@@ -306,7 +296,6 @@
       if(!paused&&!hover&&!focus){if(now-heldSince>o.hold)go(index+1);}
       else heldSince=Math.max(heldSince,now-o.hold*.5);
 
-      if(nameEl.classList.contains('glitch')||k<1){if(!(tick++%3)||k>=1)paintName(k);}
 
       const damp=Math.pow(.82,dt);
       for(let i=0;i<n;i++){
@@ -341,7 +330,7 @@
     }
 
     function pauseLabel(){
-      pauseBtn.textContent=paused?'▶':'❚❚';
+      pauseBtn.textContent=paused?'Play':'Pause';
       pauseBtn.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');
       pauseBtn.hidden=still;
     }
@@ -378,7 +367,7 @@
     new IntersectionObserver(es=>{visible=es[es.length-1].isIntersecting;run();}).observe(canvas);
     document.addEventListener('visibilitychange',run);
 
-    resize();label();pauseLabel();paintName(1);
+    resize();label();pauseLabel();paintName();
     heldSince=performance.now();
     run();
     return{go,get index(){return index;}};

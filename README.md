@@ -19,7 +19,7 @@ I am a product manager working where industrial systems meet data. This site is 
 | [Multilingual Learning Systems](lms.html) | Case study | Seven language learning paths live in the LMS at Bosch Rexroth. |
 | [Scooter AGV](scooter-agv.html) | Case study | Stealth 0 to 1 robotics prototype, hardware testing next. |
 
-The home page lists all 16 projects (selected six, then the rest of the shelf), including client work ([Vedang Yog Studio](vedang.html), live at vedangyoga.in) and fun work ([Podcast Radio](podcast-radio.html), twelve curated shows, creators credited).
+The home page lists all 16 projects (selected six, then the rest of the shelf), including client work ([Vedang Yog Studio](vedang.html), website live at vedangyoga.in plus a standalone lead funnel) and fun work ([Podcast Radio](podcast-radio.html), twelve curated shows, creators credited).
 
 ## Structure
 
@@ -56,7 +56,7 @@ Then open `http://localhost:3000`. Or open `index.html` directly in a browser. T
 - Live and maintained. Case studies state their limits on the page.
 - Numbers are real or labelled. Synthetic data is called synthetic, modelled figures are called modelled, and client results that belong to the client are not claimed.
 - Known gaps: the 3D scenes load with their pages rather than on click, gallery photographs are JPEG rather than WebP, and real iPhone Safari testing is still on the checklist after each redesign phase.
-- Vedang Yog Studio is a client site. This repo only showcases screenshots of it. The client site itself is never edited from here.
+- Vedang Yog Studio is a client site. This repo only showcases screenshots of it and of the standalone lead funnel built for the studio. The client site itself is never edited from here.
 
 ## Contact
 

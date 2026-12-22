@@ -160,3 +160,107 @@ body.dashboard-pro table.dt td{border-bottom:1px solid #EAECF0}
 body.dashboard-pro .synthetic-banner{background:#FFFAEB;border-bottom:1px solid #FEDF89;color:#7A2E0E;
   font-size:12.5px;line-height:1.55;padding:9px clamp(16px,3vw,40px)}
 body.dashboard-pro .synthetic-banner b{font-weight:800}
+
+/* ============================================================
+   Phone layer. Loaded after paper.css and each page's inline
+   styles, so these rules win at equal specificity. Identity
+   stays bone, oxblood, sienna, Anton, Fraunces, Archivo and
+   Space Mono; only stacking, spacing and legibility change.
+   The case-study header is scoped with :has(> .id) so chart
+   bars and the music player bar, which share .bar, are untouched.
+   ============================================================ */
+@media(max-width:900px){
+  html{overflow-x:clip;scroll-padding-top:calc(84px + env(safe-area-inset-top,0px))}
+  body{overflow-x:clip}
+  img,figure,video,canvas,svg{max-width:100%}
+  figure{margin-left:0;margin-right:0}
+
+  /* case-study header: solid bone instead of mix-blend difference,
+     which turned unreadable over light and dark sections alike */
+  .bar:has(> .id){position:fixed;top:0;left:0;right:0;width:auto;z-index:1000;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    box-sizing:border-box;mix-blend-mode:normal;pointer-events:auto;
+    background:rgba(241,232,216,.94);color:var(--ink);
+    -webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);
+    border-bottom:1px solid var(--line);
+    padding:calc(8px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px))
+            8px max(16px,env(safe-area-inset-left,0px))}
+  .bar:has(> .id) a{color:var(--oxblood);pointer-events:auto}
+  .bar:has(> .id) .back{display:inline-flex;align-items:center;min-height:44px;
+    margin:0;padding:0 6px 0 0;flex:none}
+  .bar:has(> .id) .id{flex:1 1 auto;min-width:0;text-align:center;
+    font-size:16px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* reading progress rides above the header, not under it */
+  .progress{z-index:1001}
+
+  /* hero glow: smaller, top right, behind the copy */
+  .rhero{position:relative;overflow-x:clip;box-sizing:border-box;
+    padding-top:calc(104px + env(safe-area-inset-top,0px))}
+  .rhero .glow{left:auto;right:-16vw;top:-8vw;width:70vw;height:70vw;
+    max-width:440px;max-height:440px;z-index:0;opacity:.55;pointer-events:none}
+  .rhero .wrap{position:relative;z-index:1}
+}
+
+@media(max-width:640px){
+  .wrap{padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px))}
+
+  /* header: the case label crowds out the title on a phone */
+  .bar:has(> .id) > .mono:last-child,
+  .bar:has(> .id) > span:last-child:not(.id){display:none}
+  .bar:has(> .id) .id{text-align:right}
+
+  /* display type: a touch more leading, a touch less tracking,
+     so Anton lines never clip or collide at phone sizes */
+  .hero h1,.rhero h1,.intro h1,.portal h2,.mus-inner h2,.sec-head h2,
+  .contact-big,.sys-contact .big,.lib-h,.resume-word{
+    line-height:.94;letter-spacing:-.01em;overflow-wrap:break-word}
+  .rhero h1{font-size:clamp(38px,12.5vw,60px)}
+  .hero h1{font-size:clamp(42px,13.5vw,64px)}
+
+  /* eyebrows and meta labels: never below 10.5px, stronger ink */
+  .eyebrow,.sys-eyebrow,.label,.kick .mono,.hero-eyebrow,.rhero .kick .mono{
+    font-size:11px;letter-spacing:.16em}
+  .eyebrow,.sys-eyebrow{color:var(--oxblood)}
+  .meta-grid span,.sys-meta span,.meta-row span,.stat-row .stat span,
+  .sys-stats .stat span,.sel-card .sel-type,.full-index .fi-type,
+  .spine-beat .beat-n,.spine-beat .honest,.chip,.sys-chip{
+    font-size:10.5px;letter-spacing:.12em}
+  .meta-grid span,.sys-meta span,.stat-row .stat span,.sys-stats .stat span{
+    color:#54432F}
+  .sys-figure figcaption,.fig-cap,.sel-card .sel-out{font-size:11px}
+
+  /* grids that were sized for desktop widths */
+  .spine-grid{grid-template-columns:1fr}
+  .spine-beat{padding:20px}
+  .case-spine .wrap{padding-left:max(20px,env(safe-area-inset-left,0px));
+    padding-right:max(20px,env(safe-area-inset-right,0px))}
+  .meta-grid,.sys-meta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .meta-grid>div,.sys-meta>div{min-width:0;padding:14px 12px 14px 0}
+  .meta-grid b,.sys-meta b{overflow-wrap:break-word}
+  .stat-row,.sys-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}
+
+  /* home: selected work in one column, full index in normal flow */
+  .selected-six{grid-template-columns:1fr;gap:14px;margin-bottom:44px}
+  .sel-card .sel-body{padding:18px}
+  .full-index{position:static;inset:auto;width:auto;z-index:auto;
+    pointer-events:auto;background:transparent;
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  .full-index a{grid-template-columns:36px minmax(0,1fr);gap:6px 12px;
+    min-height:56px;padding:18px 4px;align-items:center}
+  .full-index .fi-t{font-size:18px;line-height:1.25}
+  .full-index .fi-o{font-size:13.5px;line-height:1.5}
+  .full-index .fi-type{grid-column:2}
+  .pplate{position:static;top:auto}
+
+  /* bottom-fixed fallback panel clears the home indicator */
+  .fallback-panel{left:max(16px,env(safe-area-inset-left,0px));
+    right:max(16px,env(safe-area-inset-right,0px));
+    bottom:calc(16px + env(safe-area-inset-bottom,0px));
+    max-width:none}
+  .fallback-panel .fb-body{max-height:58svh}
+  .fb-grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+
+  .btn,.sys-btn{min-height:48px}
+  .phone-frame{max-width:min(300px,100%)}
+}

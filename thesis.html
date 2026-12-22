@@ -62,7 +62,7 @@ a{color:inherit;text-decoration:none}
 .body-txt{font-size:16px;line-height:1.75;max-width:700px;color:#4a3b30}.body-txt+.body-txt{margin-top:14px}
 .body-txt b{color:var(--oxblood)}
 
-/* problem — pressure diagram + fact cards */
+/* problem, pressure diagram + fact cards */
 .pressure-wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px;align-items:center}
 @media(max-width:860px){.pressure-wrap{grid-template-columns:1fr}}
 .pressure svg{width:100%;height:auto;display:block}
@@ -72,7 +72,7 @@ a{color:inherit;text-decoration:none}
 .chip h4{font-family:'Fraunces',serif;font-size:17px;margin:8px 0 6px;line-height:1.15}
 .chip p{font-size:13px;line-height:1.5;color:#4a3b30}
 
-/* research approach — method cards */
+/* research approach, method cards */
 .method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
 .mth{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .mth:hover{transform:translateY(-4px)}
@@ -84,7 +84,7 @@ a{color:inherit;text-decoration:none}
 .mth li{font-size:12.5px;line-height:1.55;color:#4a3b30;padding:4px 0;border-top:1px dashed var(--line)}
 @media(max-width:860px){.method-grid{grid-template-columns:1fr}}
 
-/* 21 gaps — interactive category tabs + gap grid */
+/* 21 gaps, interactive category tabs + gap grid */
 .gaps-wrap{margin-top:14px}
 .gaps-stat{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--oxblood);color:var(--bone);border-radius:18px;padding:26px 30px;margin-bottom:22px}
 .gaps-stat .big{font-family:'Anton',sans-serif;font-size:clamp(64px,10vw,110px);line-height:.85;color:var(--bone)}
@@ -100,7 +100,7 @@ a{color:inherit;text-decoration:none}
 @media(max-width:520px){.gap-cats{grid-template-columns:1fr}}
 .gap-note{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin-top:14px;text-align:right}
 
-/* the model — HQ ↔ Country loop */
+/* the model, HQ ↔ Country loop */
 .model{background:var(--ink);color:var(--bone);border-radius:22px;padding:clamp(24px,4vw,44px);margin-top:14px}
 .model .lbl{color:var(--sienna-2);font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
 .model h3{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(22px,3vw,34px);margin:8px 0 24px}
@@ -121,7 +121,7 @@ a{color:inherit;text-decoration:none}
 @media(max-width:820px){.pillars{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.pillars{grid-template-columns:1fr}}
 
-/* implementation — phased plan */
+/* implementation, phased plan */
 .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;position:relative}
 .phases::before{content:'';position:absolute;left:12%;right:12%;top:40px;height:2px;background:linear-gradient(90deg,var(--line),var(--sienna),var(--line));z-index:1}
 .phase{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;z-index:2}
@@ -145,13 +145,15 @@ a{color:inherit;text-decoration:none}
 .outro a:hover{background:var(--bone);color:var(--ink)}
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="cursor"></div><div class="cursor-ring"></div>
 <div class="progress" id="progress"></div>
 <div class="bar"><a href="index.html" class="back" data-hov>← Back</a><span class="id">Thesis</span><span class="mono" style="font-size:11px;letter-spacing:.14em">M.ENG. · GRADE 1.3</span></div>
 
-<header class="rhero">
+<header id="main" class="rhero">
   <div class="wrap">
     <div class="kick reveal"><span class="dot"></span><span class="mono" style="font-size:12px;letter-spacing:.22em">MASTER'S THESIS · BOSCH REXROTH × HOCHSCHULE HARZ</span></div>
     <h1 class="reveal">EXPECTATION<br><span class="o">EXCHANGE</span></h1>
@@ -174,6 +176,16 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 </header>
+<!-- case-study spine: same ten beats on every case page -->
+<section class="case-spine" aria-label="Case study summary">
+<div class="wrap">
+<span class="sys-eyebrow">The case, in ten beats</span>
+<h2>Short version first. Detail below.</h2>
+<p class="spine-note">Context, problem, users, discovery, constraints, strategy, design, validation, outcome, learnings. Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p>
+<div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>Master's thesis, Bosch Rexroth SDM in Ulm with Hochschule Harz, Sep 2024 to Feb 2025. Sole researcher. Grade 1.3.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>HQ sets strategy and 80 plus country units execute it. The communication layer between them was structurally undefined.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>HQ teams and country sales units. The job on both sides: know what the other needs, and what it can realistically deliver.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>Mixed methods: a survey, then strategic interviews, then gap analysis. Duplicated requests and unmet expectations showed up on both sides.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>Six months, one researcher, a live organisation. Findings had to land with leadership, not just examiners.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>Name the gaps precisely, then design the exchange. 21 discrete process gaps, grouped by category, became the design brief.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>The Expectation Exchange model and an implementation roadmap, built from the gap analysis rather than from theory alone.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>Supervisor assessment and adoption by SDM leadership. The model was taken up by the team it was designed for.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>Grade 1.3, 21 gaps named and categorised, a collaboration model and roadmap adopted by SDM leadership.</p><span class="honest">Evidence: measured</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>Research inside a large organisation is a product job: evidence, then a decision someone owns.</p></article></div>
+</div>
+</section>
+
 
 <!-- 01 THE PROBLEM -->
 <section class="chapter">
@@ -391,8 +403,8 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{document.getElementById('pr
 
 /* interactive gap categories */
 const GAP_DETAILS=[
-  {h:'CATEGORY A · Escalation paths',t:'Country → HQ escalation was informal, personality-driven, and often bypassed the layer that could actually act on the request. When escalations did land, they landed in the wrong inbox — or in three inboxes at once.'},
-  {h:'CATEGORY B · Feedback loops',t:'HQ set strategy; countries executed it — but the execution reality rarely flowed back into HQ\'s next planning cycle. Local learnings stayed local. HQ kept designing for the market it imagined, not the one that existed.'},
+  {h:'CATEGORY A · Escalation paths',t:'Country → HQ escalation was informal, personality-driven, and often bypassed the layer that could actually act on the request. When escalations did land, they landed in the wrong inbox, or in three inboxes at once.'},
+  {h:'CATEGORY B · Feedback loops',t:'HQ set strategy; countries executed it, but the execution reality rarely flowed back into HQ\'s next planning cycle. Local learnings stayed local. HQ kept designing for the market it imagined, not the one that existed.'},
   {h:'CATEGORY C · Knowledge transfer',t:'Product updates, pricing changes and process shifts moved through the organisation at inconsistent cadences. Some regions got the memo in days; others weeks later. Same product, different levels of readiness.'},
   {h:'CATEGORY D · Shared performance',t:'"Collaboration is going well" meant different things to different people. Without shared definitions and measurable indicators, there was no way to tell whether interventions were actually working.'}
 ];
@@ -400,17 +412,18 @@ const gapCats=[...document.querySelectorAll('.gap-cat')];
 function showGap(i){gapCats.forEach((c,j)=>c.classList.toggle('on',j===i));}
 gapCats.forEach((c,i)=>c.addEventListener('click',()=>showGap(i)));
 
-/* interactive flow panel — hover or tap a flow arrow */
+/* interactive flow panel, hover or tap a flow arrow */
 const FLOWS=[
-  {k:'FLOW 01 · HQ → COUNTRY',h:'Capabilities',p:'What HQ can realistically deliver this cycle — trainings, tools, product roadmap items, budget. Sent proactively so country teams don\'t have to guess what to ask for.'},
+  {k:'FLOW 01 · HQ → COUNTRY',h:'Capabilities',p:'What HQ can realistically deliver this cycle, trainings, tools, product roadmap items, budget. Sent proactively so country teams don\'t have to guess what to ask for.'},
   {k:'FLOW 02 · HQ → COUNTRY',h:'Constraints',p:'What HQ genuinely can\'t deliver, and why. Naming the limits early prevents unmet expectations from calcifying into resentment.'},
-  {k:'FLOW 03 · COUNTRY → HQ',h:'Needs',p:'What the country unit actually needs to hit its numbers — surfaced through a shared template so requests are comparable, prioritisable and traceable.'},
-  {k:'FLOW 04 · COUNTRY → HQ',h:'Feedback',p:'What actually happened when HQ\'s support hit the ground. The loop that closes the loop — HQ\'s next planning cycle is only as good as this data.'}
+  {k:'FLOW 03 · COUNTRY → HQ',h:'Needs',p:'What the country unit actually needs to hit its numbers, surfaced through a shared template so requests are comparable, prioritisable and traceable.'},
+  {k:'FLOW 04 · COUNTRY → HQ',h:'Feedback',p:'What actually happened when HQ\'s support hit the ground. The loop that closes the loop, HQ\'s next planning cycle is only as good as this data.'}
 ];
 const flows=[...document.querySelectorAll('.flow')];
 function showFlow(i){flows.forEach((f,j)=>f.classList.toggle('sel',j===i));const F=FLOWS[i];document.getElementById('fk').textContent=F.k;document.getElementById('fh').textContent=F.h;document.getElementById('fp').textContent=F.p;}
 flows.forEach((f,i)=>{f.addEventListener('mouseenter',()=>showFlow(i));f.addEventListener('click',()=>showFlow(i));});
 </script>
 <script src="casenav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

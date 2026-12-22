@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}
 .bar .id{font-family:'Anton',sans-serif;font-size:20px}
 .progress{position:fixed;top:0;left:0;height:3px;background:var(--pink);width:0;z-index:401}
 
-/* HERO — city-marigold posters */
+/* HERO, city-marigold posters */
 .rhero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:100px 0;overflow:hidden;background:linear-gradient(140deg,#F7EDD8 0%,#F5D7A0 100%)}
 .rhero .sunburst{position:absolute;left:50%;top:-30%;width:1200px;height:1200px;transform:translateX(-50%);background:conic-gradient(from 90deg,transparent 0deg,rgba(240,178,72,.32) 12deg,transparent 24deg,rgba(240,178,72,.32) 36deg,transparent 48deg,rgba(240,178,72,.32) 60deg,transparent 72deg,rgba(240,178,72,.32) 84deg,transparent 96deg,rgba(240,178,72,.32) 108deg,transparent 120deg,rgba(240,178,72,.32) 132deg,transparent 144deg,rgba(240,178,72,.32) 156deg,transparent 168deg,rgba(240,178,72,.32) 180deg,transparent 192deg);pointer-events:none;opacity:.7}
 .rhero .kite{position:absolute;width:26px;height:26px;background:var(--pink);transform:rotate(45deg);opacity:.55;animation:drift 12s ease-in-out infinite}
@@ -129,7 +129,7 @@ a{color:inherit;text-decoration:none}
 .mile .foll{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin-top:6px}
 .mile .foll b{color:var(--brick)}
 
-/* THE REEL — link into the bioscope */
+/* THE REEL, link into the bioscope */
 .reel-feature{display:grid;grid-template-columns:auto 1fr;gap:clamp(24px,4vw,52px);align-items:center;
   background:var(--card);border:1px solid var(--line);border-left:3px solid var(--brick);
   border-radius:18px;padding:clamp(26px,4vw,44px);margin-top:14px}
@@ -162,13 +162,15 @@ a{color:inherit;text-decoration:none}
 .outro a:hover{background:var(--bone);color:var(--brick)}
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="cursor"></div><div class="cursor-ring"></div>
 <div class="progress" id="progress"></div>
 <div class="bar"><a href="index.html" class="back" data-hov>← Back</a><span class="id">Amazing Amdavad</span><span class="mono" style="font-size:11px;letter-spacing:.14em">SIDE VENTURE · 2018–2021</span></div>
 
-<header class="rhero">
+<header id="main" class="rhero">
   <div class="sunburst"></div>
   <div class="kite k2"></div>
   <div class="kite k3"></div>
@@ -190,6 +192,16 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 </header>
+<!-- case-study spine: same ten beats on every case page -->
+<section class="case-spine" aria-label="Case study summary">
+<div class="wrap">
+<span class="sys-eyebrow">The case, in ten beats</span>
+<h2>Short version first. Detail below.</h2>
+<p class="spine-note">Context, problem, users, discovery, constraints, strategy, design, validation, outcome, learnings. Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p>
+<div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>Amazing Amdavad, Ahmedabad, 2018 to 2021. Co-founding team, alongside my bachelor's degree.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>Local businesses wanted organic visibility. The city was a story nobody was telling well online.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>Ahmedabad's audience first, local brands second. The job for readers: see their city. For brands: reach that audience.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>Build a community that loves the city and brands follow, because that community is the audience they want.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>Student team, no budget to speak of, three platforms to feed. Growth had to compound, not spike.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>Three interlocking engines: content brought people, ads paid for the content, events turned followers into a community.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>A growth loop, drawn as a loop. Content, ads and events each fed the next.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>Follower counts across Instagram, Facebook and YouTube were the scoreboard, checked monthly.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>7,000 to 200,000 followers in three years, about 28 times, roughly 6.4K net adds a month on average.</p><span class="honest">Evidence: measured</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>I learned product strategy by running one before I knew the vocabulary.</p></article></div>
+</div>
+</section>
+
 
 <!-- 01 THE IDEA -->
 <section class="chapter">
@@ -344,7 +356,7 @@ a{color:inherit;text-decoration:none}
   </div>
 </section>
 
-<!-- 06 THE REEL — street photography, in a bioscope -->
+<!-- 06 THE REEL, street photography, in a bioscope -->
 <section class="chapter">
   <div class="wrap">
     <div class="ch-head"><span class="ch-num">06</span><h2 class="ch-title">The reel</h2></div>
@@ -403,5 +415,6 @@ gsap.utils.toArray('.reveal').forEach(el=>{gsap.to(el,{opacity:1,y:0,duration:1,
 ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{document.getElementById('progress').style.width=(s.progress*100)+'%';}});
 </script>
 <script src="casenav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

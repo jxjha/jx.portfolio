@@ -113,8 +113,10 @@ a{color:inherit;text-decoration:none}
 .outro .back2:hover{color:var(--bone)}
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="cursor"></div><div class="cursor-ring"></div>
 <div class="progress" id="progress"></div>
 
@@ -124,7 +126,7 @@ a{color:inherit;text-decoration:none}
   <span class="mono" style="font-size:11px;letter-spacing:.14em">CASE STUDY · 02</span>
 </div>
 
-<header class="rhero">
+<header id="main" class="rhero">
   <div class="wrap">
     <div class="kick reveal"><span class="dot"></span><span class="mono" style="font-size:12px;letter-spacing:.22em">BOSCH REXROTH AG · SALES &amp; DISTRIBUTION MGMT</span></div>
     <h1 class="reveal">ASSORTMENT<br><span class="o">MANAGEMENT</span></h1>
@@ -142,6 +144,16 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 </header>
+<!-- case-study spine: same ten beats on every case page -->
+<section class="case-spine" aria-label="Case study summary">
+<div class="wrap">
+<span class="sys-eyebrow">The case, in ten beats</span>
+<h2>Short version first. Detail below.</h2>
+<p class="spine-note">Context, problem, users, discovery, constraints, strategy, design, validation, outcome, learnings. Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p>
+<div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>Bosch Rexroth AG, Sales and Distribution Management. I owned data and BI for assortment, end to end.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>Assortment decisions were made on manual Excel reporting stitched from a live SAP backend. Slow, error prone, and blind to patterns.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>Sales leads and assortment managers. The job: decide what to stock, promote and price, market by market, in seconds not days.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>Nobody could quickly answer which series earns its shelf space in the Netherlands, or whether discounting was eroding margin.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>The original figures are confidential. The public version is rebuilt on a synthetic drone enterprise dataset, and says so plainly.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>Model first, then questions, then dashboard. A clean relational schema, 12 business questions, one query each.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>Schema, SQL, then a multi view dashboard a sales lead opens on a Monday. The live dashboard is linked below.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>Each of the 12 questions maps to a decision. The synthetic rebuild uses the same schema logic and the same questions.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>A queryable system replaced guesswork at work. Every number on the public page is fictional. The thinking is real.</p><span class="honest">Evidence: synthetic</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>Confidentiality is a design constraint, not an excuse. Rebuild the analysis and label it.</p></article></div>
+</div>
+</section>
+
 
 <!-- 01 WHY -->
 <section class="chapter">
@@ -309,7 +321,7 @@ WHERE c.customer_country = 'Netherlands'
   AND o.order_status = 'Delivered'
 GROUP BY c.customer_id, c.customer_name
 ORDER BY total_spent_euro DESC;`},
- {q:"Which customers placed multiple orders — and their spend?",i:"Repeat customers for loyalty and lifetime value.",sql:`SELECT c.customer_id, c.customer_name, c.customer_country,
+ {q:"Which customers placed multiple orders, and their spend?",i:"Repeat customers for loyalty and lifetime value.",sql:`SELECT c.customer_id, c.customer_name, c.customer_country,
        COUNT(o.order_id) AS order_count,
        SUM(o.final_price_euro) AS total_spent_euro,
        AVG(o.final_price_euro) AS avg_order_value_euro,
@@ -321,7 +333,7 @@ GROUP BY c.customer_id, c.customer_name, c.customer_country
 HAVING COUNT(o.order_id) > 1
 ORDER BY order_count DESC, total_spent_euro DESC
 LIMIT 20;`},
- {q:"What are the current orders from existing customers?",i:"Pipeline monitoring — repeat vs new.",sql:`SELECT o.order_id, o.customer_name, o.customer_country, o.drone_name,
+ {q:"What are the current orders from existing customers?",i:"Pipeline monitoring, repeat vs new.",sql:`SELECT o.order_id, o.customer_name, o.customer_country, o.drone_name,
        o.final_price_euro, o.order_date, o.order_status,
        CASE WHEN prev.order_count > 1 THEN 'Repeat Customer'
             ELSE 'New Customer' END AS customer_type
@@ -416,5 +428,6 @@ document.getElementById('sqlList').innerHTML=Q.map((x,i)=>{
 document.querySelectorAll('.sqlq .top').forEach(t=>t.addEventListener('click',()=>t.parentElement.classList.toggle('open')));
 </script>
 <script src="casenav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -183,13 +183,15 @@ a{color:inherit;text-decoration:none}
 .outro a.primary:hover{background:var(--bone)}
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="cursor"></div><div class="cursor-ring"></div>
 <div class="progress" id="progress"></div>
 <div class="bar"><a href="index.html" class="back" data-hov>← Back</a><span class="id">Burgergrill Meister</span><span class="mono" style="font-size:11px;letter-spacing:.14em">CASE STUDY · 3D LEARNING</span></div>
 
-<header class="rhero">
+<header id="main" class="rhero">
   <div class="glow"></div>
   <div class="grill"><div class="bar-line a"></div><div class="bar-line b"></div><div class="bar-line c"></div></div>
   <div class="stackart" aria-hidden="true">
@@ -230,6 +232,16 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 </header>
+<!-- case-study spine: same ten beats on every case page -->
+<section class="case-spine" aria-label="Case study summary">
+<div class="wrap">
+<span class="sys-eyebrow">The case, in ten beats</span>
+<h2>Short version first. Detail below.</h2>
+<p class="spine-note">Context, problem, users, discovery, constraints, strategy, design, validation, outcome, learnings. Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p>
+<div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>Solo side project, 2026. Idea, product and build were mine. It is live and in use at my own grill.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>Part time colleagues get a few shift hours a week. There is barely time to memorise thirty plus recipes before the rush. The company app is a static, text only quiz.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>Kitchen and service colleagues on part time shifts. The job: build any of the 37 recipes correctly, from memory, when a ticket lands.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>I work the line myself. People learned from laminated cards and whoever stood next to them. Reading a list is not the muscle memory of stacking.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>Unofficial pilot, not a company tool. Progress is per device. Allergen data was left out on purpose, because inventing it would be dangerous.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>Learn by building. The menu lives in JSON as data, so a seasonal update is a data edit, not a code change. All recipes open from day one.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>Place layers in 3D, crown with the top bun to submit. Service Mode drills from memory. Three golds to master a recipe. Real windows below.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>Colleagues reach for it on their own between shifts. Recipes still need checking against in store cards, and the app flags that.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>In use by kitchen and service colleagues. A second restaurant wants its own version. That is interest, not a signed deal.</p><span class="honest">Evidence: anecdotal</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>Next: a multi trainee backend so shift leads get shared reporting. Progress is local today.</p></article></div><figure class="sys-figure spine-figure"><div class="browser-frame"><div class="bf-bar"><i></i><i></i><i></i><span>Burgergrill Meister</span></div><img src="assets/burgir/preview-desktop.png" width="1920" height="1200" loading="lazy" alt="Real window of the Burgergrill Meister 3D builder, a stack mid assembly on a plate"></div><figcaption>FIG. 01: The real app window. Desktop build, full ingredient tray, stack mid crown.</figcaption></figure>
+</div>
+</section>
+
 
 <!-- 01 THE PROBLEM -->
 <section class="chapter">
@@ -304,11 +316,11 @@ a{color:inherit;text-decoration:none}
     <p class="ch-lead reveal">Stylised 3D rather than photoreal: soft, rounded and brightly lit, closer to a friendly mobile game than to food photography. The whole job of the art is that <em>every ingredient is identifiable at a glance</em>, so silhouette matters more than surface detail.</p>
     <div class="shots">
       <div class="shot reveal">
-        <img src="assets/burgir/preview-desktop.png" alt="Desktop view of the 3D burger builder, an exploded stack mid-assembly on a plate" loading="lazy">
+        <img width="1920" height="1200" src="assets/burgir/preview-desktop.png" alt="Desktop view of the 3D burger builder, an exploded stack mid-assembly on a plate" loading="lazy">
         <span class="cap">Desktop · side panels, full 49-ingredient tray, the stack mid-crown</span>
       </div>
       <div class="shot tall reveal">
-        <img src="assets/burgir/preview-mobile.png" alt="Mobile view of the same 3D burger builder in a phone-sized frame" loading="lazy">
+        <img width="750" height="1624" src="assets/burgir/preview-mobile.png" alt="Mobile view of the same 3D burger builder in a phone-sized frame" loading="lazy">
         <span class="cap">Mobile · one responsive build, bottom-sheet tray</span>
       </div>
     </div>
@@ -417,5 +429,6 @@ gsap.utils.toArray('.reveal').forEach(el=>{gsap.to(el,{opacity:1,y:0,duration:1,
 ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{document.getElementById('progress').style.width=(s.progress*100)+'%';}});
 </script>
 <script src="casenav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

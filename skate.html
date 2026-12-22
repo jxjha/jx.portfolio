@@ -43,7 +43,7 @@ a{color:inherit;text-decoration:none}
 .bar .id{font-family:'Anton',sans-serif;font-size:20px}
 .progress{position:fixed;top:0;left:0;height:3px;background:var(--sienna);width:0;z-index:401}
 
-/* HERO — night-street vibe */
+/* HERO, night-street vibe */
 .rhero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;background:linear-gradient(180deg,var(--street) 0%,var(--street-2) 100%);color:var(--bone);padding:100px 0;overflow:hidden}
 .street{position:absolute;left:0;right:0;bottom:0;height:32%;background:linear-gradient(180deg,transparent,var(--asphalt));pointer-events:none}
 .street .line{position:absolute;bottom:20%;left:0;right:0;height:2px;background:repeating-linear-gradient(90deg,var(--gold) 0 40px,transparent 40px 80px);opacity:.55}
@@ -76,7 +76,7 @@ a{color:inherit;text-decoration:none}
 .body-txt{font-size:16px;line-height:1.75;max-width:700px;color:#4a3b30}.body-txt+.body-txt{margin-top:14px}
 .body-txt b{color:var(--oxblood)}
 
-/* HATS — the four workstreams */
+/* HATS, the four workstreams */
 .hats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px}
 .hat{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--sienna);border-radius:16px;padding:24px;transition:transform .35s cubic-bezier(.2,.8,.2,1),background .3s}
 .hat:hover{transform:translateY(-5px);background:#fff}
@@ -86,7 +86,7 @@ a{color:inherit;text-decoration:none}
 @media(max-width:860px){.hats{grid-template-columns:1fr 1fr}}
 @media(max-width:520px){.hats{grid-template-columns:1fr}}
 
-/* PRODUCT — split panel */
+/* PRODUCT, split panel */
 .split{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;margin-top:14px;align-items:start}
 @media(max-width:860px){.split{grid-template-columns:1fr}}
 .stack{display:flex;flex-direction:column;gap:12px}
@@ -153,13 +153,15 @@ a{color:inherit;text-decoration:none}
 .outro a:hover{background:var(--bone);color:var(--ink)}
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="cursor"></div><div class="cursor-ring"></div>
 <div class="progress" id="progress"></div>
 <div class="bar"><a href="index.html" class="back" data-hov>← Back</a><span class="id">Hello Skate</span><span class="mono" style="font-size:11px;letter-spacing:.14em">CASE STUDY · SEED-STAGE</span></div>
 
-<header class="rhero">
+<header id="main" class="rhero">
   <div class="glow"></div>
   <div class="street"><div class="line"></div><div class="stripe"></div></div>
   <div class="scoot">
@@ -208,6 +210,16 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 </header>
+<!-- case-study spine: same ten beats on every case page -->
+<section class="case-spine" aria-label="Case study summary">
+<div class="wrap">
+<span class="sys-eyebrow">The case, in ten beats</span>
+<h2>Short version first. Detail below.</h2>
+<p class="spine-note">Context, problem, users, discovery, constraints, strategy, design, validation, outcome, learnings. Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p>
+<div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>Hello Skate Mobility, Ahmedabad, Jul 2021 to Jul 2022. Founder's Associate, full time, next to the founder.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>The company had fit on a couple of campuses and was doing three hard things at once: new cities, a seed round, and the operations to support both.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>Campus riders, campus partners, and the founder. My job changed weekly: product, operations, go to market, fundraising.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>Early teams run on the founder's gut. I pushed decisions onto evidence: cohorts, funnels, and A/B tests before rollout.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>Seed stage. Small team, undefined mandate, real fleet on real campuses. Uptime was a promise, not a metric on a slide.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>Four hats, each treated seriously. Build systems the team could keep running after me, not heroics.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>PRDs with success metrics, a maintenance system behind fleet uptime, and a campus launch playbook run like a product launch.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>A/B tests validated UX and messaging before full rollout. Fleet uptime was tracked as an operating number.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>95% plus fleet uptime, 2 B2B partnerships closed, seed round materials shipped, over 12 months.</p><span class="honest">Evidence: measured</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>Ambiguity is manageable if each week has one clear job and a system left behind it.</p></article></div>
+</div>
+</section>
+
 
 <!-- 01 THE BRIEF -->
 <section class="chapter">
@@ -367,5 +379,6 @@ gsap.utils.toArray('.reveal').forEach(el=>{gsap.to(el,{opacity:1,y:0,duration:1,
 ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{document.getElementById('progress').style.width=(s.progress*100)+'%';}});
 </script>
 <script src="casenav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

@@ -169,8 +169,10 @@ a{color:inherit;text-decoration:none}
 .outro a:hover{background:var(--bone);color:var(--ink)}
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="cursor"></div><div class="cursor-ring"></div>
 <div class="progress" id="progress"></div>
 
@@ -193,7 +195,7 @@ a{color:inherit;text-decoration:none}
 </nav>
 
 <!-- HERO -->
-<header class="rhero" id="c0">
+<header id="main" class="rhero" id="c0">
   <div class="wrap">
     <div class="kick reveal"><span class="dot"></span><span class="mono" style="font-size:12px;letter-spacing:.22em">A PRODUCT JOURNEY, WALK IT WITH ME</span></div>
     <h1 class="reveal">RE<span class="o">VAMP</span></h1>
@@ -207,6 +209,31 @@ a{color:inherit;text-decoration:none}
   </div>
   <div class="scrolltip">SCROLL TO BEGIN ↓</div>
 </header>
+<!-- case-study spine: same ten beats on every case page -->
+<section class="case-spine" aria-label="Case study summary">
+<div class="wrap">
+<span class="sys-eyebrow">The case, in ten beats</span>
+<h2>Short version first. Detail below.</h2>
+<p class="spine-note">Context, problem, users, discovery, constraints, strategy, design, validation, outcome, learnings. Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p>
+<div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>M.Eng. start up simulation, 2022 to 2023. I worked across product, research and strategy in a team.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>People buy clothes they never wear, forget what they own, and stand in front of a full wardrobe convinced they have nothing to wear.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>Three segments, mapped by emotional job and fear. The job: get dressed without effort, and waste less of what you own.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>How Might We questions framed the tension first: effortless dressing, rediscovering forgotten clothes, less waste without more guilt.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>A simulation, not a funded venture. The business case had to be defensible on paper, with modelled numbers labelled as modelled.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>An IoT enabled wardrobe concept, taken through a Business Model Canvas, then prioritised with RICE and MoSCoW into an MVP scope.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>Concept, customer mapping, five named problems traced to fears, journey, ranked backlog, MVP and roadmap. The diagram below is the shape of it.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>Prioritisation scores are shown, so the ranking can be argued with. No users tested a physical product.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>A concept taken to a buildable, ranked plan. Revenue figures in the study are modelled, not earned.</p><span class="honest">Evidence: modelled</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>Frameworks earn their place only where they changed a decision. The rest is appendix.</p></article></div><figure class="sys-figure spine-figure"><svg viewBox="0 0 920 300" role="img" aria-label="Diagram of the ReVamp wardrobe concept: clothes are tagged, the wardrobe knows what you own, and suggests outfits from what is already there" style="width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:14px">
+<g font-family="'Space Mono',monospace" font-size="13" fill="#1E1411">
+<rect x="40" y="60" width="220" height="180" rx="10" fill="#F1E8D8" stroke="#5A201D" stroke-width="2"/>
+<path d="M70 100h160M70 140h160M70 180h160" stroke="#C25A2E" stroke-width="3"/>
+<circle cx="105" cy="100" r="7" fill="#5A201D"/><circle cx="150" cy="140" r="7" fill="#5A201D"/><circle cx="120" cy="180" r="7" fill="#5A201D"/>
+<text x="62" y="272">1. TAGGED CLOTHES</text>
+<path d="M275 150h70" stroke="#5A201D" stroke-width="3"/><path d="M335 140l14 10-14 10" fill="none" stroke="#5A201D" stroke-width="3"/>
+<rect x="360" y="60" width="220" height="180" rx="10" fill="#F1E8D8" stroke="#5A201D" stroke-width="2"/>
+<rect x="395" y="95" width="150" height="16" fill="#C25A2E"/><rect x="395" y="130" width="110" height="16" fill="#E9DDC8" stroke="#5A201D"/><rect x="395" y="165" width="130" height="16" fill="#E9DDC8" stroke="#5A201D"/>
+<text x="382" y="272">2. WHAT YOU OWN</text>
+<path d="M595 150h70" stroke="#5A201D" stroke-width="3"/><path d="M655 140l14 10-14 10" fill="none" stroke="#5A201D" stroke-width="3"/>
+<rect x="680" y="60" width="200" height="180" rx="10" fill="#5A201D"/>
+<text x="712" y="130" fill="#F1E8D8" font-size="17">WEAR THIS</text>
+<text x="712" y="162" fill="#F1E8D8" font-size="17">TODAY</text>
+<text x="700" y="272">3. ONE SUGGESTION</text>
+</g></svg><figcaption>FIG. 01: The concept in one line. Tag what you own, let the wardrobe remember, get one suggestion a day. Diagram drawn for this page, no product photo exists.</figcaption></figure>
+</div>
+</section>
+
 
 <!-- 00 PREMISE -->
 <section class="chapter" id="c0b">
@@ -398,5 +425,6 @@ secs.forEach((s,i)=>{if(!s)return;ScrollTrigger.create({trigger:s,start:'top 40%
 })();
 </script>
 <script src="casenav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

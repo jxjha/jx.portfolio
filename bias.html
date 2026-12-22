@@ -109,13 +109,15 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
 .outro a:hover{background:var(--bone);color:var(--ink)}
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="cursor"></div><div class="cursor-ring"></div>
 <div class="progress" id="progress"></div>
 <div class="bar"><a href="index.html" class="back" data-hov>← Back</a><span class="id">Bias & AI</span><span class="mono" style="font-size:11px;letter-spacing:.14em">CASE STUDY · 04</span></div>
 
-<header class="rhero">
+<header id="main" class="rhero">
   <div class="wrap">
     <div class="kick reveal"><span class="dot"></span><span class="mono" style="font-size:12px;letter-spacing:.22em">TECHNOLOGY ETHICS · RESEARCH</span></div>
     <h1 class="reveal">BIAS &amp;<br><span class="o">A&nbsp;I</span></h1>
@@ -127,6 +129,16 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
     </div>
   </div>
 </header>
+<!-- case-study spine: same ten beats on every case page -->
+<section class="case-spine" aria-label="Case study summary">
+<div class="wrap">
+<span class="sys-eyebrow">The case, in ten beats</span>
+<h2>Short version first. Detail below.</h2>
+<p class="spine-note">Context, problem, users, discovery, constraints, strategy, design, validation, outcome, learnings. Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p>
+<div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>Technology ethics research. A presentation and handout, rebuilt here as an interactive explainer.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>Algorithms do not invent fairness or unfairness. They inherit ours, then apply it at scale.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>Anyone who builds or buys a model that decides about people. The job: see where bias enters, before it ships.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>Bias seeps in through four ordinary doors: skewed data, biased labels, proxy features, and feedback loops.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>No dataset of my own to audit. The honest artefact is an explainer with a working model, not a claim about a real system.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>Make the trade off tangible. A fairness explorer implements the 80% rule and lets the reader push it around.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>Four doors, four high stakes arenas (hiring, credit, vision, speech), then the explorer. What I built is the explorer itself.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>The explorer computes live, so the reader can check the maths instead of trusting the prose.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>An explainer people can operate. No adoption or learning numbers are claimed.</p><span class="honest">Evidence: anecdotal</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>Ethics arguments land better as a thing you can break than as a list of warnings.</p></article></div>
+</div>
+</section>
+
 
 <section class="chapter">
   <div class="wrap">
@@ -173,22 +185,22 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;heigh
       <div class="results">
         <div>
           <div class="grp">
-            <div class="top"><span>Group A · hired</span><span class="rate" id="rateA">—</span></div>
+            <div class="top"><span>Group A · hired</span><span class="rate" id="rateA">, </span></div>
             <div class="meter"><i id="mA" style="background:var(--gold)"></i></div>
             <div class="dots" id="dotsA"></div>
           </div>
           <div class="grp">
-            <div class="top"><span>Group B · hired</span><span class="rate" id="rateB">—</span></div>
+            <div class="top"><span>Group B · hired</span><span class="rate" id="rateB">, </span></div>
             <div class="meter"><i id="mB" style="background:var(--sienna-2)"></i></div>
             <div class="dots" id="dotsB"></div>
           </div>
         </div>
         <div class="verdict">
           <span class="mono" style="font-size:11px;letter-spacing:.1em;color:rgba(241,232,216,.6);text-transform:uppercase">Disparate impact ratio</span>
-          <div class="di" id="di">—</div>
-          <span class="badge" id="badge">—</span>
+          <div class="di" id="di">, </div>
+          <span class="badge" id="badge">, </span>
           <p id="verdictTxt">The four-fifths rule: if the less-selected group's rate is below 80% of the most-selected group's, the outcome is legally and ethically suspect.</p>
-          <div class="acc">Model accuracy vs true qualification: <b id="acc">—</b></div>
+          <div class="acc">Model accuracy vs true qualification: <b id="acc">, </b></div>
         </div>
       </div>
       <p class="takeaway" id="takeaway"></p>
@@ -273,9 +285,9 @@ function render(){
   });
   // takeaway
   const tk=document.getElementById('takeaway');
-  if(proxy&&!pass) tk.textContent='↑ With the proxy in, Group B is hired far less often despite equal qualification — textbook disparate impact. Now switch the proxy off.';
-  else if(!proxy&&pass) tk.textContent='↑ Blind to the proxy, selection rates converge and the 80% rule passes — with almost no accuracy lost. Fairness was affordable all along.';
-  else if(!proxy&&!pass) tk.textContent='↑ Even without the proxy, an extreme threshold can still split the groups — thresholds are a fairness choice too.';
+  if(proxy&&!pass) tk.textContent='↑ With the proxy in, Group B is hired far less often despite equal qualification, textbook disparate impact. Now switch the proxy off.';
+  else if(!proxy&&pass) tk.textContent='↑ Blind to the proxy, selection rates converge and the 80% rule passes, with almost no accuracy lost. Fairness was affordable all along.';
+  else if(!proxy&&!pass) tk.textContent='↑ Even without the proxy, an extreme threshold can still split the groups, thresholds are a fairness choice too.';
   else tk.textContent='↑ Adjust the threshold and toggle the proxy to see the fairness–selectivity trade-off move in real time.';
 }
 const pt=document.getElementById('proxyToggle');
@@ -285,5 +297,6 @@ thrEl.addEventListener('input',()=>{thr=parseFloat(thrEl.value);document.getElem
 render();
 </script>
 <script src="casenav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

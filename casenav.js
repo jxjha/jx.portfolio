@@ -1,4 +1,4 @@
-/* casenav.js — shared prev/next between case studies.
+/* casenav.js, shared prev/next between case studies.
    Loaded on every case-study page. Finds the current page in the ring
    and injects a two-up "previous / next" strip so a reader can move
    straight to the next story instead of backtracking to the index.
@@ -10,15 +10,17 @@
     {f:'scooter-agv.html', t:'Scooter AGV'},
     {f:'burgir.html',      t:'Burgergrill Meister'},
     {f:'vedang.html',      t:'Vedang Yoga'},
-    {f:'revamp.html',      t:'ReVamp — Smart Wardrobe'},
+    {f:'revamp.html',      t:'ReVamp, Smart Wardrobe'},
     {f:'thesis.html',      t:'Expectation Exchange'},
     {f:'skate.html',       t:'Hello Skate Mobility'},
     {f:'assortment.html',  t:'Assortment Management'},
     {f:'studio.html',      t:'Multimedia & UX'},
+    {f:'lms.html',         t:'Multilingual Learning Systems'},
     {f:'uav.html',         t:'UAV → Solar Yield'},
     {f:'bias.html',        t:'Bias & Artificial Intelligence'},
     {f:'agriculture.html', t:'The Future of Farming'},
-    {f:'amdavad.html',     t:'Amazing Amdavad'}
+    {f:'amdavad.html',     t:'Amazing Amdavad'},
+    {f:'podcast-radio.html',t:'Podcast Radio'}
   ];
   const here=(location.pathname.split('/').pop()||'').toLowerCase();
   const i=ORDER.findIndex(p=>p.f===here);
@@ -40,7 +42,7 @@
              padding-top:26px;border-top:1px solid rgba(241,232,216,.22);text-align:left}
     .casenav.light{border-top-color:rgba(30,20,17,.2)}
     /* reset any inherited .outro a / .endcta a pill styling from the host
-       page — !important so it wins against nine different host stylesheets */
+       page, !important so it wins against nine different host stylesheets */
     .casenav a{display:flex !important;flex-direction:column;gap:7px;pointer-events:auto;
                border:0 !important;border-radius:0 !important;padding:0 !important;margin:0 !important;
                background:none !important;transition:transform .35s cubic-bezier(.2,.8,.2,1)}

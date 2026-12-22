@@ -187,13 +187,15 @@ a{color:inherit;text-decoration:none}
 .screens figcaption{padding:14px 18px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em}
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="cursor"></div><div class="cursor-ring"></div>
 <div class="progress" id="progress"></div>
 <div class="bar"><a href="index.html" class="back" data-hov>← Back</a><span class="id">Jx CRM</span><span class="mono" style="font-size:11px;letter-spacing:.14em">CASE STUDY</span></div>
 
-<header class="rhero">
+<header id="main" class="rhero">
   <div class="glow"></div>
   <div class="wrap">
     <div class="kick reveal"><span class="dot"></span><span class="mono" style="font-size:12px;letter-spacing:.2em">SIDE PROJECT · 2026 · LIVE</span></div>
@@ -207,6 +209,16 @@ a{color:inherit;text-decoration:none}
     <div class="meta-row reveal"><div><span>ROLE</span>Product and build</div><div><span>TYPE</span>Personal CRM</div><div><span>STACK</span>JavaScript · Vercel Functions · AI Gateway</div><div><span>DATA</span>Browser or your Claude account</div></div>
   </div>
 </header>
+<!-- case-study spine: same ten beats on every case page -->
+<section class="case-spine" aria-label="Case study summary">
+<div class="wrap">
+<span class="sys-eyebrow">The case, in ten beats</span>
+<h2>Short version first. Detail below.</h2>
+<p class="spine-note">Context, problem, users, discovery, constraints, strategy, design, validation, outcome, learnings. Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p>
+<div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>Solo side project, 2026. I did product and build. The app is live.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>A spreadsheet lists applications. It cannot say that one has gone quiet for eleven days, or that a call is overdue.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>One person running a job search. The job: know the next step, every morning, without keeping it in your head.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>I ran my own search from a spreadsheet first. Follow ups lived in my head. Contacts were scattered across inbox and LinkedIn.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>Data is per browser, so it does not sync between devices. AI drafts run through a server function with a per visitor limit.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>Treat the search like a sales pipeline for one person. Every application and contact carries a next step and a date.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>Today first, then the board from Wishlist to Offer, then insights. Keyboard first, with a command bar. The real windows are below.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>Used daily for a real search. The fit score is keyword matching, and the page says so. It is a signal, not a judgement.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>Live, with sample data included. No funnel numbers are claimed for other users.</p><span class="honest">Evidence: anecdotal</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>Next: sync between devices, and deeper pipeline analytics. Both need care with private data.</p></article></div><figure class="sys-figure spine-figure"><div class="browser-frame"><div class="bf-bar"><i></i><i></i><i></i><span>Jx CRM, sample data</span></div><img src="assets/crm/home.jpg" width="1280" height="800" loading="lazy" alt="Real window of the Jx CRM Today view, overdue follow ups and next steps, on sample data"></div><figcaption>FIG. 01: The real app window on made up sample data. No private data is shown.</figcaption></figure>
+</div>
+</section>
+
 
 <section class="chapter">
   <div class="wrap">
@@ -278,5 +290,6 @@ gsap.utils.toArray('.reveal').forEach(el=>{gsap.to(el,{opacity:1,y:0,duration:1,
 ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{document.getElementById('progress').style.width=(s.progress*100)+'%';}});
 </script>
 <script src="casenav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

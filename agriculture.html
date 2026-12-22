@@ -114,13 +114,15 @@ a{color:inherit;text-decoration:none}
 .outro a:hover{background:var(--bone);color:var(--ink)}
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="cursor"></div><div class="cursor-ring"></div>
 <div class="progress" id="progress"></div>
 <div class="bar"><a href="index.html" class="back" data-hov>← Back</a><span class="id">Sustainable Ag</span><span class="mono" style="font-size:11px;letter-spacing:.14em">CASE STUDY · 05</span></div>
 
-<header class="rhero">
+<header id="main" class="rhero">
   <div class="wrap">
     <div class="kick reveal"><span class="dot"></span><span class="mono" style="font-size:12px;letter-spacing:.22em">TECHNOLOGY ASSESSMENT · US &amp; UK</span></div>
     <h1 class="reveal">FUTURE OF<br><span class="o">FARMING</span></h1>
@@ -133,6 +135,16 @@ a{color:inherit;text-decoration:none}
     </div>
   </div>
 </header>
+<!-- case-study spine: same ten beats on every case page -->
+<section class="case-spine" aria-label="Case study summary">
+<div class="wrap">
+<span class="sys-eyebrow">The case, in ten beats</span>
+<h2>Short version first. Detail below.</h2>
+<p class="spine-note">Context, problem, users, discovery, constraints, strategy, design, validation, outcome, learnings. Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p>
+<div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>Technology assessment for US and UK food systems, framed by the UN Sustainable Development Goals.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>More people to feed, less land and water, and a food system that is both a climate contributor and a climate victim.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>Decision makers choosing where to bet. The job: separate technologies that relieve the squeeze from ones that move the problem.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>A PESTEL scan and megatrend pass mapped the forces first, before any technology was scored.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>A wide, hype prone domain. Public figures only, each shown with its scale: 70% of freshwater, a third of food lost, about 24% of emissions.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>Eight enabling technologies placed by maturity on a radar, then four bets ranked by feasibility against impact.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>The ranked table is the visual. Read the ranking first, then the reasoning under it.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>Ranking criteria are stated, so a reader can disagree with the weights and re-rank. That is the point of the artefact.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>A sequenced innovation roadmap, not a prediction. No outcomes in the field are claimed.</p><span class="honest">Evidence: modelled</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>Structure is the deliverable in a domain this wide. Sequence beats enthusiasm.</p></article></div>
+</div>
+</section>
+
 
 <section class="chapter">
   <div class="wrap">
@@ -225,7 +237,7 @@ const RINGS=['Adopt','Trial','Assess','Hold'];
 const RR=[72,120,168,214];
 const TECH=[
  {n:'Precision farming',ring:0,ang:-30,cat:'Field',d:'GPS-guided, variable-rate application of seed, water and nutrients. Mature and ROI-positive at scale today.',sdg:['SDG 2','SDG 12']},
- {n:'Drone remote sensing',ring:0,ang:40,cat:'Data',d:'UAV multispectral imagery for crop-health, stress and yield mapping — cheap, fast, field-ready.',sdg:['SDG 2','SDG 15']},
+ {n:'Drone remote sensing',ring:0,ang:40,cat:'Data',d:'UAV multispectral imagery for crop-health, stress and yield mapping, cheap, fast, field-ready.',sdg:['SDG 2','SDG 15']},
  {n:'Regenerative practices',ring:0,ang:150,cat:'Bio',d:'Cover crops, no-till and rotation that rebuild soil carbon. Low-tech, high-impact, adoptable now.',sdg:['SDG 13','SDG 15']},
  {n:'AgriTech IoT sensors',ring:1,ang:10,cat:'Data',d:'In-field soil-moisture, micro-climate and tank telemetry feeding real-time decisions. Scaling fast.',sdg:['SDG 6','SDG 12']},
  {n:'AI crop optimisation',ring:1,ang:95,cat:'Data',d:'ML models for irrigation, disease forecasting and yield. Proven in pilots; integration is the hurdle.',sdg:['SDG 2','SDG 13']},
@@ -258,7 +270,7 @@ showTech(0);
 const SOL=[
  {n:'Precision + IoT nutrient management',feas:.86,impact:.66,rank:1,sdg:['SDG 2','SDG 12'],d:'Sensor-guided, variable-rate inputs cut waste and runoff. Ready now, fast payback.'},
  {n:'AI water & crop optimisation',feas:.62,impact:.84,rank:2,sdg:['SDG 6','SDG 13'],d:'Forecasting irrigation and disease to save water and yield under climate stress.'},
- {n:'Regenerative soil + carbon markets',feas:.55,impact:.8,rank:3,sdg:['SDG 13','SDG 15'],d:'Rebuild soil carbon and monetise it — climate and biodiversity upside, behaviour-change heavy.'},
+ {n:'Regenerative soil + carbon markets',feas:.55,impact:.8,rank:3,sdg:['SDG 13','SDG 15'],d:'Rebuild soil carbon and monetise it, climate and biodiversity upside, behaviour-change heavy.'},
  {n:'Peri-urban vertical farming',feas:.4,impact:.72,rank:4,sdg:['SDG 11','SDG 12'],d:'Local, land- and water-light production; still gated by energy cost and capex.'}
 ];
 const ms=document.getElementById('matrixSvg');const MX=420,MY=380,P=44;
@@ -279,5 +291,6 @@ document.querySelectorAll('.sol').forEach(s=>s.addEventListener('mouseenter',()=
 selSol(0);
 </script>
 <script src="casenav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

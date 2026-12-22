@@ -187,13 +187,15 @@ a{color:inherit;text-decoration:none}
 .screens figcaption{padding:14px 18px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em}
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="cursor"></div><div class="cursor-ring"></div>
 <div class="progress" id="progress"></div>
 <div class="bar"><a href="index.html" class="back" data-hov>← Back</a><span class="id">GTM Analytics Copilot</span><span class="mono" style="font-size:11px;letter-spacing:.14em">CASE STUDY</span></div>
 
-<header class="rhero">
+<header id="main" class="rhero">
   <div class="glow"></div>
   <div class="wrap">
     <div class="kick reveal"><span class="dot"></span><span class="mono" style="font-size:12px;letter-spacing:.2em">SIDE PROJECT · 2026 · LIVE</span></div>
@@ -207,6 +209,16 @@ a{color:inherit;text-decoration:none}
     <div class="meta-row reveal"><div><span>ROLE</span>Product and build</div><div><span>TYPE</span>Local-first web app</div><div><span>STACK</span>TypeScript · React · Vite</div><div><span>DATA</span>Stays in your browser</div></div>
   </div>
 </header>
+<!-- case-study spine: same ten beats on every case page -->
+<section class="case-spine" aria-label="Case study summary">
+<div class="wrap">
+<span class="sys-eyebrow">The case, in ten beats</span>
+<h2>Short version first. Detail below.</h2>
+<p class="spine-note">Context, problem, users, discovery, constraints, strategy, design, validation, outcome, learnings. Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p>
+<div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>Solo side project, 2026. I did product and build. The app is live.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>Every platform exports its numbers in its own format, with its own column names. Comparing them takes an evening of copy and paste before the first question.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>One person doing go to market work. The job: ask what is working, across platforms, without uploading the data anywhere.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>I mapped what each export actually contains. The columns disagree, some metrics are missing, and rates get averaged wrongly in spreadsheets.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>No backend and no account, by choice. That rules out scheduled reports and team sharing.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>Local first. Files are read on the device. Built in rules answer plain language questions. AI is optional and bring your own key.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>Drop, ask, plan. Three steps on one page. A missing metric shows n/a, never 0. The real windows are below.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>Automated tests cover imports, the encrypted key vault, and the guardrails around the model. The Meta connector has only been tested against a mocked API.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>Live and usable with sample data or your own exports. No usage numbers are claimed.</p><span class="honest">Evidence: anecdotal</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>Next: a properly tested Meta connector. Scheduled reports would need a server, which the product deliberately does not have.</p></article></div><figure class="sys-figure spine-figure"><div class="browser-frame"><div class="bf-bar"><i></i><i></i><i></i><span>GTM Analytics Copilot, sample data</span></div><img src="assets/gtm/home.jpg" width="1280" height="800" loading="lazy" alt="Real window of the GTM Copilot Ask view, a question turned into charts, on sample data"></div><figcaption>FIG. 01: The real app window on made up sample data. No private data is shown.</figcaption></figure>
+</div>
+</section>
+
 
 <section class="chapter">
   <div class="wrap">
@@ -278,5 +290,6 @@ gsap.utils.toArray('.reveal').forEach(el=>{gsap.to(el,{opacity:1,y:0,duration:1,
 ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{document.getElementById('progress').style.width=(s.progress*100)+'%';}});
 </script>
 <script src="casenav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

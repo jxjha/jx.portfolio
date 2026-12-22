@@ -59,8 +59,10 @@ a{color:inherit;text-decoration:none}
 @media(max-width:720px){.metrics{display:none}}
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <canvas id="scene"></canvas>
 <div class="scroller"></div>
 <div class="cursor"></div><div class="cursor-ring"></div>
@@ -100,7 +102,7 @@ const scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0xE0CFB2,80,300);
 const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,0.1,700);
 const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('scene'),antialias:true,alpha:true});
-renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.outputEncoding=THREE.sRGBEncoding;renderer.shadowMap.enabled=true;
 
 const hemi=new THREE.HemisphereLight(0xfff2dd,0x8a6a4a,0.9);scene.add(hemi);
@@ -154,7 +156,7 @@ const measure=new THREE.Group();
   measure.userData.mat=mat;})();
 scene.add(measure);
 
-/* solar panels — two bands either side of the ridge */
+/* solar panels, two bands either side of the ridge */
 const panels=new THREE.Group();
 const pMat=new THREE.MeshStandardMaterial({color:0x1b2a44,roughness:.35,metalness:.4});
 for(let cx=-12;cx<=12;cx+=2.3){for(let cz=-5;cz<=5;cz+=1.7){
@@ -183,10 +185,10 @@ lenis.on('scroll',cp);addEventListener('scroll',cp);
 const hint=document.getElementById('hint');addEventListener('wheel',()=>hint.classList.add('gone'),{passive:true});addEventListener('touchmove',()=>hint.classList.add('gone'),{passive:true});
 
 const STAGES=[
- {t:0.00,k:'01 · Site',h:'Haus 9,<br>Hochschule Harz.',p:'Wernigerode, Germany. A long campus building and one question — how much solar could its roof generate in a year?'},
+ {t:0.00,k:'01 · Site',h:'Haus 9,<br>Hochschule Harz.',p:'Wernigerode, Germany. A long campus building and one question, how much solar could its roof generate in a year?'},
  {t:0.14,k:'02 · Capture',h:'A UAV<br>maps it.',p:'The drone flies a programmed grid, shooting ~100 overlapping images across the whole roof and façades.'},
  {t:0.36,k:'03 · Photogrammetry',h:'Images →<br>3D model.',p:'Overlapping frames become a dense point cloud, then a textured surface model. Ridge height ≈ 14 m.'},
- {t:0.55,k:'04 · Roof',h:'Roof area<br>extracted.',p:'The roof planes are isolated and measured in QGIS — roughly 1,600 m² of candidate surface.'},
+ {t:0.55,k:'04 · Roof',h:'Roof area<br>extracted.',p:'The roof planes are isolated and measured in QGIS, roughly 1,600 m² of candidate surface.'},
  {t:0.70,k:'05 · Radiation',h:'Solar radiation<br>modelled.',p:'Local irradiance, tilt, azimuth and seasonal shading resolve to a Harz-region GHI ≈ 1,050 kWh/m²/yr.'},
  {t:0.86,k:'06 · Yield',h:'≈ 155 MWh<br>a year.',p:'~880 m² usable × 0.19 kWp/m² ≈ 165 kWp → about 155 MWh/yr, offsetting ~60 t of CO₂.'}
 ];
@@ -194,7 +196,7 @@ const stagesEl=document.getElementById('stages');STAGES.forEach(()=>{const d=doc
 const dots=[...stagesEl.children];
 const capEl=document.getElementById('cap'),capK=document.getElementById('capK'),capH=document.getElementById('capH'),capP=document.getElementById('capP');
 let stage=-1;
-/* update text immediately and keep the caption visible — the old setTimeout
+/* update text immediately and keep the caption visible, the old setTimeout
    fade-swap reset opacity to 0 on every stage change, so stages scrolled
    through faster than the timeout never became visible. CSS handles the fade. */
 function setStage(i){if(i===stage)return;stage=i;const s=STAGES[i];capK.textContent=s.k;capH.innerHTML=s.h;capP.textContent=s.p;capEl.style.opacity=1;dots.forEach((d,j)=>d.classList.toggle('on',j===i));}
@@ -247,6 +249,18 @@ addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px
 document.addEventListener('mouseover',e=>{if(e.target.closest('[data-hov]'))document.body.classList.add('hovering');});
 document.addEventListener('mouseout',e=>{if(e.target.closest('[data-hov]'))document.body.classList.remove('hovering');});
 </script>
+
+<!-- case-study spine: same ten beats on every case page -->
+<section class="case-spine" style="position:relative;z-index:50" aria-label="Case study summary">
+<div class="wrap">
+<span class="sys-eyebrow">The case, in ten beats</span>
+<h2>Short version first. Detail below.</h2>
+<p class="spine-note">Context, problem, users, discovery, constraints, strategy, design, validation, outcome, learnings. Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p>
+<div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>Geospatial project at Hochschule Harz, Wernigerode. One campus roof, Haus 9, and one question.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>How much solar energy could this roof actually generate in a year? Guessing from floor area is not an answer.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>Anyone deciding whether the roof is worth panels. The job: turn a physical building into a decision grade energy number.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>A drone survey captured the roof as it is, including its shape and obstructions, instead of as a rectangle on a plan.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>One building, student project scope. The yield is modelled from radiation data, not measured from installed panels.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>Photogrammetry first, modelling second. Rebuild the surface in 3D, then run solar radiation over that surface.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>Survey, point cloud, 3D model, radiation model. The flythrough below is the reconstructed site. It is optional. The numbers stand without it.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>Derived figures are shown with the model: capacity, yield, CO2 avoided, homes powered. All are estimates from the model.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>About 165 kWp capacity and 155 MWh a year, modelled. Roughly 60 tonnes of CO2 avoided and 44 homes powered, on the same model.</p><span class="honest">Evidence: modelled</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>Physical measurement makes the model honest. The next step would be a year of metered data.</p></article></div>
+</div>
+</section>
+
 <script src="casenav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

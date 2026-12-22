@@ -186,13 +186,15 @@ a{color:inherit;text-decoration:none}
 .screens figcaption{padding:14px 18px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em}
 </style>
 <link rel="stylesheet" href="paper.css">
+<link rel="stylesheet" href="system.css">
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="cursor"></div><div class="cursor-ring"></div>
 <div class="progress" id="progress"></div>
 <div class="bar"><a href="index.html" class="back" data-hov>← Back</a><span class="id">Scooter AGV</span><span class="mono" style="font-size:11px;letter-spacing:.14em">CASE STUDY</span></div>
 
-<header class="rhero">
+<header id="main" class="rhero">
   <div class="glow"></div>
   <div class="wrap">
     <div class="kick reveal"><span class="dot"></span><span class="mono" style="font-size:12px;letter-spacing:.2em">SIDE PROJECT · 2026 · IN PROGRESS</span></div>
@@ -204,6 +206,16 @@ a{color:inherit;text-decoration:none}
     <div class="meta-row reveal"><div><span>ROLE</span>Concept, requirements, reviews, test plan</div><div><span>TYPE</span>Robotics prototype</div><div><span>GUIDANCE</span>Phone · line · QR checkpoints</div><div><span>STATUS</span>In progress</div></div>
   </div>
 </header>
+<!-- case-study spine: same ten beats on every case page -->
+<section class="case-spine" aria-label="Case study summary">
+<div class="wrap">
+<span class="sys-eyebrow">The case, in ten beats</span>
+<h2>Short version first. Detail below.</h2>
+<p class="spine-note">Context, problem, users, discovery, constraints, strategy, design, validation, outcome, learnings. Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p>
+<div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>Stealth 0 to 1 robotics work, 2026, in progress. I own concept, requirements, design reviews and the test plan.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>A kick scooter only moves when pushed. It has no sense of where it is and no route to follow.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>For now, me and the test bench. The job: prove a small vehicle can follow a route on its own, in a controlled space.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>Requirements were written before building, so there is something concrete to design and test against. Design reviews catch problems while they are cheap.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>A familiar, constrained platform on purpose. Prototype only. Nothing here is road ready, and the page does not claim it is.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>A phone does the guiding. Follow a line on the floor, or move between QR checkpoints. Phases gate the claims.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>Define, review, test in phases. The order is the design. Firmware compiles today.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>Firmware compiles. It has not been validated on the physical scooter yet. Hardware testing is the next phase.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>No performance numbers yet, because none have been earned. The decision so far is what to test first, and in what order.</p><span class="honest">Evidence: anecdotal</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>Next: hardware testing against the written requirements, then honest numbers or a redesign.</p></article></div>
+</div>
+</section>
+
 
 <section class="chapter">
   <div class="wrap">
@@ -259,5 +271,6 @@ gsap.utils.toArray('.reveal').forEach(el=>{gsap.to(el,{opacity:1,y:0,duration:1,
 ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{document.getElementById('progress').style.width=(s.progress*100)+'%';}});
 </script>
 <script src="casenav.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

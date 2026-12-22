@@ -19,13 +19,13 @@ I am a product manager working where industrial systems meet data. This site is 
 | [Multilingual Learning Systems](lms.html) | Case study | Seven language learning paths live in the LMS at Bosch Rexroth. |
 | [Scooter AGV](scooter-agv.html) | Case study | Stealth 0 to 1 robotics prototype, hardware testing next. |
 
-The full index on the home page lists all 17 projects, including client work ([Vedang Yog Studio](vedang.html), live at vedangyoga.in) and fun work ([Podcast Radio](podcast-radio.html), twelve curated shows, creators credited).
+The home page lists all 16 projects (selected six, then the rest of the shelf), including client work ([Vedang Yog Studio](vedang.html), live at vedangyoga.in) and fun work ([Podcast Radio](podcast-radio.html), twelve curated shows, creators credited).
 
 ## Structure
 
 Plain HTML, CSS and vanilla JS. No build step, no framework, nothing to install.
 
-- `index.html`: hero, about, journey teaser, selected six, full index, gallery and music portals, contact.
+- `index.html`: hero, about, journey teaser, selected six, rest of the shelf, gallery and music portals, contact.
 - Case studies: `gtm.html`, `crm.html`, `assortment.html`, `thesis.html`, `lms.html`, `scooter-agv.html`, `burgir.html`, `vedang.html`, `podcast-radio.html`, `skate.html`, `studio.html`, `revamp.html`, `uav.html`, `bias.html`, `agriculture.html`, `amdavad.html`.
 - Companion surfaces: `journey.html` (3D city with a list fallback), `gallery.html` (3D cruise with a grid fallback), `music.html`, `bioscope.html` (temporarily disabled, holding page, pending photos), `dashboard.html` (professional light UI, synthetic data banner).
 - `system.css`: shared components. Nav helpers, eyebrow, meta grid, stat row, chips, buttons, figure and caption, browser and phone frames, prev/next, contact footer, case study spine, fallbacks, focus states, reduced motion.

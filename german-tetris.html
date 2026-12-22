@@ -1,103 +1,54 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>German Grammar Tetris · Janmesh Jha</title>
-<meta name="description" content="Janmesh is learning German. Word order was the hard part, so he built a Tetris game where sentences fall slowly and you fix the verb. Three levels, 90 sentences.">
+<meta name="description" content="The German grammar game is off the shelf while it gets rebuilt properly.">
+<meta name="robots" content="noindex">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#5A201D">
-<meta property="og:type" content="article">
-<meta property="og:title" content="German Grammar Tetris · Janmesh Jha">
-<meta property="og:description" content="Janmesh is learning German. Word order was the hard part, so he built a Tetris game where sentences fall slowly and you fix the verb. Three levels, 90 sentences.">
-<meta property="og:image" content="assets/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#150d08">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,300..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600&family=Fraunces:ital,opsz,wght@1,9..144,400..700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
+:root{--bone:#F1E8D8;--ink:#150d08;--oxblood:#5A201D;--sienna-2:#E2703A;--marigold:#E0A63C}
 *{margin:0;padding:0;box-sizing:border-box}
-body{background:#F1E8D8;color:#1E1411;font-family:'Archivo',sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{width:100%;max-width:1560px;margin:0 auto;padding-left:clamp(20px,5.2vw,88px);padding-right:clamp(20px,5.2vw,88px)}
-.bar{position:fixed;top:0;left:0;width:100%;z-index:400;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,5vw,64px);mix-blend-mode:difference;color:#fff}
-.bar a{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.bar .id{font-family:'Anton',sans-serif;font-size:20px}
-.rhero{background:#5A201D;color:#F1E8D8;padding:clamp(120px,16vh,170px) 0 clamp(64px,9vh,100px)}
-.rhero h1{font-family:'Anton',sans-serif;font-size:clamp(44px,9vw,132px);line-height:.88;text-transform:uppercase;letter-spacing:-.02em}
-.rhero .tag{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(18px,2.3vw,28px);line-height:1.45;max-width:52ch;margin-top:24px}
-.rhero .sys-eyebrow{color:#E8A87C}
-.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.hero-badges .b{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;padding:9px 14px;border:1px solid rgba(241,232,216,.4);border-radius:100px}
-.meta-band{padding:34px 0 8px}
-.chapter{padding:clamp(56px,8vh,96px) 0;border-top:1px solid rgba(30,20,17,.1)}
-.ch-title{font-family:'Fraunces',serif;font-size:clamp(24px,3.2vw,42px);font-weight:600;color:#5A201D;margin-bottom:16px}
-.ch-lead{font-size:clamp(15.5px,1.45vw,19px);line-height:1.62;max-width:64ch;color:#4b3a2e}
-.body-txt{font-size:15.5px;line-height:1.8;max-width:66ch;color:#44352a;margin-top:16px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
-.step{background:#F6EFE2;border:1px solid rgba(30,20,17,.12);border-radius:14px;padding:24px}
-.step .n{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#A84A22}
-.step h3{font-family:'Fraunces',serif;font-size:20px;margin:10px 0 8px}
-.step p{font-size:14px;line-height:1.65;color:#4b3a2e}
-.outro{background:#4A1815;color:#F1E8D8;padding:clamp(72px,11vh,120px) 0;text-align:center}
-.outro h2{font-family:'Anton',sans-serif;font-size:clamp(34px,6vw,76px);line-height:.95;text-transform:uppercase}
-.outro p{margin:18px auto 30px;max-width:52ch;line-height:1.65;color:rgba(241,232,216,.85)}
-.outro .back{display:block;margin-top:36px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+body{background:var(--ink);color:var(--bone);font-family:'Archivo',sans-serif;min-height:100svh;
+  display:flex;align-items:center;justify-content:center;padding:32px 20px calc(32px + env(safe-area-inset-bottom))}
+main{max-width:640px;text-align:center}
+.mark{width:110px;margin:0 auto 28px;color:var(--marigold)}
+.kick{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--sienna-2)}
+h1{font-family:'Anton',sans-serif;font-size:clamp(40px,10vw,76px);line-height:.98;text-transform:uppercase;margin:16px 0 8px}
+.lead{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(17px,4.6vw,21px);line-height:1.55;
+  color:rgba(241,232,216,.88);margin:22px auto 34px;max-width:44ch}
+.links{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.links a{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:100px;
+  border:1px solid rgba(241,232,216,.5);color:var(--bone);text-decoration:none;
+  font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase}
+.links a.primary{background:var(--bone);color:var(--oxblood);border-color:var(--bone)}
+.links a:focus-visible{outline:3px solid var(--sienna-2);outline-offset:3px}
 </style>
 <link rel="stylesheet" href="paper.css">
 <link rel="stylesheet" href="system.css">
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="bar"><a href="index.html#projects">Back</a><span class="id">German Grammar Tetris</span><span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em">FUN · LIVE</span></div>
-
-<header class="rhero" id="main"><div class="wrap">
-<span class="sys-eyebrow">Fun project · Live</span>
-<h1>German<br>Grammar Tetris</h1>
-<p class="tag">I am learning German. The words were fine. The order was not. So I built a game where sentences fall slowly and you fix the verb before they land.</p>
-<div class="hero-badges"><span class="b">90 sentences</span><span class="b">3 levels</span><span class="b">4 finishes</span></div>
-<p style="margin-top:30px"><a class="btn on-dark primary" href="https://v0-german-language-game.vercel.app" target="_blank" rel="noopener">Play the game</a></p>
-</div></header>
-<section class="meta-band"><div class="wrap"><div class="sys-meta">
-<div><span>Role</span><b>Concept, content and build</b></div>
-<div><span>Type</span><b>Personal, fun register</b></div>
-<div><span>Levels</span><b>Beginner to advanced</b></div>
-<div><span>Status</span><b>Live, free to play</b></div>
-</div></div></section>
-<section class="case-spine" aria-label="Case study summary"><div class="wrap"><span class="sys-eyebrow">The short version</span><h2>Short version first. The fun detail is below.</h2><p class="spine-note">Ten quick beats. The little labels say how honest each claim is.</p><div class="spine-grid">
-<article class="spine-beat"><span class="beat-n">01 · Why I made it</span><h3>Why I made it</h3><p>I live in Germany, my German is around B1, and I built the practice game I wished existed.</p></article>
-<article class="spine-beat"><span class="beat-n">02 · The annoying part</span><h3>The annoying part</h3><p>Vocabulary sticks. Word order does not. The verb moves, splits, or waits at the end, and paper drills never made it automatic for me.</p></article>
-<article class="spine-beat"><span class="beat-n">03 · Who it is for</span><h3>Who it is for</h3><p>Learners like me. Short rounds, no textbook, verb endings in your fingers.</p></article>
-<article class="spine-beat"><span class="beat-n">04 · What I figured out</span><h3>What I figured out</h3><p>Speaking means picking the right verb form while the sentence is already leaving your mouth. A slow falling block gives that skill a gentle clock.</p></article>
-<article class="spine-beat"><span class="beat-n">05 · Rules I set myself</span><h3>Rules I set myself</h3><p>One page, no account, works on a phone. Every sentence is real German, checked by hand. Every answer explains itself.</p></article>
-<article class="spine-beat"><span class="beat-n">06 · Choices I made</span><h3>Choices I made</h3><p>Three levels, sorted by grammar trap. Present tense first, then modal and separable verbs, then Konjunktiv and passive. Words sit in their correct lanes. You only fix the conjugation.</p></article>
-<article class="spine-beat"><span class="beat-n">07 · How it looks and feels</span><h3>How it looks and feels</h3><p>It started as a plain prototype. Now it looks like a game: chunky blocks, a board, streaks, lives, four finishes. And it falls slowly, step by step, so you can actually think.</p></article>
-<article class="spine-beat"><span class="beat-n">08 · Did anyone use it</span><h3>Did anyone use it</h3><p>90 sentences, 30 per level, each with two believable wrong verb forms. Checked one by one.</p></article>
-<article class="spine-beat"><span class="beat-n">09 · Where it stands</span><h3>Where it stands</h3><p>Live and free to play. No player numbers claimed. It is my own homework, made fun.</p><span class="honest">Evidence: shipped, unmeasured</span></article>
-<article class="spine-beat"><span class="beat-n">10 · What I learned</span><h3>What I learned</h3><p>Good sentences beat fancy mechanics. Next, if I feel like it: bring back the sentences you keep missing.</p></article>
-</div></div></section>
-<section class="chapter"><div class="wrap">
-<h2 class="ch-title">How it plays</h2>
-<p class="ch-lead">A German sentence falls slowly, words already in their lanes. The orange block is the verb. Pick its correct form before the row lands.</p>
-<div class="steps">
-<div class="step"><span class="n">01 · Beginner</span><h3>Verb second</h3><p>Present tense, regular and irregular. 30 sentences.</p></div>
-<div class="step"><span class="n">02 · Intermediate</span><h3>The verb splits</h3><p>Modal and separable verbs, perfect tense, reflexives. 30 sentences.</p></div>
-<div class="step"><span class="n">03 · Advanced</span><h3>Verb last</h3><p>Konjunktiv, passive, subordinate clauses. The traps German is famous for. 30 sentences.</p></div>
-<div class="step"><span class="n">04 · Feedback</span><h3>Every answer explains itself</h3><p>After each sentence: the correct German, the translation, and one plain rule.</p></div>
-</div>
-</div></section>
-<section class="chapter"><div class="wrap">
-<h2 class="ch-title">Why a game</h2>
-<p class="body-txt">Speaking German means placing the verb while the sentence is already leaving your mouth. That is a timing skill, not a knowledge skill. A falling block gives it a clock. Streaks and lives keep a round tense. The explanation after each sentence turns a miss into a rule you remember.</p>
-<p class="body-txt">It runs on a phone with touch controls and on a keyboard with arrow keys. Four finishes, Bone, Ink night, Sienna sunset and Sage, keep it in the same family as the rest of my fun projects.</p>
-</div></section>
-<section class="outro"><div class="wrap">
-<h2>Stack the sentence.</h2>
-<p>90 sentences, three levels, one correct verb form each.</p>
-<a class="btn on-dark primary" href="https://v0-german-language-game.vercel.app" target="_blank" rel="noopener">Play German Grammar Tetris</a>
-<a class="back" href="index.html#projects">Back to the projects</a>
-</div></section>
-<script src="casenav.js"></script>
+<main>
+  <svg class="mark" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="18" y="78" width="26" height="26" rx="3"/>
+    <rect x="47" y="78" width="26" height="26" rx="3"/>
+    <rect x="76" y="78" width="26" height="26" rx="3"/>
+    <rect x="47" y="49" width="26" height="26" rx="3"/>
+    <rect x="47" y="16" width="26" height="26" rx="3" stroke-dasharray="4 5"/>
+  </svg>
+  <p class="kick">German Grammar Tetris · resting</p>
+  <h1>Back to the workshop</h1>
+  <p class="lead">This one was not right yet, so it is off the shelf while it gets rebuilt properly. The verb endings can wait a little longer.</p>
+  <div class="links">
+    <a class="primary" href="index.html#projects">Back to projects</a>
+    <a href="podcast-radio.html">Press play instead</a>
+  </div>
+</main>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>

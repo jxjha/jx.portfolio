@@ -1,10 +1,12 @@
 /* particles.js, the dust showcase.
-   Thousands of dots hold the shape of a project and settle into the next
-   when the visitor asks (prev/next, swipe, arrow keys). No autoplay and
-   no name scramble: motion responds to the reader, it doesn't perform at
-   them. Click to open the project.
+   Thousands of dots hold a shape and settle into the next. The project
+   showcase moves when the visitor asks (prev/next, swipe, arrow keys),
+   click opens the project. The hero cloud autoplays slowly through
+   HERO_TOPICS, the selected topics, as decoration.
+   No name scramble either way.
 
-   Used by index.html:  mountDust(document.getElementById('dust'), DUST_PROJECTS)
+   Used by index.html:  mountDust(el, DUST_PROJECTS) and
+   mountDust(heroEl, HERO_TOPICS, {autoplay:true})
    No libraries. WebGL points, with a plain 2D canvas fallback. */
 (function(){
   'use strict';
@@ -104,6 +106,34 @@
       disc(c,200,106,48); path(c,'M118 250c0-60 36-88 82-88s82 28 82 88Z',true);
       [70,330].forEach(x=>{disc(c,x,212,32);path(c,`M${x-54} 318c0-42 23-62 54-62s54 20 54 62Z`,true);});
       line(c,[[140,318],[260,318]],12); disc(c,200,318,20);
+    },
+    /* hero topic formations */
+    gear(c){
+      for(let i=0;i<8;i++){c.save();c.translate(200,200);c.rotate(i*Math.PI/4);box(c,-26,-172,52,64,10);c.restore();}
+      disc(c,200,200,128);
+      c.globalCompositeOperation='destination-out';disc(c,200,200,58);
+      c.globalCompositeOperation='source-over';ring(c,200,200,58,20);
+    },
+    chart(c){
+      line(c,[[52,52],[52,348],[360,348]],18);
+      box(c,92,252,44,84,6); box(c,164,204,44,132,6); box(c,236,148,44,188,6); box(c,308,96,44,240,6);
+      line(c,[[84,196],[176,150],[258,168],[344,64]],16);
+      [[84,196],[176,150],[258,168],[344,64]].forEach(p=>disc(c,p[0],p[1],17));
+    },
+    chip(c){
+      frame(c,112,112,176,176,26,24);
+      box(c,164,164,72,72,12);
+      [140,200,260].forEach(v=>{
+        line(c,[[v,112],[v,56]],18); line(c,[[v,288],[v,344]],18);
+        line(c,[[112,v],[56,v]],18); line(c,[[288,v],[344,v]],18);
+        disc(c,v,48,13); disc(c,v,352,13); disc(c,48,v,13); disc(c,352,v,13);
+      });
+    },
+    initials(c){
+      c.font='900 196px Arial,Helvetica,sans-serif';
+      c.textAlign='center';c.textBaseline='middle';
+      c.fillText('JX',200,208);
+      box(c,96,322,208,14,7);
     }
   };
 
@@ -123,6 +153,15 @@
     {t:'Bias & AI',              m:'Research · interactive',       shape:'scales',   href:'bias.html'},
     {t:'The Future of Farming',  m:'Tech assessment',              shape:'sprout',   href:'agriculture.html'},
     {t:'Amazing Amdavad',        m:'Side venture · 2018–21',       shape:'growth',   href:'amdavad.html'}
+  ];
+
+  /* ---------- hero topics: the cloud switches between these ---------- */
+  window.HERO_TOPICS=[
+    {t:'Industrial systems',   m:'', shape:'gear',     href:'#projects'},
+    {t:'Data',                 m:'', shape:'chart',    href:'#projects'},
+    {t:'AI',                   m:'', shape:'chip',     href:'#projects'},
+    {t:'Mobility & robotics',  m:'', shape:'scooter',  href:'#projects'},
+    {t:'Product',              m:'', shape:'initials', href:'#projects'}
   ];
 
   /* turn a drawing into exactly n points in the range -1…1 */

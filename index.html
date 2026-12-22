@@ -137,7 +137,7 @@ html:has(body.menu-open){overflow:hidden}
 #heroDust{position:absolute;right:clamp(20px,5vw,72px);top:8%;width:min(30%,380px);opacity:.9;pointer-events:none}
 #heroDust .dust-bar{display:none}
 #heroDust .dust-stage{height:clamp(180px,34vh,320px);min-height:0}
-#heroDust .dust-name{font-size:clamp(17px,1.8vw,24px);min-height:1.6em;margin-top:6px}
+#heroDust .dust-name{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--oxblood);min-height:1.6em;margin-top:2px}
 #heroDust .dust-meta,#heroDust .dust-bar{display:none}
 @media(max-width:760px){
   .hero-main{margin-top:24px}
@@ -1016,7 +1016,7 @@ if(hasGsap){
 }
 </script>
 <script src="particles.js"></script>
-<script>mountDust(document.getElementById('heroDust'),DUST_PROJECTS,{count:innerWidth<700?900:1600});
+<script>mountDust(document.getElementById('heroDust'),HERO_TOPICS,{count:innerWidth<700?900:1600,autoplay:true,hold:2600,morph:1500});
 mountDust(document.getElementById('dust'),DUST_PROJECTS);
 /* hero dust is decoration now, keep it out of the tab order */
 document.querySelectorAll('#heroDust a,#heroDust button').forEach(el=>{el.tabIndex=-1;el.setAttribute('aria-hidden','true');});</script>

@@ -113,6 +113,15 @@ table.dt tr:hover td{background:var(--bone-2)}
   .mstat{min-width:0;padding:10px 12px}
   .mstat b{font-size:20px;overflow-wrap:break-word}
   .mnote{flex:1 1 100%;margin-left:0;overflow-wrap:break-word;line-height:1.5}
+  /* margins: pin every track to the viewport, nothing sizes to content */
+  #face-margins .fgrid{grid-template-columns:minmax(0,1fr)!important;width:100%;min-width:0}
+  #face-margins .mcontrol{width:100%;min-width:0}
+  #face-margins .mcontrol select{width:100%;padding-right:38px}
+  #face-margins .mstats{min-width:0}
+  #face-margins .mstat{min-width:0}
+  #face-margins .panel{min-width:0}
+  #face-margins .panel .sub{overflow-wrap:break-word}
+  #face-margins canvas{max-width:100%!important}
 }
 </style>
 </head>

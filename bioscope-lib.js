@@ -1,10 +1,10 @@
 /* ============================================================================
-   bioscope-lib.js — the parts of the bioscope that are pure three.js / WebAudio.
+   bioscope-lib.js, the parts of the bioscope that are pure three.js / WebAudio.
 
    Ported from a Next.js + React-Three-Fiber bundle to plain ES5-ish JS so it
    drops into this static site with no build step. Nothing here touches React.
    Everything the box is painted with, and every sound it makes, is generated at
-   runtime — no texture files, no audio files.
+   runtime, no texture files, no audio files.
 
    Exposed as one global: window.BIOSCOPE
    ========================================================================== */
@@ -48,7 +48,7 @@ window.BIOSCOPE = (function () {
 
   /* ── THE REEL ──────────────────────────────────────────────────────────────
      A bioscope-wala's reel was hand-cut, so this order is deliberate rather
-     than alphabetical. Titles only — the pictures speak for themselves. */
+     than alphabetical. Titles only, the pictures speak for themselves. */
   var reelFrames = [
     { src: "assets/bioscope/motorcycle-stunt-1.jpg", title: "Maut ka Kuan" },
     { src: "assets/bioscope/street-kids.jpg",        title: "Do Dost" },
@@ -62,7 +62,7 @@ window.BIOSCOPE = (function () {
     { src: "assets/bioscope/wall-texture.jpg",       title: "Deewar" }
   ];
 
-  /** Fisher–Yates — a fresh order each visit. */
+  /** Fisher–Yates, a fresh order each visit. */
   function shuffle(items) {
     var out = items.slice();
     for (var i = out.length - 1; i > 0; i--) {
@@ -137,7 +137,7 @@ window.BIOSCOPE = (function () {
     ctx.globalAlpha = 1;
   }
 
-  /** A single hand-painted lotus/marigold — the motif on every bioscope panel. */
+  /** A single hand-painted lotus/marigold, the motif on every bioscope panel. */
   function flower(ctx, cx, cy, r, petal, heart) {
     var petals = 8;
     for (var i = 0; i < petals; i++) {
@@ -208,7 +208,7 @@ window.BIOSCOPE = (function () {
       ctx.strokeStyle = "#2a1408"; ctx.lineWidth = 3;
       ctx.strokeRect(34, 34, w - 68, h - 68);
 
-      // Pierced fretwork band — cut from tin so the wallah's lamp could breathe.
+      // Pierced fretwork band, cut from tin so the wallah's lamp could breathe.
       var bandY = h * 0.19, bandH = 46;
       ctx.fillStyle = "#c9c4bb";
       ctx.fillRect(w * 0.14, bandY, w * 0.72, bandH);
@@ -258,7 +258,7 @@ window.BIOSCOPE = (function () {
     });
   }
 
-  /** Top signboard — the invitation every bioscope-wala painted on his box. */
+  /** Top signboard, the invitation every bioscope-wala painted on his box. */
   function signboardTexture(text) {
     text = text || "देखो मगर प्यार से";
     return make("sign", 1024, 192, function (ctx, w, h) {
@@ -330,16 +330,16 @@ window.BIOSCOPE = (function () {
   /* ── THE WALLAH'S TUNE ─────────────────────────────────────────────────────
      A bioscope-wala sang over his own reel, so the music is generated rather
      than loaded: a tanpura-ish drone under a slow plucked line drawn from a
-     raga's notes. Four ragas by their traditional hour — a bioscope did its
+     raga's notes. Four ragas by their traditional hour, a bioscope did its
      best trade at dusk, so the set leans that way. */
   var ragas = [
-    // Bhairav — dawn, grave, flat second and sixth.
+    // Bhairav, dawn, grave, flat second and sixth.
     { name: "Bhairav",  sa: 196.00, swaras: [0, 1, 4, 5, 7, 8, 11, 12], pace: 1.50, colour: 0.45 },
-    // Yaman — early evening, open and warm, sharp fourth.
+    // Yaman, early evening, open and warm, sharp fourth.
     { name: "Yaman",    sa: 220.00, swaras: [0, 2, 4, 6, 7, 9, 11, 12], pace: 1.15, colour: 0.72 },
-    // Bhupali — pentatonic, unhurried, the easiest on the ear.
+    // Bhupali, pentatonic, unhurried, the easiest on the ear.
     { name: "Bhupali",  sa: 174.61, swaras: [0, 2, 4, 7, 9, 12, 14],    pace: 1.35, colour: 0.60 },
-    // Bageshri — late night, wistful, flat third and seventh.
+    // Bageshri, late night, wistful, flat third and seventh.
     { name: "Bageshri", sa: 164.81, swaras: [0, 3, 5, 7, 9, 10, 12, 14], pace: 1.60, colour: 0.38 }
   ];
 

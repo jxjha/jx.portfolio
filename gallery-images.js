@@ -1,4 +1,4 @@
-/* Gallery photographs — 21 curated travel/architecture shots.
+/* Gallery photographs, 21 curated travel/architecture shots.
    Loaded as optimized JPEGs on demand (this file was a 4.7MB base64 blob;
    now it's a plain path list and the images stream in with a progress bar). */
 window.GALLERY_IMAGES=[

@@ -1,4 +1,4 @@
-/* Shared track list — used by index.html (teaser deck) and music.html (library) */
+/* Shared track list, used by index.html (teaser deck) and music.html (library) */
 window.MUSIC_TRACKS=[
  {slug:'zen',              title:'ZEN',                mood:'Ambient · Meditative', tag:'Already Sold', hue:30},
  {slug:'evening-party',    title:'Evening Party',      mood:'House · Party',                            hue:200},

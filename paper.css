@@ -1,5 +1,5 @@
 /* ============================================================
-   paper.css — loaded after each page's inline <style>.
+   paper.css, loaded after each page's inline <style>.
    Two jobs:
    1. Lay a fine grain over everything so flat colour reads as paper.
    2. Pull the type scale back. The site was set loud; this makes it
@@ -21,7 +21,7 @@ body::after{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23n)'/%3E%3C/svg%3E");
   background-size:260px 260px;
 }
-/* a second, much coarser pass — the mottle of a pressed sheet */
+/* a second, much coarser pass, the mottle of a pressed sheet */
 body::before{
   content:'';
   position:fixed;
@@ -33,7 +33,7 @@ body::before{
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='600' height='600' filter='url(%23m)'/%3E%3C/svg%3E");
   background-size:600px 600px;
 }
-/* NOTE: never force position on #scene siblings here — the 3D pages
+/* NOTE: never force position on #scene siblings here, the 3D pages
    (journey/uav/gallery) rely on position:fixed for the cursor and the
    .ui overlay, and a `#scene ~ *` rule silently clobbers it. The grain
    pseudo-elements are already fixed at a high z-index, so they layer
@@ -41,7 +41,7 @@ body::before{
 
 @media print{body::after,body::before{display:none}}
 
-/* ---------- 2. TYPE — QUIETER ---------- */
+/* ---------- 2. TYPE, QUIETER ---------- */
 html{text-rendering:optimizeLegibility}
 body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 
@@ -56,7 +56,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 /* section + chapter headings */
 .sec-head h2{font-size:clamp(24px,3.4vw,46px);letter-spacing:-.01em}
 .ch-title{font-size:clamp(22px,3.2vw,40px);letter-spacing:-.005em;line-height:.98}
-/* the chapter numeral was competing with its own title — shrink and fade it */
+/* the chapter numeral was competing with its own title, shrink and fade it */
 .ch-num{font-size:clamp(20px,2.4vw,32px);opacity:.22;line-height:1}
 .ch-head{gap:16px;margin-bottom:14px;align-items:baseline}
 .outro h2{font-size:clamp(30px,4.8vw,62px);line-height:.94}
@@ -94,7 +94,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .hero-badges .b,.lib-stats span,.hero-stats .s span{font-size:10px;letter-spacing:.1em}
 
 /* ---------- 3. SPACE + HAIRLINES ---------- */
-/* less type, more air — the trade that makes a page feel considered */
+/* less type, more air, the trade that makes a page feel considered */
 .chapter{padding:clamp(76px,11vh,132px) 0}
 .sec-head{margin-bottom:40px;padding-bottom:18px}
 .outro{padding:clamp(76px,12vh,132px) 0}

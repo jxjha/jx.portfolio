@@ -1,5 +1,5 @@
 /* ============================================================================
-   bioscope-scene.js — the cabinet, the crank and the camera rig.
+   bioscope-scene.js, the cabinet, the crank and the camera rig.
 
    Ported from React-Three-Fiber JSX to imperative three.js r128. The geometry,
    proportions and interaction physics are unchanged; only the plumbing differs.
@@ -11,7 +11,7 @@
   var B = window.BIOSCOPE;
   var BOX = B.BOX, FRONT_Z = B.FRONT_Z, LENS = B.LENS, CRANK = B.CRANK, STAND = B.STAND;
 
-  /* Crank feel — radians/sec while simply held, spin-up and coast-down rates. */
+  /* Crank feel, radians/sec while simply held, spin-up and coast-down rates. */
   var HOLD_SPEED = 4.2, SPIN_UP = 6, FRICTION = 1.9, MAX_SPEED = 22;
   var DRAG_THRESHOLD = 4;      // px before a hold counts as a deliberate drag
   var FRAME_DURATION = 7000;   // ms a picture holds in the peep view
@@ -229,7 +229,7 @@
       ring.visible = false;
       g.add(ring);
 
-      // Hit target — a disc slightly proud of the glass.
+      // Hit target, a disc slightly proud of the glass.
       var hit = new THREE.Mesh(
         new THREE.CircleGeometry(LENS.radius * 1.25, 24),
         new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
@@ -293,7 +293,7 @@
     tonearm.add(brassMesh(new THREE.SphereGeometry(0.028, 16, 12)));
     lid.add(tonearm);
 
-    // Gramophone horn — bell aimed at whoever is standing at the crank.
+    // Gramophone horn, bell aimed at whoever is standing at the crank.
     var hornGroup = new THREE.Group();
     hornGroup.position.set(0.3, 0.02, -0.12);
     hornGroup.add(brassMesh(hornArmGeometry(), true));
@@ -365,7 +365,7 @@
     pivot.add(spinner);
     crankRoot.add(pivot);
 
-    // Halo tracing the arc the handle sweeps — faintly there so the crank reads
+    // Halo tracing the arc the handle sweeps, faintly there so the crank reads
     // as the thing to touch, brighter once you find it.
     var halo = new THREE.Mesh(
       new THREE.TorusGeometry(CRANK.armLength * 1.02, 0.008, 10, 64),

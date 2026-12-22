@@ -1,4 +1,4 @@
-/* particles.js — the dust showcase.
+/* particles.js, the dust showcase.
    Thousands of dots hold the shape of a project and settle into the next
    when the visitor asks (prev/next, swipe, arrow keys). No autoplay and
    no name scramble: motion responds to the reader, it doesn't perform at
@@ -263,7 +263,7 @@
       if(still)gfx.draw(pos);
     }
 
-    /* the name is always the name — no scramble, it just changes */
+    /* the name is always the name, no scramble, it just changes */
     function paintName(){nameEl.textContent=projects[index].t;}
 
     function label(){

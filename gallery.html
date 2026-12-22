@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>The Gallery · Janmesh Jha</title>
 <meta name="description" content="A room in space. Float through 21 photographs on a 3D winding path.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -94,6 +94,51 @@ a{color:inherit;text-decoration:none}
 </style>
 <link rel="stylesheet" href="paper.css">
 <link rel="stylesheet" href="system.css">
+<style>
+/* Phone fixes, page-specific. Loaded after system.css so these win locally.
+   Bottom stack, low to high: progress line, Grid pill (left) with the
+   counter opposite it (right), then the hint centred above both. Nothing
+   shares a row with the pill, so nothing hides behind it. */
+.topbar{padding-top:calc(20px + env(safe-area-inset-top));
+  padding-left:calc(clamp(20px,4vw,48px) + env(safe-area-inset-left));
+  padding-right:calc(clamp(20px,4vw,48px) + env(safe-area-inset-right))}
+.topbar a{min-height:44px}
+.pline{bottom:calc(14px + env(safe-area-inset-bottom));
+  left:calc(clamp(20px,4vw,48px) + env(safe-area-inset-left));
+  right:calc(clamp(20px,4vw,48px) + env(safe-area-inset-right))}
+.counter{left:auto;right:calc(clamp(20px,4vw,48px) + env(safe-area-inset-right));
+  bottom:calc(30px + env(safe-area-inset-bottom))}
+.hint{bottom:calc(104px + env(safe-area-inset-bottom));
+  width:max-content;max-width:calc(100vw - 40px);text-align:center;white-space:normal}
+.gtip{left:calc(clamp(20px,4vw,48px) + env(safe-area-inset-left));
+  bottom:calc(104px + env(safe-area-inset-bottom))}
+.end-cta{bottom:calc(150px + env(safe-area-inset-bottom));
+  width:calc(100vw - 40px)}
+body .fallback-panel{left:calc(12px + env(safe-area-inset-left));right:auto;
+  bottom:calc(26px + env(safe-area-inset-bottom));
+  max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  box-sizing:border-box}
+body .fallback-panel[open]{width:min(680px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+body .fallback-panel summary{min-height:48px;white-space:normal}
+body .fallback-panel .fb-body{max-height:min(58dvh,560px);overflow:auto}
+body .fallback-panel .fb-grid{grid-template-columns:repeat(auto-fill,minmax(min(120px,38vw),1fr))}
+.enter-btn{min-height:48px}
+.lightbox{padding:calc(64px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right))
+  calc(56px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+.lb-close{min-height:48px;top:calc(12px + env(safe-area-inset-top));
+  right:calc(12px + env(safe-area-inset-right))}
+.lb-nav{width:48px;height:48px;display:grid;place-items:center;padding:0}
+.lb-prev{left:calc(4px + env(safe-area-inset-left))}
+.lb-next{right:calc(4px + env(safe-area-inset-right))}
+.lb-count{bottom:calc(16px + env(safe-area-inset-bottom))}
+@media(max-width:700px){
+  .topbar{padding-top:calc(10px + env(safe-area-inset-top))}
+  .counter .now{font-size:40px}
+  .hint{bottom:calc(100px + env(safe-area-inset-bottom));font-size:11px}
+  .end-cta{bottom:calc(146px + env(safe-area-inset-bottom))}
+  .end-cta a{min-height:48px}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -145,7 +190,7 @@ scene.background=new THREE.Color(0x0d0908);
 scene.fog=new THREE.FogExp2(0x0d0908,0.013);
 
 /* narrower viewports = wider FOV so the images and the path both fit at once */
-function fovFor(){const a=innerWidth/innerHeight;return a<0.75?92:a<1?82:68;}
+function fovFor(){const a=innerWidth/innerHeight;return a<0.75?84:a<1?76:68;}
 const camera=new THREE.PerspectiveCamera(fovFor(),innerWidth/innerHeight,0.1,600);
 const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('scene'),antialias:true});
 renderer.setSize(innerWidth,innerHeight);
@@ -201,9 +246,14 @@ const items=[]; // {group, img, ti}
 const up=new THREE.Vector3(0,1,0);
 
 const NARROW=innerWidth/innerHeight<0.85;
-const LAT=NARROW?5.2:7.6;   // pull planes closer to the path on narrow screens so they read at phone size
+const LAT=NARROW?4.2:7.6;   // pull planes closer to the path on narrow screens so they read at phone size
+/* On a phone the lead-in runway left the first screen near empty: the first
+   photo sat about 60 units away. Start the set much nearer the camera and
+   start the camera partway down the runway (see CAM_START) so frame one
+   already fills a good share of a portrait screen. */
+const TI_START=NARROW?0.062:0.16;
 for(let i=0;i<TOTAL;i++){
-  const ti=0.16+(i/(TOTAL-1))*(0.93-0.16); // spread out, starting after the lead-in runway
+  const ti=TI_START+(i/(TOTAL-1))*(0.93-TI_START); // spread out along the path
   const base=curve.getPointAt(ti);
   const tan=curve.getTangentAt(ti).normalize();
   const side=new THREE.Vector3().crossVectors(tan,up).normalize();
@@ -229,7 +279,7 @@ for(let i=0;i<TOTAL;i++){
   loader.load(window.GALLERY_IMAGES[i],(tex)=>{
     tex.encoding=THREE.sRGBEncoding;
     const aspect=tex.image.width/tex.image.height;
-    const H=6.4, W=H*aspect;
+    const H=NARROW?7.6:6.4, W=H*aspect;
     img.material.map=tex;img.material.color.set(0xffffff);img.material.needsUpdate=true;
     img.scale.set(W,H,1);
     frame.scale.set(W+0.5,H+0.5,1);
@@ -319,7 +369,8 @@ function animate(){
     curP+=(targetP-curP)*0.06;
   }
 
-  const camPar=Math.min(0.002+curP*0.958,0.999);
+  const CAM_START=NARROW?0.034:0.002;
+  const camPar=Math.min(CAM_START+curP*(0.96-CAM_START),0.999);
   const camPos=curve.getPointAt(camPar).add(new THREE.Vector3(0,2.3,0));
   camera.position.lerp(camPos,0.25);
 

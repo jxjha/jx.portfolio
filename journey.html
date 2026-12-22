@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Been There, Done That · A City of Work · Janmesh Jha</title>
 <meta name="description" content="A little city of everywhere I've worked and studied, scroll down the street, click any building to see what I made there.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -90,6 +90,69 @@ a{color:inherit;text-decoration:none}
 </style>
 <link rel="stylesheet" href="paper.css">
 <link rel="stylesheet" href="system.css">
+<style>
+/* Phone fixes, page-specific. Loaded after system.css so these win locally. */
+.topbar{padding-top:calc(18px + env(safe-area-inset-top));
+  padding-left:calc(clamp(18px,4vw,48px) + env(safe-area-inset-left));
+  padding-right:calc(clamp(18px,4vw,48px) + env(safe-area-inset-right))}
+.topbar a{min-height:44px}
+/* Intro copy sits on a soft bone scrim so the 3D city behind it can never
+   swallow the text, with side padding that keeps it off both edges. */
+.intro{padding:calc(76px + env(safe-area-inset-top)) calc(64px + env(safe-area-inset-right))
+  calc(120px + env(safe-area-inset-bottom)) calc(24px + env(safe-area-inset-left));
+  background:radial-gradient(ellipse 92% 58% at 50% 50%,
+    rgba(241,232,216,.86) 0%,rgba(241,232,216,.62) 52%,rgba(241,232,216,0) 80%)}
+.intro .k{color:var(--oxblood);max-width:34ch;line-height:1.75;letter-spacing:.2em;
+  text-wrap:balance;overflow-wrap:break-word}
+.intro h1{line-height:.98}
+.intro p{color:#2e1d16;max-width:36ch;line-height:1.55;text-wrap:balance}
+.cap{width:min(640px,calc(100vw - 32px - env(safe-area-inset-left) - env(safe-area-inset-right)));
+  background:rgba(241,232,216,.88);border:1px solid rgba(90,32,29,.18);
+  border-radius:18px;padding:16px 18px 18px;box-shadow:0 18px 44px rgba(30,20,17,.18)}
+.cap .k{color:var(--oxblood);line-height:1.6;text-wrap:balance}
+.cap h2{line-height:1.08}
+.cap-cta{min-height:48px}
+/* Progress dots: 44px button hit areas, the visual dot stays 8px inside. */
+.stages{gap:2px;right:calc(2px + env(safe-area-inset-right))}
+.stages .d{width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:none;
+  background:transparent;display:grid;place-items:center;pointer-events:auto;cursor:pointer}
+.stages .d::before{content:'';width:8px;height:8px;border-radius:50%;
+  background:rgba(30,20,17,.32);transition:.3s}
+.stages .d.on::before{background:var(--sienna);transform:scale(1.5)}
+.stages .d:focus-visible{outline:3px solid var(--oxblood);outline-offset:-3px;border-radius:50%}
+.pline{bottom:calc(20px + env(safe-area-inset-bottom));
+  left:calc(clamp(18px,4vw,48px) + env(safe-area-inset-left));
+  right:calc(clamp(18px,4vw,48px) + env(safe-area-inset-right))}
+.hint{bottom:calc(44px + env(safe-area-inset-bottom));
+  width:max-content;max-width:calc(100vw - 40px);text-align:center;white-space:normal}
+.endcta{bottom:calc(100px + env(safe-area-inset-bottom));width:calc(100vw - 40px)}
+.endcta a{min-height:48px}
+body .fallback-panel{left:calc(12px + env(safe-area-inset-left));right:auto;
+  bottom:calc(12px + env(safe-area-inset-bottom));
+  max-width:calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right));
+  box-sizing:border-box}
+body .fallback-panel[open]{width:min(680px,calc(100vw - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)))}
+body .fallback-panel summary{min-height:48px;white-space:normal}
+body .fallback-panel .fb-body{max-height:min(58dvh,560px);overflow:auto}
+.projpanel{padding-top:calc(34px + env(safe-area-inset-top));
+  padding-bottom:calc(34px + env(safe-area-inset-bottom))}
+.projpanel .pp-close{width:44px;height:44px;min-width:44px;min-height:44px;
+  top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right))}
+.projpanel h3{line-height:1.02}
+@media(max-width:700px){
+  .intro{padding-right:calc(56px + env(safe-area-inset-right))}
+  .intro .k{font-size:11px;letter-spacing:.16em}
+  .intro h1{font-size:clamp(38px,11.5vw,54px)}
+  .intro p{font-size:16px}
+  .cap{top:calc(66px + env(safe-area-inset-top))}
+  /* List pill owns the bottom-left corner on phones; lift the progress
+     line, hint and end CTA clear of it. */
+  .pline{bottom:calc(74px + env(safe-area-inset-bottom))}
+  .hint{bottom:calc(94px + env(safe-area-inset-bottom))}
+  .endcta{bottom:calc(142px + env(safe-area-inset-bottom))}
+  .projpanel{width:100vw}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -381,7 +444,13 @@ lenis.on('scroll',cp);addEventListener('scroll',cp);
 const hint=document.getElementById('hint'),intro=document.getElementById('intro');
 addEventListener('wheel',()=>hint.classList.add('gone'),{passive:true});addEventListener('touchmove',()=>hint.classList.add('gone'),{passive:true});
 
-const stagesEl=document.getElementById('stages');HERO.forEach(()=>{const d=document.createElement('div');d.className='d';stagesEl.appendChild(d);});
+const stagesEl=document.getElementById('stages');
+HERO.forEach((b,i)=>{const d=document.createElement('button');d.type='button';d.className='d';
+  d.setAttribute('aria-label','Go to stage '+(i+1)+' of '+HERO.length+': '+b.h.replace('\n',' '));
+  d.addEventListener('click',()=>{const max=document.body.scrollHeight-innerHeight;
+    const travel=(14-b.z)/264; /* invert the camera path, easing aside */
+    lenis.scrollTo(max*Math.min(0.99,0.12+0.86*travel),{duration:1.4});});
+  stagesEl.appendChild(d);});
 const dots=[...stagesEl.children];
 const cap=document.getElementById('cap'),capK=document.getElementById('capK'),capH=document.getElementById('capH');
 let curStage=-1;
@@ -391,7 +460,8 @@ let curStage=-1;
 function setStage(i){if(i===curStage)return;curStage=i;const b=HERO[i];
   capK.textContent=b.k;capH.innerHTML=b.h.replace('\n','<br>');
   cap.style.opacity=1;cap.style.transform='translateX(-50%) translateY(0)';
-  dots.forEach((d,j)=>d.classList.toggle('on',j===i));}
+  dots.forEach((d,j)=>{d.classList.toggle('on',j===i);
+    if(j===i)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current');});}
 
 /* project panel */
 const panel=document.getElementById('projpanel');
@@ -470,7 +540,7 @@ function frame(){
 
   intro.classList.toggle('gone',p>0.06);
   if(p>0.13)setStage(near);
-  else{cap.style.opacity=0;curStage=-1;dots.forEach(d=>d.classList.remove('on'));}
+  else{cap.style.opacity=0;curStage=-1;dots.forEach(d=>{d.classList.remove('on');d.removeAttribute('aria-current');});}
   document.getElementById('pfill').style.width=(p*100)+'%';
   document.getElementById('endcta').classList.toggle('show',p>0.985);
   renderer.render(scene,camera);

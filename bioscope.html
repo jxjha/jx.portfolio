@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Bioscope · देखो मगर प्यार से · Janmesh Jha</title>
 <meta name="description" content="A vanishing Indian street object rebuilt as an interface, hand-cranked, with a reel of photographs inside. The origin of how this whole portfolio is built.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -160,6 +160,37 @@ img{display:block;max-width:100%}
 </style>
 <link rel="stylesheet" href="paper.css">
 <link rel="stylesheet" href="system.css">
+<style>
+/* Phone fixes, page-specific. Loaded after system.css so these win locally. */
+.stage{height:100vh;height:100svh}
+.soundbtn{width:48px;height:48px;min-width:48px;min-height:48px;
+  top:calc(clamp(74px,12vh,110px) + env(safe-area-inset-top));
+  right:calc(clamp(20px,5vw,64px) + env(safe-area-inset-right))}
+.hint{bottom:calc(18px + env(safe-area-inset-bottom));
+  left:50%;width:min(640px,calc(100vw - 32px));white-space:normal;
+  font-size:11px;line-height:1.75;color:rgba(241,232,216,.88);
+  background:rgba(12,7,4,.62);border:1px solid rgba(241,232,216,.16);
+  border-radius:16px;padding:10px 16px}
+.nowplaying{bottom:calc(104px + env(safe-area-inset-bottom));
+  right:calc(clamp(20px,5vw,64px) + env(safe-area-inset-right))}
+.peep-close{min-height:48px;top:calc(16px + env(safe-area-inset-top));
+  right:calc(16px + env(safe-area-inset-right))}
+.bar{padding-top:calc(18px + env(safe-area-inset-top));
+  padding-left:calc(clamp(20px,5vw,64px) + env(safe-area-inset-left));
+  padding-right:calc(clamp(20px,5vw,64px) + env(safe-area-inset-right))}
+@media(max-width:700px){
+  .stage{min-height:540px}
+  .stage-title{top:calc(70px + env(safe-area-inset-top));bottom:auto;
+    left:calc(20px + env(safe-area-inset-left));
+    right:calc(84px + env(safe-area-inset-right));max-width:none}
+  .stage-title h1{font-size:clamp(30px,9.5vw,40px);line-height:.98}
+  .stage-title p{font-size:14px;max-width:30ch;margin-top:8px}
+  .soundbtn{top:calc(66px + env(safe-area-inset-top));
+    right:calc(16px + env(safe-area-inset-right))}
+  .hint{font-size:11px;letter-spacing:.1em;padding:10px 14px}
+  .bar .mono{display:none}
+}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -182,7 +213,7 @@ img{display:block;max-width:100%}
     </div>
     <button class="soundbtn" id="soundBtn" data-hov aria-label="Toggle sound">♪</button>
     <div class="hint" id="hint">
-      Hold or drag the <b>crank</b> to wind the reel &nbsp;·&nbsp; click a <b>lens</b> to look inside<br>drag anywhere else to walk around the box
+      Hold the <b>crank</b> on the left to wind the reel &nbsp;·&nbsp; tap a brass <b>lens</b> to look inside &nbsp;·&nbsp; drag to walk around the box
     </div>
     <div class="nowplaying" id="nowPlaying"></div>
   </div>
@@ -325,9 +356,7 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){document.getElement
   function sizeTo(){
     var w=stage.clientWidth,h=stage.clientHeight;
     renderer.setSize(w,h,false);
-    camera.aspect=w/h;
-    /* the box is wide; on a narrow screen back off so it still fits */
-    camera.fov = (w/h)<0.9 ? 56 : 42;
+    camera.aspect=w/Math.max(1,h);
     camera.updateProjectionMatrix();
   }
 
@@ -381,10 +410,29 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){document.getElement
      little low so the box renders above the bottom scrim that carries the
      title and the hint. Recomputed on resize. */
   var IDLE={theta:0.0,phi:1.30,radius:3.05,target:new THREE.Vector3(0,-0.16,0)};
+  var orbited=false;
+  /* Fit the whole object, crank grip (x about -0.92) to horn bell (x about
+     0.87, top about y 1.0, stand foot about y -1.05), inside the stage at
+     any aspect. Radius is solved from the half extents instead of stepped,
+     so a 360px portrait phone and a wide desktop both frame the same box.
+     Portrait also turns the camera toward the crank cheek (theta) so the
+     crank reads face-on rather than edge-on, and lifts the look-at point
+     so the box sits between the title at the top and the hint at the
+     bottom instead of behind either. */
   function fitFraming(){
     var a=stage.clientWidth/Math.max(1,stage.clientHeight);
-    IDLE.radius = a<0.85 ? 4.5 : a<1.15 ? 3.9 : a<1.5 ? 3.35 : 3.05;
-    IDLE.target.y = a<1.15 ? -0.10 : -0.16;
+    var portrait=a<0.75, squarish=!portrait&&a<1.15;
+    camera.fov = portrait ? 50 : squarish ? 46 : 42;
+    camera.updateProjectionMatrix();
+    var tanHalf=Math.tan(camera.fov*Math.PI/360);
+    var halfW=1.02, halfH=1.08;
+    var fillW = portrait ? 0.94 : squarish ? 0.82 : 0.62;
+    var fillH = portrait ? 0.62 : squarish ? 0.66 : 0.92;
+    var rW=halfW/(tanHalf*a*fillW);
+    var rH=halfH/(tanHalf*fillH);
+    IDLE.radius=Math.max(2.9,Math.max(rW,rH));
+    IDLE.theta = portrait ? -0.30 : squarish ? -0.18 : 0;
+    IDLE.target.set(-0.02, portrait ? 0.26 : squarish ? 0.08 : -0.16, 0);
   }
   var cam={theta:IDLE.theta,phi:IDLE.phi,radius:IDLE.radius};
   var want={theta:IDLE.theta,phi:IDLE.phi,radius:IDLE.radius};
@@ -457,6 +505,7 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){document.getElement
       return;
     }
     if(orbiting&&!peeping){
+      orbited=true;
       var dx=e.clientX-lastX, dy=e.clientY-lastY;
       lastX=e.clientX;lastY=e.clientY;
       want.theta-=dx*0.006;
@@ -533,7 +582,7 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){document.getElement
     peep.classList.remove('open');
     clearInterval(peepTimer);peepTimer=null;
     audio.stopMusic();
-    want.radius=IDLE.radius;want.phi=IDLE.phi;
+    want.radius=IDLE.radius;want.phi=IDLE.phi;want.theta=IDLE.theta;
     nowPlaying.classList.remove('on');
   }
   document.getElementById('peepClose').addEventListener('click',closePeep);
@@ -619,10 +668,14 @@ ScrollTrigger.create({start:0,end:'max',onUpdate:function(s){document.getElement
   function refit(){
     sizeTo();
     fitFraming();
-    if(!peeping){ want.radius=IDLE.radius; want.phi=IDLE.phi; }
+    if(!peeping){
+      want.radius=IDLE.radius; want.phi=IDLE.phi;
+      if(!orbited)want.theta=IDLE.theta;
+    }
   }
   refit();
   cam.radius=want.radius=IDLE.radius;   // start already framed, no opening lurch
+  cam.theta=want.theta=IDLE.theta;
   applyCamera();
   addEventListener('resize',refit);
   showFrame(0,false);

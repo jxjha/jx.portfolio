@@ -355,7 +355,8 @@
     gripCap.position.z = 0.05;
     grip.add(gripCap);
     // Invisible sphere that makes the handle comfortable to grab.
-    var gripHit = new THREE.Mesh(new THREE.SphereGeometry(0.085, 12, 10),
+    // Radius 0.13 projects to roughly a 44px tap target at phone framing.
+    var gripHit = new THREE.Mesh(new THREE.SphereGeometry(0.13, 12, 10),
       new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false }));
     gripHit.userData.role = "crank";
     grip.add(gripHit);

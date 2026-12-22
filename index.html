@@ -83,8 +83,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--sienna);outline-off
 .nav-burger span{position:absolute;left:11px;width:22px;height:2px;background:var(--oxblood);transition:transform .35s cubic-bezier(.7,0,.2,1),opacity .2s}
 .nav-burger span:nth-child(1){top:18px}
 .nav-burger span:nth-child(2){top:25px}
-.nav-cv{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--oxblood);color:var(--oxblood);border-radius:100px;padding:0 18px;min-height:44px;display:inline-flex;align-items:center;gap:8px;transition:background .3s,color .3s}
-.nav-cv:hover{background:var(--oxblood);color:var(--bone)}
 .nav-burger.open span:nth-child(1){transform:translateY(3.5px) rotate(45deg)}
 .nav-burger.open span:nth-child(2){transform:translateY(-3.5px) rotate(-45deg)}
 .nav-sheet{position:fixed;inset:0;z-index:990;background:var(--ink);color:var(--bone);display:flex;flex-direction:column;justify-content:center;gap:2px;overflow-y:auto;padding:calc(92px + env(safe-area-inset-top,0px)) max(8vw,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(8vw,env(safe-area-inset-left,0px));transform:translateY(-101%);transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s linear .55s;pointer-events:none;visibility:hidden}
@@ -550,7 +548,6 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
       <a href="journey.html" data-hov>Journey</a>
       <a href="#about" data-hov>About</a>
       <a href="#contact" data-hov>Contact</a>
-      <a class="nav-cv" href="assets/CV_JANMESHJHA.pdf" download data-hov>Download CV <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M5 13l7 7 7-7"/></svg></a>
     </div>
     <button type="button" class="nav-burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navSheet">
       <span></span><span></span>

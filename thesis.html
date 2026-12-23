@@ -2,12 +2,61 @@
 <title>Expectation Exchange Model · Janmesh Jha</title><meta name="description" content="How HQ and 80+ countries stop talking past each other.">
 <link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..650;1,9..144,400..650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="case.css"></head><body><div class="wrap">
+<link rel="stylesheet" href="case.css"><style>
+.model{background:var(--ink);color:var(--bone);border-radius:18px;padding:clamp(24px,4vw,48px);margin:clamp(8px,2vh,20px) 0}
+.model .lbl{color:#E2703A}.model h2{color:var(--bone);max-width:18ch}
+.model .loop{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
+.model svg{width:100%;min-width:680px;height:auto;display:block}
+.model .xflow{cursor:pointer;transition:opacity .3s}
+.model .xflow path{stroke-dasharray:6 7;animation:dash 1.6s linear infinite}
+.model .xflow.rev path{animation-direction:reverse}
+.model .xflow.sel text{fill:#E2703A}
+.model .xflow.sel path{stroke:#E2703A;stroke-width:3}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.flow-panel{margin-top:18px;border:1px solid rgba(241,232,216,.18);border-radius:14px;padding:20px 22px;min-height:118px}
+.flow-panel .fk{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#E2703A}
+.flow-panel h3{font-family:Fraunces,serif;font-weight:540;font-size:26px;margin:6px 0 6px}
+.flow-panel p{color:rgba(241,232,216,.82);font-size:15.5px;line-height:1.6;max-width:62ch}
+@media(prefers-reduced-motion:reduce){.model .xflow path{animation:none}}
+</style></head><body><div class="wrap">
 <nav><a class="brand" href="index.html">JANMESH JHA</a><a class="mono" href="index.html#projects">← All work</a></nav>
 <header class="hero"><p class="mono eyebrow">Master's thesis · Bosch Rexroth · Grade 1.3</p><h1>Expectation<span class="thin">Exchange</span></h1>
 <p class="outcome">How HQ and 80+ countries stop talking past each other.</p><div class="meta mono"><span>Role <b>Thesis researcher</b></span><span>Company <b>Bosch Rexroth</b></span><span>Grade <b>1.3</b></span></div>
 <div class="flow"><div class="chip"><b>HQ</b><span>sends expectations</span></div><span class="arr">→</span><div class="chip"><b>80+ units</b><span>hear something else</span></div><span class="arr">→</span><div class="chip"><b>Model</b><span>closes the gap</span></div></div></header>
-<section class="proof"><div><strong>21</strong><span>process gaps found</span></div><div><strong>80+</strong><span>country units</span></div><div><strong>1.3</strong><span>thesis grade</span></div></section><section class="beat reveal"><div class="txt"><p class="mono num">01 · Problem</p><h2>Miscommunication at scale</h2><p>Headquarters and country units meant different things by the same words.</p></div><div><div class="bigq"><p>Same words. Different meanings.</p></div></div></section><section class="beat flip reveal"><div class="txt"><p class="mono num">02 · Decision</p><h2>Diagnose before prescribing</h2><p>Mapped the real process across markets, then built a formal exchange model.</p></div><div><div class="flow"><div class="chip"><b>Listen</b><span>stakeholder interviews</span></div><span class="arr">→</span><div class="chip"><b>Map</b><span>21 gaps</span></div><span class="arr">→</span><div class="chip"><b>Model</b><span>one shared language</span></div></div></div></section><section class="beat reveal"><div class="txt"><p class="mono num">03 · Result</p><h2>A roadmap, not just a thesis</h2><p>Implementation steps the company could actually run.</p></div><div><div class="bars"><div class="row"><div class="lab"><span>Diagnosis</span><span>21 gaps</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div><div class="row"><div class="lab"><span>Model</span><span>formal</span></div><div class="track"><div class="fill" style="width:90%"></div></div></div><div class="row"><div class="lab"><span>Roadmap</span><span>handed over</span></div><div class="track"><div class="fill" style="width:80%"></div></div></div></div></div></section>
+<section class="proof"><div><strong>21</strong><span>process gaps found</span></div><div><strong>80+</strong><span>country units</span></div><div><strong>1.3</strong><span>thesis grade</span></div></section><section class="beat reveal"><div class="txt"><p class="mono num">01 · Problem</p><h2>Miscommunication at scale</h2><p>Headquarters and country units meant different things by the same words.</p></div><div><div class="bigq"><p>Same words. Different meanings.</p></div></div></section><section class="beat flip reveal"><div class="txt"><p class="mono num">02 · Decision</p><h2>Diagnose before prescribing</h2><p>Mapped the real process across markets, then built a formal exchange model.</p></div><div><div class="flow"><div class="chip"><b>Listen</b><span>stakeholder interviews</span></div><span class="arr">→</span><div class="chip"><b>Map</b><span>21 gaps</span></div><span class="arr">→</span><div class="chip"><b>Model</b><span>one shared language</span></div></div></div></section><section class="model reveal" aria-label="Interactive Expectation Exchange model">
+<p class="mono lbl">Interactive · Expectation Exchange Model</p>
+<h2>Four flows. One cadence.</h2>
+<div class="loop" tabindex="0" role="region" aria-label="Expectation Exchange model diagram. Hover or tap a flow to read it.">
+<svg viewBox="0 0 920 380" xmlns="http://www.w3.org/2000/svg" font-family="Inter,sans-serif">
+<g><rect x="30" y="130" width="200" height="120" rx="14" fill="#5A201D" stroke="#C25A2E" stroke-width="1.5"/>
+<text x="130" y="182" text-anchor="middle" font-family="Fraunces,serif" font-size="34" fill="#F1E8D8">HQ</text>
+<text x="130" y="208" text-anchor="middle" font-size="10" letter-spacing="1" fill="rgba(241,232,216,.72)">STRATEGY · CAPABILITIES</text>
+<text x="130" y="228" text-anchor="middle" font-size="10" letter-spacing="1" fill="rgba(241,232,216,.72)">CONSTRAINTS</text></g>
+<g><rect x="690" y="130" width="200" height="120" rx="14" fill="#F1E8D8" stroke="#C25A2E" stroke-width="1.5"/>
+<text x="790" y="182" text-anchor="middle" font-family="Fraunces,serif" font-size="28" fill="#1E1411">Country</text>
+<text x="790" y="208" text-anchor="middle" font-size="10" letter-spacing="1" fill="#8A7A66">EXECUTION · NEEDS</text>
+<text x="790" y="228" text-anchor="middle" font-size="10" letter-spacing="1" fill="#8A7A66">LOCAL CONTEXT</text></g>
+<g class="xflow" data-i="0"><path d="M235 152 C 380 90, 540 90, 685 152" stroke="#E2703A" stroke-width="2" fill="none" marker-end="url(#arrH2C)"/><text x="460" y="80" text-anchor="middle" fill="rgba(241,232,216,.88)" font-size="12" letter-spacing="1">01 · CAPABILITIES →</text></g>
+<g class="xflow" data-i="1"><path d="M235 194 C 380 176, 540 176, 685 194" stroke="#E2703A" stroke-width="2" fill="none" marker-end="url(#arrH2C)"/><text x="460" y="168" text-anchor="middle" fill="rgba(241,232,216,.88)" font-size="12" letter-spacing="1">02 · CONSTRAINTS →</text></g>
+<g class="xflow rev" data-i="2"><path d="M685 230 C 540 246, 380 246, 235 230" stroke="#C25A2E" stroke-width="2" fill="none" marker-end="url(#arrC2H)"/><text x="460" y="272" text-anchor="middle" fill="rgba(241,232,216,.88)" font-size="12" letter-spacing="1">03 · NEEDS ←</text></g>
+<g class="xflow rev" data-i="3"><path d="M685 264 C 540 320, 380 320, 235 264" stroke="#C25A2E" stroke-width="2" fill="none" marker-end="url(#arrC2H)"/><text x="460" y="342" text-anchor="middle" fill="rgba(241,232,216,.88)" font-size="12" letter-spacing="1">04 · FEEDBACK ←</text></g>
+<defs><marker id="arrH2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E2703A"/></marker>
+<marker id="arrC2H" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C25A2E"/></marker></defs>
+</svg></div>
+<div class="flow-panel" id="flowPanel"><div class="fk" id="fk">Hover or tap a flow</div><h3 id="fh">Every flow is a formal loop</h3><p id="fp">Each flow has an owner, a cadence, a template and a KPI. Not a picture. A rhythm an organisation can run.</p></div>
+</section>
+<section class="beat reveal"><div class="txt"><p class="mono num">03 · Result</p><h2>A roadmap, not just a thesis</h2><p>Implementation steps the company could actually run.</p></div><div><div class="bars"><div class="row"><div class="lab"><span>Diagnosis</span><span>21 gaps</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div><div class="row"><div class="lab"><span>Model</span><span>formal</span></div><div class="track"><div class="fill" style="width:90%"></div></div></div><div class="row"><div class="lab"><span>Roadmap</span><span>handed over</span></div><div class="track"><div class="fill" style="width:80%"></div></div></div></div></div></section>
 <section class="reflect reveal"><p>Most process problems are translation problems.</p></section>
 <footer><a class="mono" href="index.html#projects">← All work</a><a class="nextcase" href="skate.html">Next: Hello Skate Mobility →</a></footer>
-</div><script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))</script></body></html>
+</div><script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))</script><script>
+const FLOWS=[
+{k:'Flow 01 · HQ to Country',h:'Capabilities',p:'What HQ can deliver this cycle: training, tools, roadmap, budget. Sent proactively, so country teams do not guess what to ask for.'},
+{k:'Flow 02 · HQ to Country',h:'Constraints',p:'What HQ cannot deliver, and why. Naming limits early stops unmet expectations hardening into resentment.'},
+{k:'Flow 03 · Country to HQ',h:'Needs',p:'What the country unit needs to hit its numbers, in a shared template so requests stay comparable and traceable.'},
+{k:'Flow 04 · Country to HQ',h:'Feedback',p:'What happened when HQ support hit the ground. The next planning cycle is only as good as this data.'}];
+const xflows=[...document.querySelectorAll('.xflow')];let cur=-1,timer=null;
+function showFlow(i){cur=i;xflows.forEach((f,j)=>f.classList.toggle('sel',j===i));const F=FLOWS[i];document.getElementById('fk').textContent=F.k;document.getElementById('fh').textContent=F.h;document.getElementById('fp').textContent=F.p;}
+xflows.forEach((f,i)=>{f.addEventListener('mouseenter',()=>{stopAuto();showFlow(i)});f.addEventListener('click',()=>{stopAuto();showFlow(i)});});
+function stopAuto(){if(timer){clearInterval(timer);timer=null}}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){showFlow(0);timer=setInterval(()=>showFlow((cur+1)%4),3000);}
+</script></body></html>

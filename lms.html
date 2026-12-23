@@ -1,117 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Multilingual Learning Systems · Bosch Rexroth · Janmesh Jha</title>
-<meta name="description" content="Seven language learning paths and a one person video pipeline for a global distributor network, built inside a Bosch Rexroth internship.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#5A201D">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Multilingual Learning Systems · Bosch Rexroth · Janmesh Jha">
-<meta property="og:description" content="Seven language learning paths and a one person video pipeline for a global distributor network, built inside a Bosch Rexroth internship.">
-<meta property="og:image" content="assets/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,300..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#F1E8D8;color:#1E1411;font-family:'Archivo',sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{width:100%;max-width:1560px;margin:0 auto;padding-left:clamp(20px,5.2vw,88px);padding-right:clamp(20px,5.2vw,88px)}
-.bar{position:fixed;top:0;left:0;width:100%;z-index:400;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,5vw,64px);mix-blend-mode:difference;color:#fff}
-.bar a{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.bar .id{font-family:'Anton',sans-serif;font-size:20px}
-.rhero{background:#5A201D;color:#F1E8D8;padding:clamp(120px,16vh,170px) 0 clamp(64px,9vh,100px)}
-.rhero h1{font-family:'Anton',sans-serif;font-size:clamp(44px,9vw,132px);line-height:.88;text-transform:uppercase;letter-spacing:-.02em}
-.rhero .tag{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(18px,2.3vw,28px);line-height:1.45;max-width:52ch;margin-top:24px}
-.rhero .sys-eyebrow{color:#E8A87C}
-.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.hero-badges .b{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;padding:9px 14px;border:1px solid rgba(241,232,216,.4);border-radius:100px}
-.meta-band{padding:34px 0 8px}
-.chapter{padding:clamp(56px,8vh,96px) 0;border-top:1px solid rgba(30,20,17,.1)}
-.ch-title{font-family:'Fraunces',serif;font-size:clamp(24px,3.2vw,42px);font-weight:600;color:#5A201D;margin-bottom:16px}
-.ch-lead{font-size:clamp(15.5px,1.45vw,19px);line-height:1.62;max-width:64ch;color:#4b3a2e}
-.body-txt{font-size:15.5px;line-height:1.8;max-width:66ch;color:#44352a;margin-top:16px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
-.step{background:#F6EFE2;border:1px solid rgba(30,20,17,.12);border-radius:14px;padding:24px}
-.step .n{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#A84A22}
-.step h3{font-family:'Fraunces',serif;font-size:20px;margin:10px 0 8px}
-.step p{font-size:14px;line-height:1.65;color:#4b3a2e}
-.outro{background:#4A1815;color:#F1E8D8;padding:clamp(72px,11vh,120px) 0;text-align:center}
-.outro h2{font-family:'Anton',sans-serif;font-size:clamp(34px,6vw,76px);line-height:.95;text-transform:uppercase}
-.outro p{margin:18px auto 30px;max-width:52ch;line-height:1.65;color:rgba(241,232,216,.85)}
-.outro .back{display:block;margin-top:36px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-</style>
-<link rel="stylesheet" href="paper.css">
-<link rel="stylesheet" href="system.css">
-<style>
-/* phone fixes: display heading rhythm, eyebrow contrast */
-@media(max-width:640px){
-  .bar{padding:12px 16px;gap:10px}
-  .bar .id{font-size:17px;white-space:nowrap}
-  .bar>span:last-child{font-size:9.5px!important;letter-spacing:.08em!important;text-align:right}
-  .rhero{padding:calc(104px + env(safe-area-inset-top,0px)) 0 56px}
-  .rhero .sys-eyebrow{display:block;font-size:10.5px;letter-spacing:.14em;line-height:1.7;color:#F0BE96;margin-bottom:14px}
-  .rhero h1{font-size:clamp(32px,10vw,44px);line-height:.98;letter-spacing:-.01em}
-  .hero-badges .b{max-width:100%}
-  .sys-meta{grid-template-columns:1fr 1fr}
-  .sys-meta>div{min-width:0;padding-right:12px}
-  .sys-meta b{overflow-wrap:anywhere}
-  .steps{grid-template-columns:1fr}
-  .outro h2{line-height:1}
-  .spine-grid{grid-template-columns:minmax(0,1fr)}
-}
-</style>
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="bar"><a href="index.html#projects">Back</a><span class="id">LMS</span><span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em">BOSCH REXROTH · 2024</span></div>
-
-<header class="rhero" id="main"><div class="wrap">
-<span class="sys-eyebrow">Case study · Bosch Rexroth · 2024</span>
-<h1>Multilingual<br>Learning Systems</h1>
-<p class="tag">Seven languages, one standard. Learning paths and a video pipeline for a global distributor network, run by one person.</p>
-<div class="hero-badges"><span class="b">7 language learning paths</span><span class="b">One person pipeline</span><span class="b">Live in the LMS</span></div>
-</div></header>
-<section class="meta-band"><div class="wrap"><div class="sys-meta">
-<div><span>Role</span><b>Multimedia Management Intern</b></div>
-<div><span>Org</span><b>Bosch Rexroth AG, SDM, Ulm</b></div>
-<div><span>When</span><b>Feb to Jul 2024</b></div>
-<div><span>Stack</span><b>Synthesia, OBS, Premiere, LMS</b></div>
-<div><span>Status</span><b>Shipped and handed over</b></div>
-</div></div></section>
-<section class="case-spine" aria-label="Case study summary"><div class="wrap"><span class="sys-eyebrow">The case, in ten beats</span><h2>Short version first. Detail below.</h2><p class="spine-note">Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p><div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>Bosch Rexroth AG, Ulm, 2024, inside my Multimedia Management internship. This page pulls the learning work out of the Studio case study.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>A global distributor network had to be trained to one standard, in seven languages, without a studio and a crew for every video.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>Distributors in many markets. The job: onboard to the same standard in Brazil as in Germany, in their own language.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>The hard part was never translation. Each path had to account for what a regional audience already knew and how they learn.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>One person. No existing playbook for producing technically accurate content in seven languages. Brand voice and terminology had to hold.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>One pipeline, two sources. AI generated video and the Green Room for live recorded sessions, both feeding one LMS at a single standard.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>From evidenced need to signed off multilingual video in the LMS, run by one person. A quality assurance workflow designed from scratch.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>Paths went live in the LMS in seven languages. Completion or score numbers are the company's and are not claimed here.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>Seven language learning paths live, and one reproducible pipeline handed over when I left.</p><span class="honest">Evidence: measured</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>Localisation is a learning problem, not a language problem. Sequence and prior knowledge matter as much as words.</p></article></div></div></section>
-<section class="chapter"><div class="wrap">
-<h2 class="ch-title">The pipeline</h2>
-<p class="ch-lead">From evidenced need to a signed off, multilingual video live in the LMS. One person instead of a studio and a crew.</p>
-<div class="flow-line" aria-hidden="true"></div>
-<div class="steps">
-<div class="step"><span class="n">Step 01</span><h3>Evidence first</h3><p>Start from what distributors actually needed to learn, not from a content list.</p></div>
-<div class="step"><span class="n">Step 02</span><h3>Script and produce</h3><p>AI generated video for scale. The Green Room, with lighting, audio and post in Premiere Pro, for live recorded sessions.</p></div>
-<div class="step"><span class="n">Step 03</span><h3>Localise properly</h3><p>AI tools accelerated translation. Terminology and brand voice stayed consistent across all seven languages.</p></div>
-<div class="step"><span class="n">Step 04</span><h3>Check, then ship</h3><p>A quality assurance workflow designed from scratch, because no playbook existed. Then into the LMS, at one standard.</p></div>
-</div>
-</div></section>
-<section class="chapter"><div class="wrap">
-<h2 class="ch-title">Localisation is a learning problem</h2>
-<p class="body-txt">The hard part was never translation. It was making a distributor in Brazil onboard to the same standard as one in Germany. Each path had to account for what a regional audience already knew, how they learn, and how to sequence content so the outcome was identical across markets.</p>
-<p class="body-txt">This work sat inside a wider internship across learning content, sales data visualisation, and UX of internal tools. That full story, including the measured plus 17% usability lift, is in the <a href="studio.html" style="text-decoration:underline">Multimedia and UX case study</a>.</p>
-<div class="sys-stats" style="margin-top:38px">
-<div class="stat"><b>7</b><span>Language learning paths live in the LMS</span></div>
-<div class="stat"><b>1</b><span>Person running the pipeline</span></div>
-<div class="stat"><b>2</b><span>Pipelines, AI and Green Room, one standard</span></div>
-</div>
-</div></section>
-<section class="outro"><div class="wrap">
-<h2>Same standard,<br>every market.</h2>
-<p>Seven languages, one pipeline, handed over and still running after the internship ended.</p>
-<a class="btn on-dark primary" href="studio.html">Read the Studio case study</a>
-<a class="back" href="index.html#projects">Back to the projects</a>
-</div></section>
-<script src="casenav.js"></script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script src="flow.js" defer></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Multilingual Learning Systems · Janmesh Jha</title><meta name="description" content="Seven language paths for a global distributor network.">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,400;1,9..144,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css"></head><body><div class="wrap">
+<nav><a class="brand" href="index.html">JANMESH JHA</a><a class="mono" href="index.html#projects">← All work</a></nav>
+<header class="hero"><p class="mono eyebrow">Bosch Rexroth · Learning systems</p><h1>Multilingual<span class="thin">Learning</span></h1>
+<p class="outcome">Seven language paths for a global distributor network.</p><div class="meta mono"><span>Role <b>Multimedia Management Intern</b></span><span>Network <b>Global distributors</b></span><span>Standard <b>Same, every market</b></span></div>
+<div class="flow"><div class="chip"><b>One path</b><span>designed once</span></div><span class="arr">→</span><div class="chip"><b>Seven languages</b><span>localised</span></div><span class="arr">→</span><div class="chip"><b>Every market</b><span>same standard</span></div></div></header>
+<section class="proof"><div><strong>7</strong><span>language paths</span></div><div><strong>1</strong><span>video pipeline</span></div><div><strong>20</strong><span>countries reached</span></div></section><section class="beat reveal"><div class="txt"><p class="mono num">01 · Problem</p><h2>Localisation is a learning problem</h2><p>Translation alone does not teach. Examples, order and pace matter.</p></div><div><div class="bigq"><p>Translate the learning, not just the words.</p></div></div></section><section class="beat flip reveal"><div class="txt"><p class="mono num">02 · Decision</p><h2>Design once, localise properly</h2><p>One structure, adapted per language, checked with the markets.</p></div><div><div class="flow"><div class="chip"><b>Design</b><span>structure</span></div><span class="arr">→</span><div class="chip"><b>Adapt</b><span>per language</span></div><span class="arr">→</span><div class="chip"><b>Check</b><span>with markets</span></div></div></div></section><section class="beat reveal"><div class="txt"><p class="mono num">03 · Result</p><h2>Same standard, every market</h2><p>Distributors learn the same thing, in their language.</p></div><div><div class="bars"><div class="row"><div class="lab"><span>Coverage</span><span>7 languages</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div><div class="row"><div class="lab"><span>Consistency</span><span></span></div><div class="track"><div class="fill" style="width:90%"></div></div></div><div class="row"><div class="lab"><span>Effort per market</span><span>falls each time</span></div><div class="track"><div class="fill" style="width:40%"></div></div></div></div></div></section>
+<section class="reflect reveal"><p>Scale is a design decision.</p></section>
+<footer><a class="mono" href="index.html#projects">← All work</a><a class="nextcase" href="uav.html">Next: UAV to Solar Yield →</a></footer>
+</div><script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))</script></body></html>

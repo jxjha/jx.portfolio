@@ -124,10 +124,54 @@ table.dt tr:hover td{background:var(--bone-2)}
   #face-margins canvas{max-width:100%!important}
 }
 </style>
+
+<style>
+/* fluid polish (2026-12-24): same language as GTM Copilot polish */
+body.dashboard-pro{cursor:auto;--ease-spring:cubic-bezier(.34,1.56,.64,1);--ease-out:cubic-bezier(.22,1,.36,1);
+  --shadow-sm:0 1px 2px rgba(16,24,40,.05),0 4px 16px rgba(16,24,40,.04);
+  --shadow-md:0 2px 6px rgba(16,24,40,.06),0 14px 36px rgba(16,24,40,.09);--accent:#175CD3}
+body.dashboard-pro .cursor,body.dashboard-pro .cursor-ring{display:none}
+body.dashboard-pro .synthetic-banner{border-left:3px solid #DC6803}
+body.dashboard-pro .appbar .back{padding:8px 12px;margin-left:-12px;border-radius:99px;min-height:36px;
+  transition:background-color .18s var(--ease-out),color .18s var(--ease-out),transform .18s var(--ease-spring)}
+@media(hover:hover){body.dashboard-pro .appbar .back:hover{background:#F2F4F7;transform:translateY(-1px)}}
+body.dashboard-pro .appbar .back:active{transform:scale(.965);transition-duration:70ms}
+body.dashboard-pro .tabbar{gap:4px;align-items:center;scrollbar-width:thin;scrollbar-color:#D0D5DD transparent}
+body.dashboard-pro .tab{border:0;border-bottom:2px solid transparent;border-radius:10px 10px 0 0;min-height:44px;
+  transition:color .18s var(--ease-out),background-color .18s var(--ease-out),border-color .18s var(--ease-out),transform .22s var(--ease-spring)}
+@media(hover:hover){body.dashboard-pro .tab:hover{background:#F2F4F7;transform:translateY(-1px)}}
+body.dashboard-pro .tab:active{transform:scale(.965);transition-duration:70ms}
+body.dashboard-pro .tab.active{background:linear-gradient(180deg,#EFF6FF,#fff)}
+body.dashboard-pro .tab .kbd{font-size:10px;font-weight:700;color:#98A2B3;border:1px solid #EAECF0;border-bottom-width:2px;
+  border-radius:5px;padding:1px 5px;margin-left:7px;vertical-align:1px;background:#fff}
+body.dashboard-pro .tab.active .kbd{color:var(--accent);border-color:#B2DDFF}
+.tabhint{margin-left:auto;font-size:11.5px;color:#98A2B3;white-space:nowrap;padding-left:16px}
+@media(max-width:900px){.tabhint,body.dashboard-pro .tab .kbd{display:none}}
+body.dashboard-pro :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:8px}
+body.dashboard-pro .panel{box-shadow:var(--shadow-sm);
+  transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out),transform .25s var(--ease-spring)}
+@media(hover:hover){body.dashboard-pro .panel:hover{border-color:#D0D5DD;box-shadow:var(--shadow-md)}}
+body.dashboard-pro .mstat{background:#fff;border-color:#E3E5E8;box-shadow:var(--shadow-sm);
+  transition:border-color .2s var(--ease-out),box-shadow .2s var(--ease-out),transform .25s var(--ease-spring)}
+@media(hover:hover){body.dashboard-pro .mstat:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}}
+body.dashboard-pro .mcontrol select{cursor:pointer;min-height:44px;background:#fff;border-color:#D0D5DD;
+  box-shadow:var(--shadow-sm);transition:border-color .18s var(--ease-out),box-shadow .18s var(--ease-out),transform .22s var(--ease-spring)}
+@media(hover:hover){body.dashboard-pro .mcontrol select:hover{border-color:#98A2B3;transform:translateY(-1px)}}
+body.dashboard-pro .mcontrol select:active{transform:scale(.985);transition-duration:70ms}
+body.dashboard-pro .mcontrol select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(23,92,211,.14)}
+body.dashboard-pro table.dt td{font-variant-numeric:tabular-nums;transition:background-color .15s var(--ease-out)}
+body.dashboard-pro table.dt tr:hover td{background:#F9FAFB}
+body.dashboard-pro .tbox{scrollbar-width:thin;scrollbar-color:#D0D5DD transparent}
+body.dashboard-pro .tbox::-webkit-scrollbar{width:6px;height:6px}
+body.dashboard-pro .tbox::-webkit-scrollbar-thumb{background:#D0D5DD;border-radius:99px}
+@keyframes facein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+body.dashboard-pro .face.active{animation:facein .32s var(--ease-out)}
+@media(prefers-reduced-motion:reduce){body.dashboard-pro .face.active{animation:none}
+  body.dashboard-pro .tab,body.dashboard-pro .panel,body.dashboard-pro .mstat{transition:none}}
+</style>
 </head>
 <body class="dashboard-pro">
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="cursor"></div><div class="cursor-ring"></div>
 
 <div class="app">
   <div class="synthetic-banner" role="note"><b>Synthetic data.</b> Every number here is fictional, generated to rebuild a confidential Bosch Rexroth analysis with the same schema logic and the same 12 business questions. The method is real. The figures are not. <a href="assortment.html" style="text-decoration:underline">Read the case study</a>.</div>
@@ -139,14 +183,14 @@ table.dt tr:hover td{background:var(--bone-2)}
     <div class="r" id="miniKpis"></div>
   </div>
 
-  <div class="tabwrap"><nav class="tabbar" aria-label="Dashboard views">
-    <button class="tab active" data-face="overview" data-hov>Overview</button>
-    <button class="tab" data-face="geography" data-hov>Geography</button>
-    <button class="tab" data-face="products" data-hov>Products</button>
-    <button class="tab" data-face="customers" data-hov>Customers</button>
-    <button class="tab" data-face="pricing" data-hov>Pricing</button>
-    <button class="tab" data-face="margins" data-hov>Margins ✦</button>
-  </nav></div>
+  <div class="tabwrap"><nav class="tabbar" role="tablist" aria-label="Dashboard views">
+    <button class="tab active" id="tab-overview" role="tab" aria-selected="true" aria-controls="face-overview" data-face="overview" title="Overview (press 1)">Overview<span class="kbd" aria-hidden="true">1</span></button>
+    <button class="tab" id="tab-geography" role="tab" aria-selected="false" aria-controls="face-geography" data-face="geography" title="Geography (press 2)">Geography<span class="kbd" aria-hidden="true">2</span></button>
+    <button class="tab" id="tab-products" role="tab" aria-selected="false" aria-controls="face-products" data-face="products" title="Products (press 3)">Products<span class="kbd" aria-hidden="true">3</span></button>
+    <button class="tab" id="tab-customers" role="tab" aria-selected="false" aria-controls="face-customers" data-face="customers" title="Customers (press 4)">Customers<span class="kbd" aria-hidden="true">4</span></button>
+    <button class="tab" id="tab-pricing" role="tab" aria-selected="false" aria-controls="face-pricing" data-face="pricing" title="Pricing (press 5)">Pricing<span class="kbd" aria-hidden="true">5</span></button>
+    <button class="tab" id="tab-margins" role="tab" aria-selected="false" aria-controls="face-margins" data-face="margins" title="Margins ✦ (press 6)">Margins ✦<span class="kbd" aria-hidden="true">6</span></button>
+  <span class="tabhint" aria-hidden="true">Keys 1–6 switch views · ← → cycle</span></nav></div>
 
   <div class="content" id="main">
     <!-- OVERVIEW -->
@@ -206,8 +250,8 @@ table.dt tr:hover td{background:var(--bone-2)}
       <div class="fgrid" style="grid-template-rows:auto 1fr;gap:12px">
         <div class="mcontrol">
           <span class="mono" style="font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--sienna)">Select model</span>
-          <select id="modelSel" data-hov></select>
-          <div class="mstats" id="mstats"></div>
+          <select id="modelSel" aria-label="Select model"></select>
+          <div class="mstats" id="mstats" aria-live="polite"></div>
           <span class="mnote" id="mnote"></span>
         </div>
         <div class="fgrid" style="grid-template-columns:1fr 1fr;gap:10px;min-height:0">
@@ -229,6 +273,8 @@ const eur=n=>'€'+Math.round(n).toLocaleString('en-US');
 const eurS=n=>n>=1e6?'€'+(n/1e6).toFixed(2)+'M':n>=1e3?'€'+(n/1e3).toFixed(0)+'K':'€'+n;
 Chart.defaults.font.family="'Space Mono', monospace";Chart.defaults.font.size=10;Chart.defaults.color=C.muted;
 Chart.defaults.plugins.legend.labels.boxWidth=10;Chart.defaults.plugins.legend.labels.font={size:9};
+Chart.defaults.animation={duration:650,easing:'easeOutQuart'};
+Object.assign(Chart.defaults.plugins.tooltip,{backgroundColor:'rgba(16,24,40,.94)',titleFont:{family:"'Archivo',sans-serif",size:12,weight:'700'},bodyFont:{family:"'Archivo',sans-serif",size:12},padding:10,cornerRadius:10,displayColors:false});
 
 document.getElementById('miniKpis').innerHTML=[[eurS(D.kpis.total_revenue),'Revenue'],[D.kpis.realized_orders,'Orders'],[D.kpis.unique_customers,'Customers'],[eur(D.kpis.avg_order_value),'Avg order']].map(k=>`<div class="k"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
 
@@ -309,16 +355,22 @@ function renderModel(idx){
 /* tabs */
 const tabs=[...document.querySelectorAll('.tab')];const faces={};
 document.querySelectorAll('.face').forEach(el=>faces[el.id.replace('face-','')]=el);
-function show(f){tabs.forEach(t=>t.classList.toggle('active',t.dataset.face===f));Object.entries(faces).forEach(([k,el])=>el.classList.toggle('active',k===f));initFace(f);const at=tabs.find(t=>t.dataset.face===f);if(at)at.scrollIntoView({block:'nearest',inline:'nearest'});}
+let current='overview';
+function show(f,push=true){if(!faces[f])f='overview';current=f;
+  tabs.forEach(t=>{const on=t.dataset.face===f;t.classList.toggle('active',on);t.setAttribute('aria-selected',on);});
+  Object.entries(faces).forEach(([k,el])=>el.classList.toggle('active',k===f));initFace(f);
+  const at=tabs.find(t=>t.dataset.face===f);if(at)at.scrollIntoView({block:'nearest',inline:'nearest'});
+  if(push)history.replaceState(null,'','#'+f);}
 tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.face)));
-initFace('overview');
+addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  const i=tabs.findIndex(t=>t.dataset.face===current);
+  if(e.key>='1'&&e.key<='6')show(tabs[+e.key-1].dataset.face);
+  else if(e.key==='ArrowRight')show(tabs[(i+1)%tabs.length].dataset.face);
+  else if(e.key==='ArrowLeft')show(tabs[(i-1+tabs.length)%tabs.length].dataset.face);});
+addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+show(location.hash.slice(1)||'overview',false);
 
-/* cursor */
-const cur=document.querySelector('.cursor'),ring=document.querySelector('.cursor-ring');let mx=0,my=0,rx=0,ry=0;
-addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
-(function r(){rx+=(mx-rx)*0.2;ry+=(my-ry)*0.2;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(r);})();
-document.addEventListener('mouseover',e=>{if(e.target.closest('[data-hov]'))document.body.classList.add('hovering');});
-document.addEventListener('mouseout',e=>{if(e.target.closest('[data-hov]'))document.body.classList.remove('hovering');});
 </script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

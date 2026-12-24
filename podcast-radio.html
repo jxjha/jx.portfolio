@@ -1,110 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Podcast Radio · A Curated Radio · Janmesh Jha</title>
-<meta name="description" content="My curation of podcasters and topics, for you all. Janmesh put his taste on a dial, 27 shows in a radio. Press play, land on a fresh topic. Creators credited, audio streams from publishers.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#5A201D">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Podcast Radio · A Curated Radio · Janmesh Jha">
-<meta property="og:description" content="My curation of podcasters and topics, for you all. Janmesh put his taste on a dial, 27 shows in a radio. Press play, land on a fresh topic. Creators credited, audio streams from publishers.">
-<meta property="og:image" content="assets/og-cover.png">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,300..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#F1E8D8;color:#1E1411;font-family:'Archivo',sans-serif;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{width:100%;max-width:1560px;margin:0 auto;padding-left:clamp(20px,5.2vw,88px);padding-right:clamp(20px,5.2vw,88px)}
-.bar{position:fixed;top:0;left:0;width:100%;z-index:400;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,5vw,64px);mix-blend-mode:difference;color:#fff}
-.bar a{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.bar .id{font-family:'Anton',sans-serif;font-size:20px}
-.rhero{background:#5A201D;color:#F1E8D8;padding:clamp(120px,16vh,170px) 0 clamp(64px,9vh,100px)}
-.rhero h1{font-family:'Anton',sans-serif;font-size:clamp(44px,9vw,132px);line-height:.88;text-transform:uppercase;letter-spacing:-.02em}
-.rhero .tag{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(18px,2.3vw,28px);line-height:1.45;max-width:52ch;margin-top:24px}
-.rhero .sys-eyebrow{color:#E8A87C}
-.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
-.hero-badges .b{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;padding:9px 14px;border:1px solid rgba(241,232,216,.4);border-radius:100px}
-.meta-band{padding:34px 0 8px}
-.chapter{padding:clamp(56px,8vh,96px) 0;border-top:1px solid rgba(30,20,17,.1)}
-.ch-title{font-family:'Fraunces',serif;font-size:clamp(24px,3.2vw,42px);font-weight:600;color:#5A201D;margin-bottom:16px}
-.ch-lead{font-size:clamp(15.5px,1.45vw,19px);line-height:1.62;max-width:64ch;color:#4b3a2e}
-.body-txt{font-size:15.5px;line-height:1.8;max-width:66ch;color:#44352a;margin-top:16px}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
-.step{background:#F6EFE2;border:1px solid rgba(30,20,17,.12);border-radius:14px;padding:24px}
-.step .n{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#A84A22}
-.step h3{font-family:'Fraunces',serif;font-size:20px;margin:10px 0 8px}
-.step p{font-size:14px;line-height:1.65;color:#4b3a2e}
-.outro{background:#4A1815;color:#F1E8D8;padding:clamp(72px,11vh,120px) 0;text-align:center}
-.outro h2{font-family:'Anton',sans-serif;font-size:clamp(34px,6vw,76px);line-height:.95;text-transform:uppercase}
-.outro p{margin:18px auto 30px;max-width:52ch;line-height:1.65;color:rgba(241,232,216,.85)}
-.outro .back{display:block;margin-top:36px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-</style>
-<link rel="stylesheet" href="paper.css">
-<link rel="stylesheet" href="system.css">
-<style>
-/* phone fixes: display heading rhythm, eyebrow contrast */
-@media(max-width:640px){
-  .bar{padding:12px 16px;gap:10px}
-  .bar .id{font-size:17px;white-space:nowrap}
-  .bar>span:last-child{font-size:9.5px!important;letter-spacing:.08em!important;text-align:right}
-  .rhero{padding:calc(104px + env(safe-area-inset-top,0px)) 0 56px}
-  .rhero .sys-eyebrow{display:block;font-size:10.5px;letter-spacing:.14em;line-height:1.7;color:#F0BE96;margin-bottom:14px}
-  .rhero h1{font-size:clamp(32px,10vw,44px);line-height:.98;letter-spacing:-.01em}
-  .hero-badges .b{max-width:100%}
-  .sys-meta{grid-template-columns:1fr 1fr}
-  .sys-meta>div{min-width:0;padding-right:12px}
-  .sys-meta b{overflow-wrap:anywhere}
-  .steps{grid-template-columns:1fr}
-  .outro h2{line-height:1}
-  .spine-grid{grid-template-columns:minmax(0,1fr)}
-}
-</style>
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="bar"><a href="index.html#projects">Back</a><span class="id">Podcast Radio</span><span style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em">FUN · LIVE</span></div>
-
-<header class="rhero" id="main"><div class="wrap">
-<span class="sys-eyebrow">Fun project · Live</span>
-<h1>Podcast<br>Radio</h1>
-<p class="tag">I love podcasts. My curation of podcasters and topics, for you all. My taste, on a dial. Press play. Land somewhere good.</p>
-<div class="hero-badges"><span class="b">27 shows</span><span class="b">Creators credited</span><span class="b">Audio streams from publishers</span></div>
-<p style="margin-top:30px"><a class="btn on-dark primary" href="https://podcast-radio.vercel.app" target="_blank" rel="noopener">Open the radio</a></p>
-</div></header>
-<section class="meta-band"><div class="wrap"><div class="sys-meta">
-<div><span>Role</span><b>Curation, product and build</b></div>
-<div><span>Type</span><b>Personal, fun register</b></div>
-<div><span>Shows</span><b>12, chosen by hand</b></div>
-<div><span>Status</span><b>Live at podcast-radio.vercel.app</b></div>
-</div></div></section>
-<section class="case-spine" aria-label="Case study summary"><div class="wrap"><span class="sys-eyebrow">The short version</span><h2>Short version first. The fun detail is below.</h2><p class="spine-note">Ten quick beats. The little labels say how honest each claim is.</p><div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Why I made it</span><h3>Why I made it</h3><p>Personal project, 2026, live. I love podcasts. My curation of podcasters and topics, for you all.</p></article><article class="spine-beat"><span class="beat-n">02 · The annoying part</span><h3>The annoying part</h3><p>Choosing from hundreds of subscriptions helps nobody. I wanted one button and a good conversation, no homework first.</p></article><article class="spine-beat"><span class="beat-n">03 · Who it is for</span><h3>Who it is for</h3><p>Anyone who wants a good conversation without choosing. Press play, land somewhere good.</p></article><article class="spine-beat"><span class="beat-n">04 · What I figured out</span><h3>What I figured out</h3><p>The shows were the easy part. I already knew my favourites. The hard part was landing mid episode without landing mid sentence.</p></article><article class="spine-beat"><span class="beat-n">05 · Rules I set myself</span><h3>Rules I set myself</h3><p>Audio only, one phone screen, background playback in Safari. Streams come from the publishers. Nothing is rehosted.</p></article><article class="spine-beat"><span class="beat-n">06 · Choices I made</span><h3>Choices I made</h3><p>Curate 27 shows I love, then let chance drive inside that list. Favourites come up more often, so it sounds like me, not like the biggest library.</p></article><article class="spine-beat"><span class="beat-n">07 · How it looks and feels</span><h3>How it looks and feels</h3><p>A tactile radio face: dial, needle, LCD, chunky preset tiles, a knurled tuner knob. Press play, scan stations, jump topics.</p></article><article class="spine-beat"><span class="beat-n">08 · Did anyone use it</span><h3>Did anyone use it</h3><p>People use it and tell me where it breaks. WhatsApp's in app browser broke it once. Fixed.</p></article><article class="spine-beat"><span class="beat-n">09 · Where it stands</span><h3>Where it stands</h3><p>Live at podcast-radio.vercel.app. Creators are credited, audio streams from them. I claim no listener numbers, I just know people press play.</p><span class="honest">Evidence: anecdotal</span></article><article class="spine-beat"><span class="beat-n">10 · What I learned</span><h3>What I learned</h3><p>Taste is the product. The weighting and the chapter hop matter more than a huge catalogue.</p></article></div></div></section>
-<section class="chapter"><div class="wrap">
-<h2 class="ch-title">How it works</h2>
-<p class="ch-lead">No choosing from hundreds of subscriptions. The curation is the product. The radio does the rest.</p>
-<div class="steps">
-<div class="step"><span class="n">01 · Curated</span><h3>27 shows, my taste</h3><p>Long form conversations I actually listen to. Favourites are weighted heavier, so they come up more often.</p></div>
-<div class="step"><span class="n">02 · Chapter hop</span><h3>Land on a fresh topic</h3><p>Each episode starts at a chapter or topic boundary, not at minute zero and not mid sentence.</p></div>
-<div class="step"><span class="n">03 · Tactile</span><h3>A radio, not a list</h3><p>Dial, needle, LCD, chunky preset tiles, a knurled tuner knob. Chassis finishes shuffle. Every control has press travel.</p></div>
-<div class="step"><span class="n">04 · Honest</span><h3>Creators keep the credit</h3><p>Audio streams direct from the publishers. Nothing is rehosted. The shows and their makers are named in the app.</p></div>
-</div>
-</div></section>
-<section class="chapter"><div class="wrap">
-<h2 class="ch-title">Why a radio</h2>
-<p class="body-txt">A list of links is homework. A radio is simpler: one button, and you are inside a conversation worth hearing. The weighting matters. Pick the show first, by taste, then the episode, so the biggest library does not drown the favourites.</p>
-<p class="body-txt">It is built for a phone: one screen, no scrolling, audio only, playing in the background after you swipe home. Lock screen controls work. If a friend opens it inside WhatsApp, it tells them to open it in Safari instead of failing quietly.</p>
-</div></section>
-<section class="outro"><div class="wrap">
-<h2>Press play.</h2>
-<p>27 shows, curated by hand. Original creators credited, audio streamed from them.</p>
-<a class="btn on-dark primary" href="https://podcast-radio.vercel.app" target="_blank" rel="noopener">Open Podcast Radio</a>
-<a class="back" href="index.html#projects">Back to the projects</a>
-</div></section>
-<script src="casenav.js"></script>
-<script defer src="/_vercel/insights/script.js"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Podcast Radio · Janmesh Jha</title><meta name="description" content="Press play. Land on a fresh topic.">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..650;1,9..144,400..650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css"></head><body><div class="wrap">
+<nav><a class="brand" href="index.html">JANMESH JHA</a><a class="mono" href="index.html#projects">← All work</a></nav>
+<header class="hero"><p class="mono eyebrow">Curated radio · Live</p><h1>Podcast<span class="thin">Radio</span></h1>
+<p class="outcome">Press play. Land on a fresh topic.</p><div class="meta mono"><span>Role <b>Curation + build</b></span><span>Shows <b>27</b></span><span>Rule <b>Audio only</b></span></div>
+<div class="cta"><a class="btn solid" href="https://podcast-radio.vercel.app" target=_blank rel=noopener>Open Podcast Radio ↗</a></div><div class="flow"><div class="chip"><b>Press play</b></div><span class="arr">→</span><div class="chip"><b>Random episode</b></div><span class="arr">→</span><div class="chip"><b>Fresh topic</b><span>mid-conversation</span></div></div></header>
+<section class="proof"><div><strong>27</strong><span>shows on the dial</span></div><div><strong>1,000+</strong><span>episodes</span></div><div><strong>3×</strong><span>weight for favourites</span></div></section><section class="beat reveal"><div class="txt"><p class="mono num">01 · Problem</p><h2>Choice kills listening</h2><p>A list of 1,000 episodes is a chore. Radio just plays.</p></div><div><div class="bigq"><p>Taste on a dial.</p></div></div></section><section class="beat flip reveal"><div class="txt"><p class="mono num">02 · Decision</p><h2>Jump to the topic</h2><p>Every station change lands on a random chapter, not an intro.</p></div><div><div class="flow"><div class="chip"><b>Tune</b><span>pick a station</span></div><span class="arr">→</span><div class="chip"><b>Jump</b><span>random chapter</span></div><span class="arr">→</span><div class="chip"><b>Listen</b><span>no decisions</span></div></div></div></section><section class="beat reveal"><div class="txt"><p class="mono num">03 · Result</p><h2>Curation you can hear</h2><p>My taste, weighted to favourites. Creators credited, audio from publishers.</p></div><div><div class="bars"><div class="row"><div class="lab"><span>Favourites</span><span>3× weight</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div><div class="row"><div class="lab"><span>Catalogue</span><span>27 shows</span></div><div class="track"><div class="fill" style="width:85%"></div></div></div><div class="row"><div class="lab"><span>Decisions needed</span><span>near zero</span></div><div class="track"><div class="fill" style="width:5%"></div></div></div></div></div></section>
+<section class="reflect reveal"><p>Curation is product design with opinions.</p></section>
+<footer><a class="mono" href="index.html#projects">← All work</a><a class="nextcase" href="gtm.html">Next: GTM Analytics Copilot →</a></footer>
+</div><script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))</script></body></html>

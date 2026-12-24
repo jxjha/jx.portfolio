@@ -1,472 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>Expectation Exchange Model · Master's Thesis · Janmesh Jha</title>
-<meta name="description" content="A Master's thesis at Bosch Rexroth diagnosing how HQ and 80+ country units miscommunicate, and a formal model to fix it. Grade 1.3.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#5A201D">
-<meta property="og:type" content="article">
-<meta property="og:site_name" content="Janmesh Jha">
-<meta property="og:title" content="Expectation Exchange Model · Master's Thesis">
-<meta property="og:description" content="21 process gaps, a mixed-methods diagnosis, and a formal collaboration model between HQ and country units. Grade 1.3.">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-<style>
-:root{--bone:#F1E8D8;--bone-2:#E9DDC8;--card:#F6EFE2;--ink:#1E1411;--oxblood:#5A201D;--oxblood-2:#4A1815;--sienna:#C25A2E;--sienna-2:#D9713F;--gold:#C79A3E;--muted:#8A7A66;--line:rgba(30,20,17,.14)}
-*{margin:0;padding:0;box-sizing:border-box}
-html{-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
-body{background:var(--bone);color:var(--ink);font-family:'Archivo',sans-serif;overflow-x:hidden;cursor:none}
-::selection{background:var(--sienna);color:var(--bone)}
-a{color:inherit;text-decoration:none}
-.mono{font-family:'Space Mono',monospace}
-.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 clamp(20px,5vw,64px)}
-.label{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--sienna)}
-.reveal{opacity:0;transform:translateY(36px)}
-
-.cursor{position:fixed;top:0;left:0;width:12px;height:12px;border-radius:50%;background:var(--sienna);pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:multiply}
-.cursor-ring{position:fixed;top:0;left:0;width:40px;height:40px;border:1px solid var(--oxblood);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s}
-.hovering .cursor{width:0;height:0}.hovering .cursor-ring{width:62px;height:62px;background:rgba(194,90,46,.12)}
-@media(hover:none){body{cursor:auto}.cursor,.cursor-ring{display:none}}
-
-.bar{position:fixed;top:0;left:0;width:100%;z-index:400;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,5vw,64px);mix-blend-mode:difference;color:#fff;pointer-events:none}
-.bar .back,.bar .id,.bar .mono{pointer-events:auto}
-.bar a.back{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;position:relative;z-index:5;padding:8px 12px;margin:-8px -12px}
-.bar .id{font-family:'Anton',sans-serif;font-size:20px}
-.progress{position:fixed;top:0;left:0;height:3px;background:var(--sienna);width:0;z-index:401}
-
-.rhero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:80px 0}
-.rhero .kick{display:flex;gap:14px;align-items:center;margin-bottom:22px}
-.rhero .kick .dot{width:8px;height:8px;border-radius:50%;background:var(--sienna)}
-.rhero h1{font-family:'Anton',sans-serif;font-size:clamp(40px,9vw,140px);line-height:.84;text-transform:uppercase;letter-spacing:-.02em}
-.rhero h1 .o{color:transparent;-webkit-text-stroke:2px var(--ink)}
-.rhero .tag{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(18px,2.4vw,30px);margin-top:24px;max-width:680px;line-height:1.4}
-.hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
-.hero-badges .b{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;padding:9px 14px;border:1px solid var(--line);border-radius:100px;background:var(--card)}
-.hero-badges .b.grade{background:var(--oxblood);color:var(--bone);border-color:var(--oxblood);font-weight:700}
-.meta-row{display:flex;flex-wrap:wrap;gap:28px;margin-top:34px}
-.meta-row div{font-family:'Space Mono',monospace;font-size:12px}
-.meta-row span{display:block;color:var(--sienna);margin-bottom:6px;font-size:10px;letter-spacing:.16em}
-.title-plaque{margin-top:34px;max-width:760px;border:1px solid var(--line);border-left:3px solid var(--oxblood);border-radius:12px;background:var(--card);padding:18px 22px}
-.title-plaque .h{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--sienna);margin-bottom:8px}
-.title-plaque p{font-family:'Fraunces',serif;font-size:clamp(15px,1.7vw,18px);line-height:1.5;color:#3a2a20}
-
-.chapter{padding:clamp(90px,13vh,170px) 0;border-top:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
-.ch-head{display:flex;align-items:baseline;gap:20px;margin-bottom:18px}
-.ch-num{font-family:'Anton',sans-serif;font-size:clamp(40px,7vw,90px);color:var(--sienna);opacity:.28;line-height:.8}
-.ch-title{font-family:'Anton',sans-serif;font-size:clamp(28px,5vw,64px);text-transform:uppercase;line-height:.9}
-.ch-lead{font-family:'Fraunces',serif;font-size:clamp(18px,2.1vw,25px);line-height:1.55;max-width:760px;margin:22px 0 32px;color:#3a2a20}
-.body-txt{font-size:16px;line-height:1.75;max-width:700px;color:#4a3b30}.body-txt+.body-txt{margin-top:14px}
-.body-txt b{color:var(--oxblood)}
-
-/* problem, pressure diagram + fact cards */
-.pressure-wrap{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:20px;align-items:center}
-@media(max-width:860px){.pressure-wrap{grid-template-columns:1fr}}
-.pressure svg{width:100%;height:auto;display:block}
-.chip-cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.chip .h{font-family:'Space Mono',monospace;font-size:10px;color:var(--sienna);letter-spacing:.1em;text-transform:uppercase}
-.chip h4{font-family:'Fraunces',serif;font-size:17px;margin:8px 0 6px;line-height:1.15}
-.chip p{font-size:13px;line-height:1.5;color:#4a3b30}
-
-/* research approach, method cards */
-.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
-.mth{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.mth:hover{transform:translateY(-4px)}
-.mth .step{position:absolute;right:16px;top:14px;font-family:'Anton',sans-serif;font-size:34px;color:var(--sienna);opacity:.32;line-height:.8}
-.mth h4{font-family:'Fraunces',serif;font-size:20px;margin-bottom:8px}
-.mth .n{font-family:'Space Mono',monospace;font-size:10px;color:var(--sienna);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
-.mth p{font-size:13.5px;line-height:1.55;color:#4a3b30}
-.mth ul{list-style:none;margin-top:10px}
-.mth li{font-size:12.5px;line-height:1.55;color:#4a3b30;padding:4px 0;border-top:1px dashed var(--line)}
-@media(max-width:860px){.method-grid{grid-template-columns:1fr}}
-
-/* 21 gaps, interactive category tabs + gap grid */
-.gaps-wrap{margin-top:14px}
-.gaps-stat{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--oxblood);color:var(--bone);border-radius:18px;padding:26px 30px;margin-bottom:22px}
-.gaps-stat .big{font-family:'Anton',sans-serif;font-size:clamp(64px,10vw,110px);line-height:.85;color:var(--bone)}
-.gaps-stat .lbl{font-family:'Space Mono',monospace;font-size:11px;color:var(--sienna-2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
-.gaps-stat p{font-family:'Fraunces',serif;font-size:clamp(15px,1.7vw,18px);line-height:1.4;color:rgba(241,232,216,.85);font-style:italic}
-.gap-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.gap-cat{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--sienna);border-radius:14px;padding:22px;cursor:none;transition:background .3s,transform .3s;text-align:left;color:inherit;font:inherit}
-.gap-cat:hover,.gap-cat.on{background:var(--bone-2);transform:translateY(-3px)}
-.gap-cat .h{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--sienna);margin-bottom:8px}
-.gap-cat h5{font-family:'Fraunces',serif;font-size:17px;line-height:1.2;margin-bottom:6px}
-.gap-cat p{font-size:12.5px;line-height:1.5;color:#4a3b30}
-@media(max-width:860px){.gap-cats{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.gap-cats{grid-template-columns:1fr}}
-.gap-note{font-family:'Space Mono',monospace;font-size:11px;color:var(--muted);margin-top:14px;text-align:right}
-
-/* the model, HQ ↔ Country loop */
-.model{background:var(--ink);color:var(--bone);border-radius:22px;padding:clamp(24px,4vw,44px);margin-top:14px}
-.model .lbl{color:var(--sienna-2);font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
-.model h3{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(22px,3vw,34px);margin:8px 0 24px}
-.loop{position:relative}
-.loop svg{width:100%;max-width:920px;margin:0 auto;display:block;height:auto}
-.flow{cursor:none;transition:opacity .3s}
-.flow:hover text,.flow.sel text{fill:var(--sienna-2)}
-.flow:hover path,.flow.sel path{stroke:var(--sienna-2);stroke-width:2.5}
-.flow-panel{margin-top:24px;background:rgba(241,232,216,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px;min-height:150px}
-.flow-panel .fk{font-family:'Space Mono',monospace;font-size:11px;color:var(--sienna-2);letter-spacing:.1em;text-transform:uppercase}
-.flow-panel h4{font-family:'Fraunces',serif;font-size:22px;margin:6px 0 10px}
-.flow-panel p{font-size:14px;line-height:1.65;color:rgba(241,232,216,.82)}
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:24px}
-.pillar{background:rgba(241,232,216,.06);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:16px}
-.pillar .lbl{font-size:9px;letter-spacing:.14em;color:rgba(241,232,216,.55);text-transform:uppercase;font-family:'Space Mono',monospace;margin-bottom:6px}
-.pillar h5{font-family:'Fraunces',serif;font-size:17px;line-height:1.15}
-.pillar p{font-size:12.5px;line-height:1.5;color:rgba(241,232,216,.72);margin-top:6px}
-@media(max-width:820px){.pillars{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.pillars{grid-template-columns:1fr}}
-
-/* implementation, phased plan */
-.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px;position:relative}
-.phases::before{content:'';position:absolute;left:12%;right:12%;top:40px;height:2px;background:linear-gradient(90deg,var(--line),var(--sienna),var(--line));z-index:1}
-.phase{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;z-index:2}
-.phase .dot{width:16px;height:16px;border-radius:50%;background:var(--sienna);border:3px solid var(--bone);margin-bottom:14px}
-.phase .n{font-family:'Space Mono',monospace;font-size:10px;color:var(--sienna);letter-spacing:.1em;text-transform:uppercase}
-.phase h4{font-family:'Fraunces',serif;font-size:20px;margin:8px 0 10px}
-.phase p{font-size:13px;line-height:1.55;color:#4a3b30}
-@media(max-width:820px){.phases{grid-template-columns:1fr;gap:16px}.phases::before{display:none}}
-
-/* outcomes */
-.outcomes{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
-.outc{background:var(--oxblood);color:var(--bone);border-radius:16px;padding:22px}
-.outc .big{font-family:'Anton',sans-serif;font-size:clamp(32px,5vw,50px);line-height:.9;color:var(--bone)}
-.outc .lbl{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.1em;color:var(--sienna-2);text-transform:uppercase;margin-top:10px;line-height:1.5}
-@media(max-width:820px){.outcomes{grid-template-columns:1fr 1fr}}
-
-.outro{background:var(--ink);color:var(--bone);text-align:center;padding:clamp(90px,15vh,170px) 0}
-.outro h2{font-family:'Anton',sans-serif;font-size:clamp(38px,7vw,96px);text-transform:uppercase;line-height:.9}
-.outro p{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(17px,2.2vw,24px);opacity:.8;max-width:640px;margin:24px auto 40px;line-height:1.5}
-.outro a{display:inline-flex;gap:10px;align-items:center;font-family:'Space Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--bone);border-radius:100px;padding:16px 28px;transition:.3s}
-.outro a:hover{background:var(--bone);color:var(--ink)}
-</style>
-<link rel="stylesheet" href="paper.css">
-<link rel="stylesheet" href="system.css">
-<style>
-/* phone fixes: full width outro, heading rhythm, readable diagrams */
-.diagram-hint{display:none;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sienna);margin:0 0 10px}
-.model .diagram-hint{color:var(--sienna-2)}
-@media(max-width:640px){
-  .bar{padding:14px 16px}
-  .bar .id{font-size:17px;white-space:nowrap}
-  .bar .mono{display:none}
-  .rhero{min-height:auto;padding:calc(104px + env(safe-area-inset-top,0px)) 0 64px}
-  .rhero .kick{flex-wrap:wrap;gap:8px 10px;align-items:flex-start}
-  .rhero .kick .dot{flex:0 0 auto;margin-top:5px}
-  .rhero .kick .mono{font-size:10.5px!important;letter-spacing:.12em!important;line-height:1.7;min-width:0}
-  .rhero h1{font-size:clamp(36px,11vw,52px);line-height:.98;letter-spacing:-.01em}
-  .ch-title{line-height:1.02}
-  .ch-head{flex-wrap:wrap;gap:8px 14px}
-  .hero-badges .b{max-width:100%}
-  .meta-row{gap:18px 22px}
-  .meta-row div{flex:1 1 38%;min-width:0;overflow-wrap:break-word}
-  .diagram-hint{display:block}
-  .pressure{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .pressure svg{min-width:460px}
-  .gaps-stat{width:100%;grid-template-columns:auto minmax(0,1fr);padding:22px;gap:16px}
-  .gaps-stat .big{font-size:52px}
-  .gap-note{text-align:left;line-height:1.6}
-  .model{width:100%;padding:22px 18px}
-  .loop{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .loop svg{min-width:760px;max-width:none}
-  .flow-panel{padding:18px;min-height:0}
-  .outcomes{gap:10px}
-  .outc{padding:18px}
-  .outro{width:100%;max-width:none;margin-left:0;margin-right:0}
-  .outro .wrap{width:100%;max-width:none}
-  .outro a{max-width:100%;justify-content:center;text-align:center;line-height:1.5}
-  .spine-grid{grid-template-columns:minmax(0,1fr)}
-}
-@media(max-width:520px){
-  .chip-cards{grid-template-columns:1fr}
-}
-</style>
-</head>
-<body>
-<a class="skip-link" href="#main">Skip to content</a>
-<div class="cursor"></div><div class="cursor-ring"></div>
-<div class="progress" id="progress"></div>
-<div class="bar"><a href="index.html" class="back" data-hov>← Back</a><span class="id">Thesis</span><span class="mono" style="font-size:11px;letter-spacing:.14em">M.ENG. · GRADE 1.3</span></div>
-
-<header id="main" class="rhero">
-  <div class="wrap">
-    <div class="kick reveal"><span class="dot"></span><span class="mono" style="font-size:12px;letter-spacing:.22em">MASTER'S THESIS · BOSCH REXROTH × HOCHSCHULE HARZ</span></div>
-    <h1 class="reveal">EXPECTATION<br><span class="o">EXCHANGE</span></h1>
-    <p class="tag reveal">How HQ and 80+ country units actually talk to each other, and why they mostly don't.</p>
-    <div class="hero-badges reveal">
-      <span class="b grade">◆ Grade 1.3 · very good</span>
-      <span class="b">6 months · Sep 2024 – Feb 2025</span>
-      <span class="b">Mixed-methods research</span>
-      <span class="b">Adopted by SDM leadership</span>
-    </div>
-    <div class="meta-row reveal">
-      <div><span>ROLE</span>Sole researcher · design & delivery</div>
-      <div><span>ORG</span>Bosch Rexroth AG (SDM, Ulm) · Hochschule Harz</div>
-      <div><span>SUPERVISORS</span>Prof. Dr. Kerstin Schneider · Edgar Koepplin (Director, SDM)</div>
-      <div><span>OUTPUT</span>Diagnosis · Model · Implementation Roadmap</div>
-    </div>
-    <div class="title-plaque reveal">
-      <div class="h">◆ Full academic title</div>
-      <p>Development of an International Collaboration Platform Between Headquarter and Country Units on Expectation Exchange Model in B2B.</p>
-    </div>
-  </div>
-</header>
-<!-- case-study spine: same ten beats on every case page -->
-<section class="case-spine" aria-label="Case study summary">
-<div class="wrap">
-<span class="sys-eyebrow">The case, in ten beats</span>
-<h2>Short version first. Detail below.</h2>
-<p class="spine-note">Context, problem, users, discovery, constraints, strategy, design, validation, outcome, learnings. Same structure on every case study. Outcome labels say what kind of evidence backs the claim.</p>
-<div class="spine-grid"><article class="spine-beat"><span class="beat-n">01 · Context and role</span><h3>Context and role</h3><p>Master's thesis, Bosch Rexroth SDM in Ulm with Hochschule Harz, Sep 2024 to Feb 2025. Sole researcher. Grade 1.3.</p></article><article class="spine-beat"><span class="beat-n">02 · Problem, with evidence</span><h3>Problem, with evidence</h3><p>HQ sets strategy and 80 plus country units execute it. The communication layer between them was structurally undefined.</p></article><article class="spine-beat"><span class="beat-n">03 · Users and the job to be done</span><h3>Users and the job to be done</h3><p>HQ teams and country sales units. The job on both sides: know what the other needs, and what it can realistically deliver.</p></article><article class="spine-beat"><span class="beat-n">04 · Discovery</span><h3>Discovery</h3><p>Mixed methods: a survey, then strategic interviews, then gap analysis. Duplicated requests and unmet expectations showed up on both sides.</p></article><article class="spine-beat"><span class="beat-n">05 · Constraints</span><h3>Constraints</h3><p>Six months, one researcher, a live organisation. Findings had to land with leadership, not just examiners.</p></article><article class="spine-beat"><span class="beat-n">06 · Strategy and trade offs</span><h3>Strategy and trade offs</h3><p>Name the gaps precisely, then design the exchange. 21 discrete process gaps, grouped by category, became the design brief.</p></article><article class="spine-beat"><span class="beat-n">07 · Design and iterations</span><h3>Design and iterations</h3><p>The Expectation Exchange model and an implementation roadmap, built from the gap analysis rather than from theory alone.</p></article><article class="spine-beat"><span class="beat-n">08 · Validation</span><h3>Validation</h3><p>Supervisor assessment and adoption by SDM leadership. The model was taken up by the team it was designed for.</p></article><article class="spine-beat"><span class="beat-n">09 · Outcome and impact</span><h3>Outcome and impact</h3><p>Grade 1.3, 21 gaps named and categorised, a collaboration model and roadmap adopted by SDM leadership.</p><span class="honest">Evidence: measured</span></article><article class="spine-beat"><span class="beat-n">10 · Learnings and roadmap</span><h3>Learnings and roadmap</h3><p>Research inside a large organisation is a product job: evidence, then a decision someone owns.</p></article></div>
-</div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Expectation Exchange Model · Janmesh Jha</title><meta name="description" content="How HQ and 80+ countries stop talking past each other.">
+<link rel="icon" href="favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..650;1,9..144,400..650&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css"><style>
+.model{background:var(--ink);color:var(--bone);border-radius:18px;padding:clamp(24px,4vw,48px);margin:clamp(8px,2vh,20px) 0}
+.model .lbl{color:#E2703A}.model h2{color:var(--bone);max-width:18ch}
+.model .loop{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:8px}
+.model svg{width:100%;min-width:680px;height:auto;display:block}
+.model .xflow{cursor:pointer;transition:opacity .3s}
+.model .xflow path{stroke-dasharray:6 7;animation:dash 1.6s linear infinite}
+.model .xflow.rev path{animation-direction:reverse}
+.model .xflow.sel text{fill:#E2703A}
+.model .xflow.sel path{stroke:#E2703A;stroke-width:3}
+@keyframes dash{to{stroke-dashoffset:-26}}
+.flow-panel{margin-top:18px;border:1px solid rgba(241,232,216,.18);border-radius:14px;padding:20px 22px;min-height:118px}
+.flow-panel .fk{font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#E2703A}
+.flow-panel h3{font-family:Fraunces,serif;font-weight:540;font-size:26px;margin:6px 0 6px}
+.flow-panel p{color:rgba(241,232,216,.82);font-size:15.5px;line-height:1.6;max-width:62ch}
+@media(prefers-reduced-motion:reduce){.model .xflow path{animation:none}}
+</style></head><body><div class="wrap">
+<nav><a class="brand" href="index.html">JANMESH JHA</a><a class="mono" href="index.html#projects">← All work</a></nav>
+<header class="hero"><p class="mono eyebrow">Master's thesis · Bosch Rexroth · Grade 1.3</p><h1>Expectation<span class="thin">Exchange</span></h1>
+<p class="outcome">How HQ and 80+ countries stop talking past each other.</p><div class="meta mono"><span>Role <b>Thesis researcher</b></span><span>Company <b>Bosch Rexroth</b></span><span>Grade <b>1.3</b></span></div>
+<div class="flow"><div class="chip"><b>HQ</b><span>sends expectations</span></div><span class="arr">→</span><div class="chip"><b>80+ units</b><span>hear something else</span></div><span class="arr">→</span><div class="chip"><b>Model</b><span>closes the gap</span></div></div></header>
+<section class="proof"><div><strong>21</strong><span>process gaps found</span></div><div><strong>80+</strong><span>country units</span></div><div><strong>1.3</strong><span>thesis grade</span></div></section><section class="beat reveal"><div class="txt"><p class="mono num">01 · Problem</p><h2>Miscommunication at scale</h2><p>Headquarters and country units meant different things by the same words.</p></div><div><div class="bigq"><p>Same words. Different meanings.</p></div></div></section><section class="beat flip reveal"><div class="txt"><p class="mono num">02 · Decision</p><h2>Diagnose before prescribing</h2><p>Mapped the real process across markets, then built a formal exchange model.</p></div><div><div class="flow"><div class="chip"><b>Listen</b><span>stakeholder interviews</span></div><span class="arr">→</span><div class="chip"><b>Map</b><span>21 gaps</span></div><span class="arr">→</span><div class="chip"><b>Model</b><span>one shared language</span></div></div></div></section><section class="model reveal" aria-label="Interactive Expectation Exchange model">
+<p class="mono lbl">Interactive · Expectation Exchange Model</p>
+<h2>Four flows. One cadence.</h2>
+<div class="loop" tabindex="0" role="region" aria-label="Expectation Exchange model diagram. Hover or tap a flow to read it.">
+<svg viewBox="0 0 920 380" xmlns="http://www.w3.org/2000/svg" font-family="Inter,sans-serif">
+<g><rect x="30" y="130" width="200" height="120" rx="14" fill="#5A201D" stroke="#C25A2E" stroke-width="1.5"/>
+<text x="130" y="182" text-anchor="middle" font-family="Fraunces,serif" font-size="34" fill="#F1E8D8">HQ</text>
+<text x="130" y="208" text-anchor="middle" font-size="10" letter-spacing="1" fill="rgba(241,232,216,.72)">STRATEGY · CAPABILITIES</text>
+<text x="130" y="228" text-anchor="middle" font-size="10" letter-spacing="1" fill="rgba(241,232,216,.72)">CONSTRAINTS</text></g>
+<g><rect x="690" y="130" width="200" height="120" rx="14" fill="#F1E8D8" stroke="#C25A2E" stroke-width="1.5"/>
+<text x="790" y="182" text-anchor="middle" font-family="Fraunces,serif" font-size="28" fill="#1E1411">Country</text>
+<text x="790" y="208" text-anchor="middle" font-size="10" letter-spacing="1" fill="#8A7A66">EXECUTION · NEEDS</text>
+<text x="790" y="228" text-anchor="middle" font-size="10" letter-spacing="1" fill="#8A7A66">LOCAL CONTEXT</text></g>
+<g class="xflow" data-i="0"><path d="M235 152 C 380 90, 540 90, 685 152" stroke="#E2703A" stroke-width="2" fill="none" marker-end="url(#arrH2C)"/><text x="460" y="80" text-anchor="middle" fill="rgba(241,232,216,.88)" font-size="12" letter-spacing="1">01 · CAPABILITIES →</text></g>
+<g class="xflow" data-i="1"><path d="M235 194 C 380 176, 540 176, 685 194" stroke="#E2703A" stroke-width="2" fill="none" marker-end="url(#arrH2C)"/><text x="460" y="168" text-anchor="middle" fill="rgba(241,232,216,.88)" font-size="12" letter-spacing="1">02 · CONSTRAINTS →</text></g>
+<g class="xflow rev" data-i="2"><path d="M685 230 C 540 246, 380 246, 235 230" stroke="#C25A2E" stroke-width="2" fill="none" marker-end="url(#arrC2H)"/><text x="460" y="272" text-anchor="middle" fill="rgba(241,232,216,.88)" font-size="12" letter-spacing="1">03 · NEEDS ←</text></g>
+<g class="xflow rev" data-i="3"><path d="M685 264 C 540 320, 380 320, 235 264" stroke="#C25A2E" stroke-width="2" fill="none" marker-end="url(#arrC2H)"/><text x="460" y="342" text-anchor="middle" fill="rgba(241,232,216,.88)" font-size="12" letter-spacing="1">04 · FEEDBACK ←</text></g>
+<defs><marker id="arrH2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E2703A"/></marker>
+<marker id="arrC2H" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C25A2E"/></marker></defs>
+</svg></div>
+<div class="flow-panel" id="flowPanel"><div class="fk" id="fk">Hover or tap a flow</div><h3 id="fh">Every flow is a formal loop</h3><p id="fp">Each flow has an owner, a cadence, a template and a KPI. Not a picture. A rhythm an organisation can run.</p></div>
 </section>
-
-
-<!-- 01 THE PROBLEM -->
-<section class="chapter">
-  <div class="wrap">
-    <div class="ch-head"><span class="ch-num">01</span><h2 class="ch-title">The problem</h2></div>
-    <p class="ch-lead reveal">A global company runs on trust between two levels: an HQ that sets strategy and country units that execute it. When that breaks down quietly, everyone still shows up. They just work past each other.</p>
-    <p class="diagram-hint">Swipe sideways to read the diagram &rarr;</p>
-    <div class="pressure-wrap">
-      <div class="pressure reveal" tabindex="0" role="region" aria-label="Diagram of HQ and country units. Scroll sideways to read it.">
-        <svg viewBox="0 0 460 320" xmlns="http://www.w3.org/2000/svg" font-family="'Space Mono', monospace">
-          <defs>
-            <linearGradient id="gapg" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#5A201D"/><stop offset="100%" stop-color="#C25A2E"/>
-            </linearGradient>
-          </defs>
-          <!-- HQ block -->
-          <rect x="30" y="60" width="150" height="80" rx="10" fill="#5A201D"/>
-          <text x="105" y="94" text-anchor="middle" font-family="Anton, sans-serif" font-size="22" fill="#F1E8D8">HQ</text>
-          <text x="105" y="118" text-anchor="middle" font-size="10" fill="rgba(241,232,216,.7)" letter-spacing="0.5">SETS STRATEGY</text>
-          <!-- Country units -->
-          <rect x="280" y="20" width="150" height="46" rx="8" fill="#F6EFE2" stroke="#d8c9b0"/>
-          <text x="355" y="49" text-anchor="middle" font-size="12" fill="#1E1411">Country A</text>
-          <rect x="280" y="80" width="150" height="46" rx="8" fill="#F6EFE2" stroke="#d8c9b0"/>
-          <text x="355" y="109" text-anchor="middle" font-size="12" fill="#1E1411">Country B</text>
-          <rect x="280" y="140" width="150" height="46" rx="8" fill="#F6EFE2" stroke="#d8c9b0"/>
-          <text x="355" y="169" text-anchor="middle" font-size="12" fill="#1E1411">Country C</text>
-          <text x="355" y="212" text-anchor="middle" font-size="10" fill="#8A7A66" letter-spacing="1">…AND 80 MORE</text>
-          <!-- Broken arrows -->
-          <g stroke="url(#gapg)" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-dasharray="7 6">
-            <path d="M180 88 C 220 60, 250 44, 280 44"/>
-            <path d="M180 100 C 220 100, 250 104, 280 104"/>
-            <path d="M180 112 C 220 140, 250 162, 280 164"/>
-          </g>
-          <!-- Frictions -->
-          <g font-size="10" fill="#5A201D" font-style="italic">
-            <text x="230" y="252">◆ duplicated requests</text>
-            <text x="230" y="270">◆ unmet expectations</text>
-            <text x="230" y="288">◆ inconsistent product knowledge</text>
-            <text x="230" y="306">◆ HQ ↔ local disconnect</text>
-          </g>
-          <text x="30" y="200" font-size="10" fill="#8A7A66" letter-spacing="1">THE COMMUNICATION LAYER</text>
-          <text x="30" y="216" font-size="14" font-family="Fraunces, serif" font-style="italic" fill="#5A201D">was structurally undefined.</text>
-        </svg>
-      </div>
-      <div class="chip-cards">
-        <div class="chip reveal"><div class="h">Symptom 01</div><h4>Duplicated requests</h4><p>Country units asked HQ for the same things through different channels because no one owned the loop.</p></div>
-        <div class="chip reveal"><div class="h">Symptom 02</div><h4>Unmet expectations</h4><p>HQ didn't know what countries actually needed. Countries didn't know what HQ could realistically deliver.</p></div>
-        <div class="chip reveal"><div class="h">Symptom 03</div><h4>Inconsistent knowledge</h4><p>Product understanding drifted region by region because knowledge transfer had no shared cadence.</p></div>
-        <div class="chip reveal"><div class="h">Symptom 04</div><h4>Growing disconnect</h4><p>Central strategy and local execution stopped feeling like the same organisation to the people inside it.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 02 RESEARCH APPROACH -->
-<section class="chapter">
-  <div class="wrap">
-    <div class="ch-head"><span class="ch-num">02</span><h2 class="ch-title">Research approach</h2></div>
-    <p class="ch-lead reveal">A mixed-methods design, quantitative to <em>map</em>, qualitative to <em>understand</em>, analytical to <em>diagnose</em>. Each method chosen to answer a question the previous one couldn't.</p>
-    <div class="method-grid">
-      <div class="mth reveal">
-        <div class="step">01</div>
-        <div class="n">Method · quantitative</div>
-        <h4>Structured survey</h4>
-        <p>Distributed to country sales representatives across multiple regions to map the current state of expectation alignment.</p>
-        <ul><li>◆ Baseline metric on collaboration health</li><li>◆ Coverage across regions, not anecdotes</li><li>◆ Basis for later stratification</li></ul>
-      </div>
-      <div class="mth reveal">
-        <div class="step">02</div>
-        <div class="n">Method · qualitative</div>
-        <h4>In-depth interviews</h4>
-        <p>Country Sales Heads and Regional Directors, people at the strategic level who could name systemic issues, not just their symptoms.</p>
-        <ul><li>◆ Access secured via supervisor's network</li><li>◆ Semi-structured protocol</li><li>◆ Distinguishing structural from cultural friction</li></ul>
-      </div>
-      <div class="mth reveal">
-        <div class="step">03</div>
-        <div class="n">Method · analytical</div>
-        <h4>Root-cause analysis</h4>
-        <p>Traced every reported friction back to structural origins, where the process itself was breaking, not who was to blame for it.</p>
-        <ul><li>◆ 21 discrete process gaps surfaced</li><li>◆ Grouped by category, not by symptom</li><li>◆ Prioritised for the model design</li></ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 03 THE 21 GAPS -->
-<section class="chapter">
-  <div class="wrap">
-    <div class="ch-head"><span class="ch-num">03</span><h2 class="ch-title">21 process gaps</h2></div>
-    <p class="ch-lead reveal">The diagnosis. The single most comprehensive account of this collaboration problem the team had ever formally received, grouped into four categories that later shaped the model.</p>
-    <div class="gaps-wrap">
-      <div class="gaps-stat reveal">
-        <div class="big">21</div>
-        <div>
-          <div class="lbl">Structural gaps identified</div>
-          <p>"The most comprehensive diagnosis of this collaboration challenge the team had ever formally received." · supervisor review</p>
-        </div>
-      </div>
-      <div class="gap-cats">
-        <button class="gap-cat reveal" data-hov><div class="h">Category A</div><h5>Escalation paths</h5><p>Unclear routes for country units to raise strategic issues. Decisions stalled, or bypassed the layer that could act.</p></button>
-        <button class="gap-cat reveal" data-hov><div class="h">Category B</div><h5>Feedback loops</h5><p>Country teams had no reliable channel to feed local execution reality back into HQ's strategic planning cycle.</p></button>
-        <button class="gap-cat reveal" data-hov><div class="h">Category C</div><h5>Knowledge transfer</h5><p>Product and process knowledge moved at inconsistent cadences. Critical updates reached some regions weeks after others.</p></button>
-        <button class="gap-cat reveal" data-hov><div class="h">Category D</div><h5>Shared performance</h5><p>No shared definition of what "good collaboration" looked like, so no way to know when it was improving.</p></button>
-      </div>
-      <div class="gap-note">◆ Detailed gap list handed over to Bosch Rexroth SDM · protected under thesis confidentiality</div>
-    </div>
-  </div>
-</section>
-
-<!-- 04 THE MODEL -->
-<section class="chapter">
-  <div class="wrap">
-    <div class="ch-head"><span class="ch-num">04</span><h2 class="ch-title">The model</h2></div>
-    <p class="ch-lead reveal">A structured framework for how HQ and country units should formally exchange needs, capabilities, and constraints on a regular basis. Not a diagram: a living operating rhythm.</p>
-
-    <div class="model reveal">
-      <span class="lbl">Interactive · Expectation Exchange Model</span>
-      <h3>Four flows. One cadence. Measurable alignment.</h3>
-
-      <p class="diagram-hint">Swipe sideways to read the model &rarr;</p>
-      <div class="loop" tabindex="0" role="region" aria-label="Expectation Exchange model diagram. Scroll sideways to read all four flows.">
-        <svg viewBox="0 0 920 380" xmlns="http://www.w3.org/2000/svg" font-family="'Space Mono', monospace">
-          <!-- HQ node -->
-          <g>
-            <rect x="30" y="130" width="200" height="120" rx="14" fill="#5A201D" stroke="#C25A2E" stroke-width="1.5"/>
-            <text x="130" y="176" text-anchor="middle" font-family="Anton, sans-serif" font-size="30" fill="#F1E8D8">HQ</text>
-            <text x="130" y="200" text-anchor="middle" font-size="10" fill="rgba(241,232,216,.7)">STRATEGY · CAPABILITIES</text>
-            <text x="130" y="222" text-anchor="middle" font-size="10" fill="rgba(241,232,216,.7)">CONSTRAINTS</text>
-          </g>
-          <!-- Country node -->
-          <g>
-            <rect x="690" y="130" width="200" height="120" rx="14" fill="#F1E8D8" stroke="#C25A2E" stroke-width="1.5"/>
-            <text x="790" y="176" text-anchor="middle" font-family="Anton, sans-serif" font-size="26" fill="#1E1411">COUNTRY</text>
-            <text x="790" y="200" text-anchor="middle" font-size="10" fill="#8A7A66">EXECUTION · NEEDS</text>
-            <text x="790" y="222" text-anchor="middle" font-size="10" fill="#8A7A66">LOCAL CONTEXT</text>
-          </g>
-
-          <!-- Flow arrows (labelled) -->
-          <g class="flow" data-i="0"><path data-flow data-flow-color="#E8A06A" data-flow-r="4.5" d="M235 152 C 380 90, 540 90, 685 152" stroke="#E2703A" stroke-width="2" fill="none" marker-end="url(#arrH2C)"/><text x="460" y="80" text-anchor="middle" fill="rgba(241,232,216,.85)" font-size="12" letter-spacing="1">01 · CAPABILITIES  →</text></g>
-          <g class="flow" data-i="1"><path data-flow data-flow-color="#E8A06A" data-flow-r="4.5" d="M235 194 C 380 176, 540 176, 685 194" stroke="#E2703A" stroke-width="2" fill="none" marker-end="url(#arrH2C)"/><text x="460" y="168" text-anchor="middle" fill="rgba(241,232,216,.85)" font-size="12" letter-spacing="1">02 · CONSTRAINTS  →</text></g>
-          <g class="flow" data-i="2"><path data-flow data-flow-color="#E8A06A" data-flow-r="4.5" d="M685 230 C 540 246, 380 246, 235 230" stroke="#C25A2E" stroke-width="2" fill="none" marker-end="url(#arrC2H)"/><text x="460" y="272" text-anchor="middle" fill="rgba(241,232,216,.85)" font-size="12" letter-spacing="1">03 · NEEDS  ←</text></g>
-          <g class="flow" data-i="3"><path data-flow data-flow-color="#E8A06A" data-flow-r="4.5" d="M685 264 C 540 320, 380 320, 235 264" stroke="#C25A2E" stroke-width="2" fill="none" marker-end="url(#arrC2H)"/><text x="460" y="342" text-anchor="middle" fill="rgba(241,232,216,.85)" font-size="12" letter-spacing="1">04 · FEEDBACK  ←</text></g>
-
-          <defs>
-            <marker id="arrH2C" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#E2703A"/></marker>
-            <marker id="arrC2H" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#C25A2E"/></marker>
-          </defs>
-        </svg>
-      </div>
-
-      <div class="flow-panel" id="flowPanel">
-        <div class="fk" id="fk">◆ Hover or tap a flow</div>
-        <h4 id="fh">Every flow is a formal loop</h4>
-        <p id="fp">Each of the four flows has a defined owner, a cadence, a template, and a KPI. The model is not a picture. It's a rhythm that a real organisation can actually run.</p>
-      </div>
-
-      <div class="pillars">
-        <div class="pillar"><div class="lbl">Pillar 01</div><h5>Roles</h5><p>Named owners on both sides, no more "someone from HQ" or "the local team."</p></div>
-        <div class="pillar"><div class="lbl">Pillar 02</div><h5>Cadences</h5><p>Regular exchange windows, not ad-hoc requests. Predictable enough to plan around.</p></div>
-        <div class="pillar"><div class="lbl">Pillar 03</div><h5>Templates</h5><p>Shared structure for needs, capabilities and constraints so the signal doesn't get lost in the format.</p></div>
-        <div class="pillar"><div class="lbl">Pillar 04</div><h5>KPIs</h5><p>Measurable indicators of alignment, so improvement is visible, not vibes-based.</p></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- 05 IMPLEMENTATION -->
-<section class="chapter">
-  <div class="wrap">
-    <div class="ch-head"><span class="ch-num">05</span><h2 class="ch-title">Implementation roadmap</h2></div>
-    <p class="ch-lead reveal">The roadmap made the model usable: a phased plan of who does what, in what order, to make the exchange operational.</p>
-    <div class="phases">
-      <div class="phase reveal"><div class="dot"></div><div class="n">Phase 01</div><h4>Ground truth</h4><p>Baseline the current state with the survey data. Publish the 21 gaps as a shared reality across HQ and country leadership.</p></div>
-      <div class="phase reveal"><div class="dot"></div><div class="n">Phase 02</div><h4>Structure</h4><p>Assign named role owners on both sides. Publish the templates and the exchange cadence. Instrument the KPIs.</p></div>
-      <div class="phase reveal"><div class="dot"></div><div class="n">Phase 03</div><h4>Operate & iterate</h4><p>Run the exchange for a full quarter. Review KPI movement with SDM leadership. Tighten templates from lived use, not theory.</p></div>
-    </div>
-    <p class="body-txt reveal" style="margin-top:26px">The roadmap was stress-tested through alignment sessions with <b>Sales Heads, Product Managers, and the Sales Director</b> before being submitted, so it wasn't just academically defensible, it was <b>operationally credible</b>.</p>
-  </div>
-</section>
-
-<!-- 06 OUTCOMES -->
-<section class="chapter">
-  <div class="wrap">
-    <div class="ch-head"><span class="ch-num">06</span><h2 class="ch-title">Outcomes</h2></div>
-    <p class="ch-lead reveal">Academically strong. Organisationally trusted. The thesis didn't sit on a shelf. It turned into an ongoing conversation.</p>
-    <div class="outcomes">
-      <div class="outc reveal"><div class="big">1.3</div><div class="lbl">Final grade · very good · highest in cohort's thesis stream</div></div>
-      <div class="outc reveal"><div class="big">21</div><div class="lbl">Process gaps documented with root-cause evidence</div></div>
-      <div class="outc reveal"><div class="big">✓</div><div class="lbl">Formally acknowledged by SDM Director as relevant to ongoing change initiatives</div></div>
-      <div class="outc reveal"><div class="big">→</div><div class="lbl">Direct path to the follow-on working-student offer with the same team</div></div>
-    </div>
-    <p class="body-txt reveal" style="margin-top:30px">This is the work that best captures what I like doing: <b>reading a system, finding where it breaks, and designing a better one, rigorous enough to survive academic review, pragmatic enough to be adopted by the people who run it.</b></p>
-  </div>
-</section>
-
-<section class="outro">
-  <div class="wrap">
-    <h2>Aligned<br>by design.</h2>
-    <p>Great collaboration isn't a personality trait of the people involved. It's a property of the system they operate in. The rest is engineering.</p>
-    <a href="index.html#projects" data-hov>← Back to the projects</a>
-  </div>
-</section>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script>
-gsap.registerPlugin(ScrollTrigger);
-document.querySelectorAll('a.back').forEach(b=>b.addEventListener('click',()=>{window.location.href='index.html';}));
-
-const cur=document.querySelector('.cursor'),ring=document.querySelector('.cursor-ring');let mx=0,my=0,rx=0,ry=0;
-addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
-(function r(){rx+=(mx-rx)*0.18;ry+=(my-ry)*0.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(r);})();
-document.addEventListener('mouseover',e=>{if(e.target.closest('[data-hov]'))document.body.classList.add('hovering');});
-document.addEventListener('mouseout',e=>{if(e.target.closest('[data-hov]'))document.body.classList.remove('hovering');});
-gsap.utils.toArray('.reveal').forEach(el=>{gsap.to(el,{opacity:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 90%'}});});
-ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{document.getElementById('progress').style.width=(s.progress*100)+'%';}});
-
-/* interactive gap categories */
-const GAP_DETAILS=[
-  {h:'CATEGORY A · Escalation paths',t:'Country → HQ escalation was informal, personality-driven, and often bypassed the layer that could actually act on the request. When escalations did land, they landed in the wrong inbox, or in three inboxes at once.'},
-  {h:'CATEGORY B · Feedback loops',t:'HQ set strategy; countries executed it, but the execution reality rarely flowed back into HQ\'s next planning cycle. Local learnings stayed local. HQ kept designing for the market it imagined, not the one that existed.'},
-  {h:'CATEGORY C · Knowledge transfer',t:'Product updates, pricing changes and process shifts moved through the organisation at inconsistent cadences. Some regions got the memo in days; others weeks later. Same product, different levels of readiness.'},
-  {h:'CATEGORY D · Shared performance',t:'"Collaboration is going well" meant different things to different people. Without shared definitions and measurable indicators, there was no way to tell whether interventions were actually working.'}
-];
-const gapCats=[...document.querySelectorAll('.gap-cat')];
-function showGap(i){gapCats.forEach((c,j)=>c.classList.toggle('on',j===i));}
-gapCats.forEach((c,i)=>c.addEventListener('click',()=>showGap(i)));
-
-/* interactive flow panel, hover or tap a flow arrow */
+<section class="beat reveal"><div class="txt"><p class="mono num">03 · Result</p><h2>A roadmap, not just a thesis</h2><p>Implementation steps the company could actually run.</p></div><div><div class="bars"><div class="row"><div class="lab"><span>Diagnosis</span><span>21 gaps</span></div><div class="track"><div class="fill" style="width:100%"></div></div></div><div class="row"><div class="lab"><span>Model</span><span>formal</span></div><div class="track"><div class="fill" style="width:90%"></div></div></div><div class="row"><div class="lab"><span>Roadmap</span><span>handed over</span></div><div class="track"><div class="fill" style="width:80%"></div></div></div></div></div></section>
+<section class="reflect reveal"><p>Most process problems are translation problems.</p></section>
+<footer><a class="mono" href="index.html#projects">← All work</a><a class="nextcase" href="skate.html">Next: Hello Skate Mobility →</a></footer>
+</div><script>const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))</script><script>
 const FLOWS=[
-  {k:'FLOW 01 · HQ → COUNTRY',h:'Capabilities',p:'What HQ can realistically deliver this cycle, trainings, tools, product roadmap items, budget. Sent proactively so country teams don\'t have to guess what to ask for.'},
-  {k:'FLOW 02 · HQ → COUNTRY',h:'Constraints',p:'What HQ genuinely can\'t deliver, and why. Naming the limits early prevents unmet expectations from calcifying into resentment.'},
-  {k:'FLOW 03 · COUNTRY → HQ',h:'Needs',p:'What the country unit actually needs to hit its numbers, surfaced through a shared template so requests are comparable, prioritisable and traceable.'},
-  {k:'FLOW 04 · COUNTRY → HQ',h:'Feedback',p:'What actually happened when HQ\'s support hit the ground. The loop that closes the loop, HQ\'s next planning cycle is only as good as this data.'}
-];
-const flows=[...document.querySelectorAll('.flow')];
-function showFlow(i){flows.forEach((f,j)=>f.classList.toggle('sel',j===i));const F=FLOWS[i];document.getElementById('fk').textContent=F.k;document.getElementById('fh').textContent=F.h;document.getElementById('fp').textContent=F.p;}
-flows.forEach((f,i)=>{f.addEventListener('mouseenter',()=>showFlow(i));f.addEventListener('click',()=>showFlow(i));});
-</script>
-<script src="casenav.js"></script>
-<script defer src="/_vercel/insights/script.js"></script>
-<script src="flow.js" defer></script>
-<script src="street-return.js" defer></script>
-</body>
-</html>
+{k:'Flow 01 · HQ to Country',h:'Capabilities',p:'What HQ can deliver this cycle: training, tools, roadmap, budget. Sent proactively, so country teams do not guess what to ask for.'},
+{k:'Flow 02 · HQ to Country',h:'Constraints',p:'What HQ cannot deliver, and why. Naming limits early stops unmet expectations hardening into resentment.'},
+{k:'Flow 03 · Country to HQ',h:'Needs',p:'What the country unit needs to hit its numbers, in a shared template so requests stay comparable and traceable.'},
+{k:'Flow 04 · Country to HQ',h:'Feedback',p:'What happened when HQ support hit the ground. The next planning cycle is only as good as this data.'}];
+const xflows=[...document.querySelectorAll('.xflow')];let cur=-1,timer=null;
+function showFlow(i){cur=i;xflows.forEach((f,j)=>f.classList.toggle('sel',j===i));const F=FLOWS[i];document.getElementById('fk').textContent=F.k;document.getElementById('fh').textContent=F.h;document.getElementById('fp').textContent=F.p;}
+xflows.forEach((f,i)=>{f.addEventListener('mouseenter',()=>{stopAuto();showFlow(i)});f.addEventListener('click',()=>{stopAuto();showFlow(i)});});
+function stopAuto(){if(timer){clearInterval(timer);timer=null}}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){showFlow(0);timer=setInterval(()=>showFlow((cur+1)%4),3000);}
+</script></body></html>

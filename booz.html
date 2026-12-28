@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Booz Ride, lead generation game · Janmesh Jha</title>
+<meta name="description" content="Play the ride on your phone. Win minutes. Ride it for real. A lead generation game for a scooter rental brand.">
+<link rel="icon" href="favicon.svg">
+<style>
+:root{--bone:#f2ede3;--ink:#221111;--ox:#6e1423;--mut:#6f6259;--line:#22111122}
+*{box-sizing:border-box}body{margin:0;background:var(--bone);color:var(--ink);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55}
+a{color:var(--ox)}.wrap{max-width:1080px;margin:auto;padding:28px 22px 80px}
+nav{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.1em}nav a{color:var(--ink);text-decoration:none;font-weight:700}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--mut);font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:44px}
+h1{font-size:clamp(52px,10vw,118px);line-height:.92;letter-spacing:-.04em;margin:22px 0 14px;text-transform:uppercase}
+.lede{font-size:clamp(21px,3.4vw,34px);line-height:1.2;max-width:780px;margin:0 0 28px}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:14px}.hero img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block;aspect-ratio:1}
+.hero .stack{display:grid;gap:14px}.cap{font-size:13px;color:var(--mut);margin-top:8px}
+.proof{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:42px 0}
+.proof div{border-top:3px solid var(--ink);padding-top:14px}.proof b{font-size:clamp(28px,5vw,54px);display:block;line-height:1}.proof span{color:var(--mut)}
+section{border-top:1px solid var(--line);padding:38px 0;display:grid;grid-template-columns:260px 1fr;gap:34px}
+h2{font-size:30px;margin:0;letter-spacing:-.02em}h3{margin:22px 0 6px}p{margin:0 0 14px;max-width:680px}
+ul{margin:0;padding-left:20px;max-width:680px}li{margin:7px 0}
+.funnel{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.funnel span{border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:650}
+table{width:100%;border-collapse:collapse;max-width:680px}td{border-bottom:1px solid var(--line);padding:11px 4px}td:last-child{text-align:right;font-weight:700;color:var(--ox)}
+.note{background:#ffffff88;border:1px solid var(--line);border-radius:16px;padding:18px;max-width:680px}
+.cta{display:inline-block;background:var(--ink);color:var(--bone);text-decoration:none;padding:15px 22px;border-radius:999px;font-weight:750;margin:8px 8px 0 0}
+@media(max-width:760px){.hero,section{grid-template-columns:1fr}.proof{gap:8px}.proof b{font-size:23px}}
+</style></head><body><main class="wrap">
+<nav><a href="index.html">JANMESH JHA</a><a href="index.html#projects">All work</a></nav>
+<div class="meta"><span>Product strategy</span><span>Game design</span><span>GTM</span><span>2026</span><span>Live, demo coupons</span></div>
+<h1>Booz<br>Ride</h1>
+<p class="lede">Play the ride on your phone. Win minutes. Ride it for real.</p>
+<div class="hero"><div><img src="https://booz-game.vercel.app/demo/look/img/still_sabarmati.webp" alt="Booz Ride at Sabarmati Riverfront"><div class="cap">Sabarmati Riverfront, first playable spot.</div></div>
+<div class="stack"><img src="https://booz-game.vercel.app/demo/look/img/still_kankaria.webp" alt="Booz Ride at Kankaria Lake"><img src="https://booz-game.vercel.app/demo/look/img/still_nagoa.webp" alt="Booz Ride at Nagoa Beach"></div></div>
+<div class="proof">
+<div><b>30 + 10</b><span>Book 30 minutes, ride 40</span></div>
+<div><b>3</b><span>Objectives every mission. Bell, Overtake, Rings</span></div>
+<div><b>[measure]</b><span>Cost per new paying customer, after pilot</span></div>
+</div>
+<section><h2>Problem</h2><div>
+<p>People walk past a scooter rental and keep walking. They do not know the spots, the price, or how the ride feels. A poster cannot fix that.</p>
+<p>A plain discount is worse. It gives margin to people who would have paid anyway.</p>
+<p><strong>The brand needed discovery, trial and sharing in one move.</strong></p>
+</div></section>
+<section><h2>Idea</h2><div>
+<p>Turn the product into the ad. Ride real Booz locations in a free mobile web game. Finish a mission, win ride minutes, redeem at the real counter.</p>
+<div class="funnel"><span>Play</span><span>Finish mission</span><span>Win coupon</span><span>Book 30, ride 40</span><span>Share race</span><span>Friend rides too</span></div>
+<ul>
+<li>Free minutes unlock only with a paid 30 minute booking.</li>
+<li>Most people ride with friends. One coupon can pull a group.</li>
+<li>Every game location is a real rental spot. Playing is browsing the catalogue.</li>
+<li>Share code is separate from the coupon. A screenshot is never unlimited free rides.</li>
+<li>Golden Scooter is rare, random and server capped. Win 30 minutes free.</li>
+</ul>
+</div></section>
+<section><h2>Decisions</h2><div>
+<h3>Real places first</h3><p>Each spot was researched from real photos, maps and surroundings before building. Recognition is the marketing.</p>
+<h3>Missions teach the ride</h3><p>Bell, Overtake, Rings. Alert, pass, flow. Objectives appear in a briefing at round start, so the first screen stays clean.</p>
+<h3>Locked catalogue</h3><p>Sabarmati, Kankaria and Nagoa open first. Finishing a full mission round unlocks the next spots.</p>
+<h3>Anti cheat by design</h3><p>Server created coupons, signed QR, single use, one per person per day, staff login, audit log.</p>
+<h3>Backend never slows the game</h3><p>No server calls while loading or riding. Only at mission finish, share open, and staff scan.</p>
+<h3>Built to hand over</h3><p>Game on Vercel, coupons and admin on Supabase, code and engineer guide on GitHub.</p>
+</div></section>
+<section><h2>Built today</h2><div>
+<ul>
+<li>3D mobile web game. Installable, no app store, no login to start.</li>
+<li>8 real locations, mission rounds, Eco / Normal / Sport, scooters by top speed.</li>
+<li>Hitting a person ends the ride. Hitting an object slows you, minus 150 points.</li>
+<li>Coupon backend, staff QR scan and redeem, owner admin, Golden caps.</li>
+<li>English and Gujarati. Demo mode until the owner approves offer and terms.</li>
+</ul>
+<p><a class="cta" href="https://booz-game.vercel.app">Play Booz Ride</a><a class="cta" href="https://booz-game.vercel.app/admin/">Staff / admin</a></p>
+</div></section>
+<section><h2>Results</h2><div>
+<p>Numbers start when the pilot starts. Nothing here is estimated.</p>
+<table>
+<tr><td>Game opens</td><td>[measure]</td></tr>
+<tr><td>Mission completion rate</td><td>[measure]</td></tr>
+<tr><td>Coupons issued / redeemed</td><td>[measure]</td></tr>
+<tr><td>Paid bookings from coupons</td><td>[measure]</td></tr>
+<tr><td>Players who brought a friend</td><td>[measure]</td></tr>
+<tr><td>Cost of free minutes per new paying customer</td><td>[measure]</td></tr>
+<tr><td>Repeat ride after redemption</td><td>[measure]</td></tr>
+</table>
+</div></section>
+<section><h2>Next</h2><div>
+<p>One location pilot. QR at the counter, link on WhatsApp and Instagram. Tune mission difficulty and Golden cap from real data. Roll out only if cost per new paying customer beats the current channel.</p>
+<div class="note"><strong>Honest status:</strong> I designed and built this end to end as a proof of concept. The founder has not launched it yet. Game live, coupons in demo mode, no customer numbers claimed.</div>
+<p style="margin-top:22px">Building the game was the easy part. The product is the funnel around it.</p>
+</div></section>
+</main></body></html>

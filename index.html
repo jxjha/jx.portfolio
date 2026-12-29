@@ -127,7 +127,7 @@ html:has(body.menu-open){overflow:hidden}
 .proof-strip div+div{border-left:1px solid var(--line);padding-left:22px}
 .proof-strip b{display:block;font-weight:600;font-size:clamp(16px,1.8vw,21px);letter-spacing:-.01em;color:var(--ink)}
 .proof-strip b .n{color:var(--sienna)}
-.proof-strip span{display:block;font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.proof-strip span{display:block;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:5px}
 @media(max-width:640px){.proof-strip{grid-template-columns:1fr}.proof-strip div{padding:14px 0 2px}.proof-strip div+div{border-left:none;padding-left:0;border-top:1px solid var(--line)}}
 @media(min-width:761px){.hero-main .hero-foot{margin-top:14px}}
 #heroDust{position:absolute;right:clamp(20px,5vw,72px);top:8%;width:min(30%,380px);opacity:.9;pointer-events:none}
@@ -171,8 +171,8 @@ section,header.hero,footer.contact{position:relative;z-index:0}
 /* avatar anchored to the actual "m" glyph and centred on it, 1.3x from centre */
 .resume-word .avatar{position:absolute;left:50%;bottom:0;transform:translateX(-50%) scale(1.3);transform-origin:center;height:1.28em;width:auto;filter:drop-shadow(0 16px 24px rgba(0,0,0,.5));z-index:3;pointer-events:none}
 .resume-word .avatar.missing{display:none}
-.cv-hint{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--bone);border-bottom:1px solid var(--sienna-2);padding-bottom:3px;transition:transform .3s}
-.resume-cv:hover .cv-hint{opacity:1;transform:translateY(2px)}
+.cv-hint{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--bone);border:1px solid rgba(241,232,216,.55);border-radius:100px;background:rgba(30,20,17,.18);padding:10px 20px;transition:transform .3s,background .3s,border-color .3s}
+.resume-cv:hover .cv-hint,.resume-cv:focus-visible .cv-hint{opacity:1;transform:translateY(2px);background:var(--sienna);border-color:var(--sienna)}
 .resume-cv:hover .resume-word .resu{-webkit-text-stroke-color:var(--sienna-2)}
 .attention{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(17px,2vw,24px);margin-top:14px;opacity:.75}
 @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:70px}.resume-stage{min-height:44vh}.avatar-wrap{right:6%}}
@@ -251,7 +251,7 @@ section,header.hero,footer.contact{position:relative;z-index:0}
 .plist-wrap.can-up::before{opacity:1}
 .plist-wrap.can-down::after{opacity:1}
 .shelf-foot{display:flex;align-items:center;gap:14px;margin-top:12px;
-  font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .shelf-foot .track{flex:1;height:1px;background:var(--line);position:relative;overflow:hidden}
 .shelf-foot .track i{position:absolute;left:0;top:0;bottom:0;width:100%;background:var(--sienna);
   transform-origin:left;transform:scaleX(0)}
@@ -261,15 +261,19 @@ section,header.hero,footer.contact{position:relative;z-index:0}
 .prow::after{content:'';position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--sienna);
              transition:width .55s cubic-bezier(.2,.8,.2,1)}
 .prow:hover,.prow.on{padding-left:12px;opacity:1}
+.prow.on{background:rgba(194,90,46,.09);box-shadow:inset 3px 0 0 var(--sienna);padding-right:12px}
+.prow.on .pt{font-weight:600;color:var(--oxblood)}
+.prow.on .pm{color:var(--oxblood)}
 .prow:hover::after,.prow.on::after{width:100%}
-.prow .pn{font-family:'Space Mono',monospace;font-size:10px;letter-spacing:.16em;color:var(--sienna);
+.prow .pn{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.16em;color:var(--sienna);
           opacity:.75;transition:opacity .4s}
 .prow:hover .pn,.prow.on .pn{opacity:1}
 .prow .pt{font-family:'Fraunces',serif;font-weight:400;font-size:clamp(17px,1.7vw,23px);line-height:1.2;
           letter-spacing:-.005em}
-.prow .pm{font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;
+.prow .pm{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
           color:var(--muted);white-space:nowrap}
 .prow .pmark,.prow .psum{display:none}
+@media(max-width:1250px){.prow{grid-template-columns:auto 1fr}.prow .pm{grid-column:2;white-space:normal}}
 
 /* the specimen plate, sticky while the list scrolls beside it.
    The line is the centrepiece now, the words are the label. */
@@ -278,7 +282,7 @@ section,header.hero,footer.contact{position:relative;z-index:0}
         height:var(--plate-h)}
 .pplate>a{display:flex;flex-direction:column;align-items:stretch;width:100%;height:100%;color:inherit;min-height:0}
 .pplate .ptop{display:flex;justify-content:space-between;align-items:baseline;flex:none;
-              font-family:'Space Mono',monospace;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;
+              font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;
               color:var(--muted);padding-bottom:14px;border-bottom:1px solid var(--line)}
 .pplate .pfig{position:relative;flex:1;min-height:180px}
 .pplate .pfig .watermark{position:absolute;inset:0;display:grid;place-items:center;
@@ -293,14 +297,14 @@ section,header.hero,footer.contact{position:relative;z-index:0}
 .pplate .pinside{list-style:none;display:flex;flex-direction:column;gap:7px;margin:0 0 16px;
                  padding-top:14px;border-top:1px dashed var(--line)}
 .pplate .pinside li{position:relative;padding-left:18px;font-family:'Space Mono',monospace;
-                    font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:#6d5b4c;line-height:1.5}
+                    font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:#5A4636;line-height:1.55}
 .pplate .pinside li::before{content:'';position:absolute;left:0;top:.52em;width:8px;height:1px;background:var(--sienna)}
 .pplate .pfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.pplate .pgo{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+.pplate .pgo{font-family:'Space Mono',monospace;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;
              color:var(--oxblood);display:inline-flex;gap:9px;align-items:center;transition:gap .35s}
 .pplate:hover .pgo{gap:15px}
 .pplate .pmeta{display:flex;flex-wrap:wrap;gap:8px}
-.pplate .pmeta span{font-family:'Space Mono',monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;
+.pplate .pmeta span{font-family:'Space Mono',monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
                     color:var(--muted);border:1px solid var(--line);border-radius:100px;padding:5px 10px}
 .pplate .swap{animation:plateIn .45s cubic-bezier(.2,.8,.2,1)}
 @keyframes plateIn{from{opacity:.25;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -384,9 +388,9 @@ section,header.hero,footer.contact{position:relative;z-index:0}
 .contact-big a:hover{color:var(--sienna)}
 .contact-open{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(18px,2.2vw,24px);line-height:1.45;color:#3a2a20;max-width:56ch;margin-top:26px}
 .contact-lines{display:flex;flex-direction:column;margin-top:64px;max-width:820px}
-.contact-lines a{font-family:'Space Mono',monospace;font-size:clamp(15px,1.7vw,20px);letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:22px 0;transition:color .3s,padding .3s}
+.contact-lines a{font-family:'Space Mono',monospace;font-size:clamp(15px,1.7vw,20px);letter-spacing:.04em;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:22px 0;transition:color .3s,padding .3s,background .3s}
 .contact-lines a:last-child{border-bottom:1px solid var(--line)}
-.contact-lines a:hover{color:var(--sienna);padding-left:10px}
+.contact-lines a:hover,.contact-lines a:focus-visible{color:var(--sienna);padding-left:10px;background:rgba(194,90,46,.07)}
 .contact-lines a span:last-child{opacity:.5;transition:opacity .3s,transform .3s}
 .contact-lines a:hover span:last-child{opacity:1;transform:translate(4px,-4px)}
 .btn{font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:14px 22px;border:1px solid var(--ink);border-radius:100px;display:inline-flex;align-items:center;gap:8px;transition:background .3s,color .3s,transform .3s;background:transparent;cursor:none}
@@ -626,7 +630,7 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
       <span class="sec-num">02</span>
     </div>
     <div class="city-grid">
-      <a class="city-map reveal" href="journey.html" data-hov>
+      <a class="city-map reveal" href="journey.html" data-hov aria-label="Walk the street: six chapters of work as a little city">
         <svg viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg">
           <rect x="0" y="0" width="640" height="380" rx="18" fill="#E9DFCD"/>
           <!-- roads -->
@@ -638,12 +642,12 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
           </g>
           <!-- blocks -->
           <g font-family="'Space Mono',monospace">
-            <g><rect x="70" y="40" width="170" height="92" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="90" cy="60" r="5" fill="#C79A3E"/><text x="106" y="64" font-size="11" fill="#5a4a38">01 · Amazing Amdavad</text><text x="90" y="112" font-size="9" fill="#8a7a63">magazine · freelance</text></g>
-            <g><rect x="386" y="46" width="168" height="80" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="406" cy="66" r="5" fill="#C25A2E"/><text x="422" y="70" font-size="11" fill="#5a4a38">02 · Hello Skate</text><text x="406" y="108" font-size="9" fill="#8a7a63">seed-stage startup</text></g>
-            <g><rect x="70" y="232" width="168" height="96" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="90" cy="252" r="5" fill="#5A201D"/><text x="106" y="256" font-size="11" fill="#5a4a38">03 · Multimedia</text><text x="90" y="306" font-size="9" fill="#8a7a63">Bosch Rexroth</text></g>
-            <g><rect x="386" y="224" width="168" height="70" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="406" cy="244" r="5" fill="#3a4a4a"/><text x="422" y="248" font-size="11" fill="#5a4a38">04 · Data &amp; BI</text><text x="406" y="280" font-size="9" fill="#8a7a63">Bosch Rexroth</text></g>
-            <g><rect x="386" y="306" width="168" height="58" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="406" cy="330" r="5" fill="#A8583C"/><text x="422" y="334" font-size="11" fill="#5a4a38">05 · Hochschule Harz</text></g>
-            <g><rect x="70" y="338" width="168" height="34" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="90" cy="355" r="5" fill="#7a3b8f"/><text x="106" y="359" font-size="11" fill="#5a4a38">06 · 0→1 Venture</text></g>
+            <g><rect x="58" y="40" width="208" height="92" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="78" cy="60" r="5" fill="#C79A3E"/><text x="94" y="65" font-size="13" font-weight="700" fill="#43331f">01 · Amazing Amdavad</text><text x="78" y="112" font-size="10.5" fill="#6d5b4c">magazine · freelance</text></g>
+            <g><rect x="372" y="46" width="196" height="80" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="392" cy="66" r="5" fill="#C25A2E"/><text x="408" y="71" font-size="13" font-weight="700" fill="#43331f">02 · Hello Skate</text><text x="392" y="108" font-size="10.5" fill="#6d5b4c">seed-stage startup</text></g>
+            <g><rect x="58" y="232" width="208" height="96" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="78" cy="252" r="5" fill="#5A201D"/><text x="94" y="257" font-size="13" font-weight="700" fill="#43331f">03 · Multimedia</text><text x="78" y="306" font-size="10.5" fill="#6d5b4c">Bosch Rexroth</text></g>
+            <g><rect x="372" y="224" width="196" height="70" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="392" cy="244" r="5" fill="#3a4a4a"/><text x="408" y="249" font-size="13" font-weight="700" fill="#43331f">04 · Data &amp; BI</text><text x="392" y="280" font-size="10.5" fill="#6d5b4c">Bosch Rexroth</text></g>
+            <g><rect x="372" y="306" width="196" height="58" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="392" cy="330" r="5" fill="#A8583C"/><text x="408" y="335" font-size="13" font-weight="700" fill="#43331f">05 · Hochschule Harz</text></g>
+            <g><rect x="58" y="338" width="208" height="34" rx="8" fill="#F4EBDA" stroke="#d8c9b0"/><circle cx="78" cy="355" r="5" fill="#7a3b8f"/><text x="94" y="360" font-size="13" font-weight="700" fill="#43331f">06 · 0→1 Venture</text></g>
           </g>
           <!-- cars -->
           <circle cx="313" cy="150" r="4" fill="#C25A2E"/><circle cx="329" cy="250" r="4" fill="#5A201D"/>
@@ -652,7 +656,7 @@ html.intro-on,html.intro-on body{overflow:hidden;height:100%}
       <div class="city-copy">
         <p class="reveal">Instead of a CV timeline: a little city. Six buildings for six chapters of work, from a scooter startup to a university full of case studies. Click any building to see what I made there.</p>
         <a href="journey.html" class="enter-street reveal" data-hov>Walk the street <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
-        <p class="mono reveal" style="font-size:11px;color:var(--muted);margin-top:18px">Top-down on arrival · a building reveals with every scroll.</p>
+        <p class="mono reveal" style="font-size:12.5px;color:#5A4636;margin-top:18px">Top-down on arrival · a building reveals with every scroll.</p>
       </div>
     </div>
   </div>
